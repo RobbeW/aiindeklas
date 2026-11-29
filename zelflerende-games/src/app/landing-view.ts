@@ -1,5 +1,4 @@
 import { landingLocale, renderLandingMarkup } from './landing-render.ts';
-import '../styles/landing.css';
 export function mountLandingView(root:HTMLElement,options:{onChoose:(game:'flappy'|'car')=>void;onStart:()=>void}){
  root.innerHTML=renderLandingMarkup(landingLocale(location.pathname),import.meta.env.BASE_URL);
 

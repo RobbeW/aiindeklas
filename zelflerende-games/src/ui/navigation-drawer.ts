@@ -1,3 +1,5 @@
+import { mountActiveMarker } from './active-marker.ts';
+
 let nextDrawer = 0;
 
 /** Native modal navigation keeps background controls out of the tab order. */
@@ -34,16 +36,18 @@ export function mountNavigationDrawer(host: HTMLElement, options: { label: strin
   header.append(title, closeButton);
   dialog.append(header, nav);
   host.append(toggle, current, dialog);
+  const marker = mountActiveMarker(nav);
   const close = () => { if (dialog.open) dialog.close(); toggle.setAttribute('aria-expanded', 'false'); };
   const open = () => {
     if (dialog.open) { close(); return; }
     dialog.showModal();
     toggle.setAttribute('aria-expanded', 'true');
+    marker.refresh();
     (nav.querySelector<HTMLElement>('[aria-current]') ?? nav.querySelector<HTMLElement>('button'))?.focus();
   };
   const outside = (event: MouseEvent) => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) close(); } };
   const selected = (event: MouseEvent) => { if ((event.target as Element).closest('button')) close(); };
-  const closed = () => toggle.setAttribute('aria-expanded', 'false');
+  const closed = () => { toggle.setAttribute('aria-expanded', 'false'); marker.refresh(); };
   toggle.addEventListener('click', open);
   closeButton.addEventListener('click', close);
   dialog.addEventListener('click', outside);
@@ -58,6 +62,7 @@ export function mountNavigationDrawer(host: HTMLElement, options: { label: strin
       dialog.removeEventListener('click', outside);
       dialog.removeEventListener('close', closed);
       nav.removeEventListener('click', selected, true);
+      marker.dispose();
       dialog.remove();toggle.remove();current.remove();
     },
   };

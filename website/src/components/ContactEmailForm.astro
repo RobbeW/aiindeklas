@@ -100,7 +100,7 @@ const copy = isEnglish
         : [["offer_id", "Sessie-ID"], ["offer", "Sessie"], ["persona", "Rol"], ["need", "Vraag"], ["subject_area", "Domein"], ["duration", "Beschikbare tijd"], ["group_size", "Groepsgrootte"]];
       message.value = labels.flatMap(([key, label]) => params.get(key) ? [`${label}: ${params.get(key)}`] : []).join("\n") + "\n\n";
       const fields = form.querySelector<HTMLElement>("[data-workshop-context]");
-      if (fields) fields.hidden = false;
+      if (fields) { fields.hidden = false; fields.classList.add('site-motion-reveal'); }
     }
     form.addEventListener("submit", (event) => {
       event.preventDefault();

@@ -1,0 +1,59 @@
+@view-transition { navigation: auto; }
+
+.site-content { view-transition-name: site-content; }
+.site-nav-marker { view-transition-name: site-nav-marker; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition { pointer-events: none; }
+::view-transition-group(site-content) { animation: none; }
+::view-transition-old(site-content) { animation: site-fade-out 260ms var(--ease-out) both; }
+::view-transition-new(site-content) { animation: ui-enter 520ms var(--ease-out) both; }
+::view-transition-group(site-nav-marker) { animation-duration: 260ms; }
+
+:is([data-site-handoff], .site-launching) :is(.source-home, .page-hero-grid, .content-grid, .listing-layout) { animation: none !important; }
+
+@keyframes site-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes site-fade-out { to { opacity: 0; } }
+@keyframes site-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes site-dot { 0%, 100% { opacity: .52; transform: scale(.65); } 50% { opacity: 1; transform: none; } }
+@keyframes site-pulse { 0%, 100% { opacity: .52; } 50% { opacity: 1; } }
+@keyframes site-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+.site-motion-reveal, .interactive-screen[data-motion="reveal"] > .interactive-screen__content { animation: site-rise 260ms var(--ease-out) both; }
+.interactive-screen[data-motion="loading"] { position: relative; min-block-size: 13rem; }
+.interactive-loader { position: absolute; inset: 0; z-index: 1; display: grid; align-content: start; gap: .75rem; background: var(--card); pointer-events: none; }
+.interactive-loader__status { display: flex; gap: .65rem; align-items: center; margin: 0; color: var(--muted-foreground); font-weight: 650; }
+.interactive-loader__dots { display: inline-flex; gap: 4px; }
+.interactive-loader__dots i { inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--brand-purple); animation: site-dot 900ms var(--ease-standard) infinite; }
+.interactive-loader__dots i:nth-child(2) { animation-delay: 120ms; }
+.interactive-loader__dots i:nth-child(3) { animation-delay: 240ms; }
+.interactive-loader__placeholder { position: relative; overflow: hidden; block-size: 65px; border-radius: var(--radius-card); background: var(--secondary); }
+.interactive-loader__placeholder:nth-child(2) { inline-size: min(60%, 18rem); block-size: 20px; }
+.interactive-loader[data-shape="results"] .interactive-loader__placeholder:not(:nth-child(2)) { block-size: 80px; }
+.interactive-loader__placeholder::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--card), transparent); animation: site-shimmer 1200ms var(--ease-standard) infinite; }
+
+.ui-accordion__content[data-state="open"] > .ui-accordion__content-inner { animation: site-fade 150ms var(--ease-out) both; }
+.ui-accordion__content-inner:focus-within { animation: none !important; }
+.ui-dialog__overlay[data-state="open"] { animation: site-fade 260ms var(--ease-out) both; }
+.ui-dialog__overlay[data-state="closed"] { animation: site-fade-out 260ms var(--ease-out) both; pointer-events: none; }
+.ui-dialog__content[data-state="open"] { animation: site-dialog-in 260ms var(--ease-out) both; }
+.ui-drawer__content[data-state="open"] { animation: site-drawer-in 260ms var(--ease-out) both; }
+:is(.ui-dialog__content, .ui-drawer__content)[data-state="closed"] { animation: site-fade-out 260ms var(--ease-out) both; pointer-events: none; }
+@keyframes site-dialog-in { from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)); } to { opacity: 1; transform: translate(-50%, -50%); } }
+@keyframes site-drawer-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.source-home, .page-hero-grid, .content-grid, .listing-layout) { animation: site-fade 520ms var(--ease-out) both !important; }
+  :is([data-site-handoff], .site-launching) :is(.source-home, .page-hero-grid, .content-grid, .listing-layout) { animation: none !important; }
+  ::view-transition-new(site-content) { animation-name: site-fade; }
+  ::view-transition-group(site-nav-marker) { animation: none; }
+  ::view-transition-old(site-nav-marker) { animation: site-fade-out 260ms var(--ease-out) both; }
+  ::view-transition-new(site-nav-marker) { animation: site-fade 260ms var(--ease-out) both; }
+  .site-motion-reveal, .interactive-screen[data-motion="reveal"] > .interactive-screen__content,
+  :is(.ui-dialog__overlay, .ui-dialog__content, .ui-drawer__content)[data-state="open"] { animation: site-fade 260ms var(--ease-out) both !important; }
+  :is(.ui-dialog__overlay, .ui-dialog__content, .ui-drawer__content)[data-state="closed"] { animation-duration: 260ms !important; }
+  .ui-accordion__content[data-state="open"] > .ui-accordion__content-inner { animation-duration: 150ms !important; }
+  .interactive-loader__dots i { animation: site-pulse 900ms var(--ease-standard) infinite !important; }
+  .interactive-loader__dots i:nth-child(2) { animation-delay: 120ms !important; }
+  .interactive-loader__dots i:nth-child(3) { animation-delay: 240ms !important; }
+  .interactive-loader__placeholder::after { background: rgb(255 255 255 / 28%); animation: site-pulse 1200ms var(--ease-standard) infinite !important; }
+}

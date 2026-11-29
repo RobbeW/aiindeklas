@@ -36,14 +36,15 @@
 .app-stage .flappy-lesson .practice-layout { grid-template-columns: minmax(240px,.8fr) minmax(0,1.2fr); }
 .control-tour { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; margin: 0; padding: 0; background: transparent; color: var(--ink); overflow: hidden; }
 .control-tour::backdrop { background: #16003335; }
-.tour-target { position: fixed; pointer-events: none; border: 3px solid var(--brand-purple); outline: 2px solid white; border-radius: 12px; box-shadow: 0 0 0 9999px #16003335; animation: tour-pulse 1.6s ease-in-out infinite; }
+.tour-target { position: fixed; pointer-events: none; border: 3px solid var(--brand-purple); outline: 2px solid white; border-radius: 12px; box-shadow: 0 0 0 9999px #16003335; }
+.tour-target::after { content: ''; position: absolute; inset: -3px; border: 3px solid var(--brand-purple-dark); border-radius: inherit; animation: tour-pulse 1.6s ease-in-out infinite; }
 .tour-card { position: fixed; width: min(380px,calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 22px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 12px 40px #16003330; }
 .tour-card h2 { font-size: 23px; margin: 4px 0 12px; }
 .tour-card p { margin: 8px 0; line-height: 1.6; }
 .tour-card .tour-counter { color: var(--brand-purple-dark); font-size: 12px; font-weight: 700; }
 .tour-card .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0; }
 .tour-card button { font-size: 13px; padding: 10px 12px; }
-@keyframes tour-pulse { 50% { border-color: var(--brand-purple-dark); box-shadow: 0 0 0 5px #5200ff22,0 0 0 9999px #16003335; } }
+@keyframes tour-pulse { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 @media(max-width:800px) {
  .app-stage .flappy-lesson .teach__columns,.app-stage .flappy-lesson .practice-layout { grid-template-columns: minmax(0,1fr); }
  .flappy-lesson .lesson-pages { justify-content: start; }
@@ -57,7 +58,6 @@
  .app-stage .flappy-lesson .duel-panel { padding: 8px; }
  .flappy-lesson .lesson-actions button { flex: 1; }
 }
-@media(prefers-reduced-motion:reduce) { .tour-target { animation: none; } }
 
 .flappy-lesson #practice-progress { width: 100%; accent-color: var(--brand-purple); }
 .app-stage .flappy-lesson .duel-stage > .toolbar { position: sticky; top: 8px; z-index: 2; background: var(--card); padding: 8px 0; border-radius: 12px; }

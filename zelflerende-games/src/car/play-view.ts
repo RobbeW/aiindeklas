@@ -47,7 +47,7 @@ export function mountCarPlayView(root:HTMLElement,options:CarPlayOptions){
     let observation:readonly number[]=[];
     try{const next=advanceFixedFrame(delta,accumulator,()=>{if(phase!=='running')return {action:0} as {action:CarAction;pedals?:CarControl};observation=env.getObservation();if(options.controller)return {action:options.controller(observation)};if(options.humanSpeedControl===false)return {action:input.getAction()};const control=input.getControl();return {action:control.action,pedals:control};},control=>{
       if(phase!=='running')return;const action=control.action,t=env.step(action,control.pedals);options.onStep?.(observation,action,t);
-      if(t.done&&t.result){phase='finished';stop();start.disabled=true;pause.disabled=true;status.textContent=t.result.laps?'Ronde voltooid. Resultaat blijft bewaard.':t.reason==='collision'?'Botsing. Bekijk de sensoren en pas je aanpak aan.':'Tijdslimiet bereikt.';options.onEpisode?.(t.result,seed);}
+      if(t.done&&t.result){phase='finished';stop();start.disabled=true;pause.disabled=true;status.textContent=t.result.laps?'Ronde voltooid. Resultaat blijft bewaard.':t.reason==='collision'?'Botsing. Bekijk de sensoren en pas je aanpak aan.':'Tijdslimiet bereikt.';revealSection(status);options.onEpisode?.(t.result,seed);}
     });accumulator=next.accumulatorMs;render();}catch(e){stop();phase='paused';status.textContent=e instanceof Error?e.message:String(e);start.disabled=false;}
     if(phase==='running')raf=requestAnimationFrame(frame);
   };
@@ -60,3 +60,4 @@ export function mountCarPlayView(root:HTMLElement,options:CarPlayOptions){
   const initialPaint=requestAnimationFrame(()=>{if(!disposed)render();});
   return{getEnvironment:()=>env,dispose(){fullscreenControl.dispose();disposed=true;cancelAnimationFrame(initialPaint);stop();input.dispose();vehicleChoice.dispose();renderer.dispose();window.removeEventListener('blur',pauseRun);document.removeEventListener('visibilitychange',visibility);root.replaceChildren();}};
 }
+import { revealSection } from '../ui/screen-motion.ts';

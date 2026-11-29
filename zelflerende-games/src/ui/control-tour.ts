@@ -1,3 +1,4 @@
+import { revealSection } from './screen-motion.ts';
 import { tourCardPosition } from './tour-position.ts';
 export interface ControlTourStep {selector:string;title:string;body:string;}
 let nextTourId=0;
@@ -15,7 +16,7 @@ export function mountControlTour(root:HTMLElement,steps:readonly ControlTourStep
   const bounds=card.getBoundingClientRect(),position=tourCardPosition(r,{width,height},{width:bounds.width,height:bounds.height});card.style.left=`${position.left}px`;card.style.top=`${position.top}px`;
  };
  const schedule=()=>{if(!dialog.open)return;if(frame!==undefined)win.cancelAnimationFrame(frame);frame=win.requestAnimationFrame(place);};
- const show=()=>{const target=targets[index]!;q('.tour-title').textContent=target.step.title;q('.tour-body').textContent=target.step.body;q('.tour-counter').textContent=`${index+1} van ${targets.length}`;previous.disabled=index===0;next.textContent=index===targets.length-1?'Klaar':'Volgende';dialog.dataset.target=target.step.selector;target.node.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});schedule();};
+ const show=()=>{const target=targets[index]!;q('.tour-title').textContent=target.step.title;q('.tour-body').textContent=target.step.body;q('.tour-counter').textContent=`${index+1} van ${targets.length}`;previous.disabled=index===0;next.textContent=index===targets.length-1?'Klaar':'Volgende';dialog.dataset.target=target.step.selector;revealSection(q('.tour-card'));target.node.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});schedule();};
  function close(){if(!dialog.open)return;dialog.close();if(frame!==undefined)win.cancelAnimationFrame(frame);frame=undefined;if(trigger?.isConnected)trigger.focus({preventScroll:true});}
  const cancel=(event:Event)=>{event.preventDefault();close();};
  dialog.addEventListener('cancel',cancel);dialog.addEventListener('click',event=>{if(event.target===dialog)close();});

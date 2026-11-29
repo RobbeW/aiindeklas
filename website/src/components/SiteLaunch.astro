@@ -1,0 +1,79 @@
+---
+const english = Astro.props.lang === 'en';
+---
+<template id="site-launch-template">
+  <div class="site-launch" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="site-launch-title" aria-describedby="site-launch-caption site-launch-skip">
+    <div class="site-launch__content">
+      <div class="site-launch__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="site-launch__title" id="site-launch-title">Robbe Wulgaert</p>
+      <p id="site-launch-caption">{english ? 'Teaching, technology and AI in the classroom' : 'Onderwijs, technologie en AI in de klas'}</p>
+      <p class="visually-hidden" id="site-launch-skip">{english ? 'Press any key or tap to continue.' : 'Druk op een toets of tik om verder te gaan.'}</p>
+    </div>
+  </div>
+</template>
+
+<script>
+  const template = document.querySelector<HTMLTemplateElement>('#site-launch-template');
+  const frame = document.querySelector<HTMLElement>('.site-frame');
+  const firstVisit = () => {
+    if (document.hidden || location.hash || performance.getEntriesByType('navigation').some(entry => (entry as PerformanceNavigationTiming).type === 'back_forward')) return false;
+    try {
+      if (sessionStorage.getItem('rw-site-launched')) return false;
+      sessionStorage.setItem('rw-site-launched', '1');
+      return true;
+    } catch { return false; }
+  };
+
+  if (template && frame && firstVisit()) {
+    const launch = template.content.firstElementChild!.cloneNode(true) as HTMLElement;
+    const previous = document.activeElement;
+    const listeners = new AbortController();
+    const capture = { capture: true, signal: listeners.signal };
+    let leaving: ReturnType<typeof setTimeout> | undefined;
+    const dismiss = () => {
+      if (listeners.signal.aborted) return;
+      listeners.abort();
+      clearTimeout(hold);
+      clearTimeout(leaving);
+      launch.remove();
+      frame.inert = false;
+      document.documentElement.classList.remove('site-launching');
+      if (previous instanceof HTMLElement && frame.contains(previous)) previous.focus({ preventScroll: true });
+    };
+    const hold = setTimeout(() => {
+      launch.classList.add('site-launch--leaving');
+      leaving = setTimeout(dismiss, 240);
+    }, 1200);
+    document.addEventListener('keydown', dismiss, capture);
+    document.addEventListener('pointerdown', dismiss, capture);
+    document.addEventListener('dragover', event => event.preventDefault(), capture);
+    document.addEventListener('drop', event => { event.preventDefault(); dismiss(); }, capture);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) dismiss(); }, capture);
+    window.addEventListener('pagehide', dismiss, capture);
+    frame.inert = true;
+    document.documentElement.classList.add('site-launching');
+    document.body.append(launch);
+    launch.focus({ preventScroll: true });
+  }
+</script>
+
+<style>
+  :global(html.site-launching) { overflow: hidden; }
+  .site-launch { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; overflow: auto; text-align: center; color: var(--card); background: radial-gradient(ellipse at 50% 35%, var(--brand-purple), var(--brand-purple-dark) 84%); padding: 1.5rem; outline: none; }
+  .site-launch--leaving { animation: site-fade-out 240ms var(--ease-out) both; }
+  .site-launch__mark { position: relative; width: 140px; height: 107px; margin: 0 auto 1.25rem; }
+  .site-launch__mark i { position: absolute; display: block; background: var(--card); animation: site-mark-in 400ms var(--delay, 0ms) var(--ease-out) both; }
+  .site-launch__mark i:first-child { left: 12px; bottom: 8px; width: 54px; height: 60px; border-radius: 7px 12px 3px 7px; transform: skewY(9deg); }
+  .site-launch__mark i:nth-child(2) { --delay: 130ms; right: 12px; bottom: 8px; width: 54px; height: 60px; border-radius: 12px 7px 7px 3px; transform: skewY(-9deg); }
+  .site-launch__mark i:nth-child(3) { --delay: 260ms; width: 8px; height: 54px; bottom: 2px; left: 66px; border-radius: 6px; background: #cdb9ff; }
+  .site-launch__mark i:nth-child(4) { --delay: 390ms; width: 16px; height: 16px; top: 7px; left: 62px; border-radius: 50%; background: var(--brand-aqua); }
+  .site-launch__title, #site-launch-caption { margin: 0; animation: site-rise 520ms 340ms var(--ease-out) both; }
+  .site-launch__title { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 850; }
+  #site-launch-caption { margin-top: .5rem; color: var(--brand-aqua); animation-delay: 460ms; }
+  @keyframes site-mark-in { from { opacity: 0; translate: 0 9px; scale: .82; } to { opacity: 1; translate: 0 0; scale: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .site-launch--leaving { animation-duration: 240ms !important; }
+    .site-launch__mark i { animation-name: site-fade; animation-duration: 400ms !important; }
+    .site-launch__title, #site-launch-caption { animation-name: site-fade; animation-duration: 520ms !important; }
+  }
+</style>

@@ -1,3 +1,4 @@
+import { revealSection } from '../ui/screen-motion.ts';
 import {mountGameFullscreen} from '../ui/game-fullscreen.ts';
 import { mountEvolutionLesson } from './evolution-lesson.ts';
 import { WORKLOADS,optionMarkup,CAR_PLAYBACK_SPEEDS } from '../config/workload-presets.ts';
@@ -43,6 +44,6 @@ export function mountGenerationView(root:HTMLElement,options:{document:CircuitDo
  };
  pause.onclick=()=>{jobs.pause();paused=true;render();q('.evo-announcement').textContent='Oefenen gepauzeerd.';};resume.onclick=()=>{jobs.resume();paused=false;render();q('.evo-announcement').textContent='Oefenen hervat.';};
  stop.onclick=()=>{epoch++;jobs.cancel();running=false;paused=false;if(latest)options.onProgress?.(latest);render();q('.evo-announcement').textContent='Gestopt. Alleen volledige generaties leveren een geselecteerd model op.';};
- watch.onclick=()=>{if(!latest?.champion)return;play?.dispose();const policy=restoreCarSnapshot(latest.champion);play=mountCarPlayView(q('.evo-drive'),{document:documents[0]!,worldVersion:latest.champion.worldVersion,getSeed:()=>2005,controller:o=>policy.action(o),controllerLabel:'Je beste model · test zonder verder leren'});q('.evo-drive').scrollIntoView({block:'start'});};
+ watch.onclick=()=>{if(!latest?.champion)return;play?.dispose();const policy=restoreCarSnapshot(latest.champion);play=mountCarPlayView(q('.evo-drive'),{document:documents[0]!,worldVersion:latest.champion.worldVersion,getSeed:()=>2005,controller:o=>policy.action(o),controllerLabel:'Je beste model · test zonder verder leren'});revealSection(q('.evo-drive'));q('.evo-drive').scrollIntoView({block:'start'});};
  render();return{getProgress:()=>latest,dispose(){disposed=true;epoch++;jobs.dispose();fullscreenControl.dispose();lesson?.dispose();play?.dispose();scene?.dispose();root.replaceChildren();}};
 }

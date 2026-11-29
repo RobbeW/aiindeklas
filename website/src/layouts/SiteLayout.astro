@@ -3,6 +3,7 @@ import BaseLayout from "./BaseLayout.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import PrivacyNotice from "../components/PrivacyNotice.astro";
+import SiteLaunch from "../components/SiteLaunch.astro";
 import type { SiteLocale } from "../lib/routing";
 
 interface Props {
@@ -64,4 +65,12 @@ const translationLinks = hasDirectTranslation && alternatePath
     <SiteFooter lang={lang} sourceHome={sourceHome} />
     <PrivacyNotice lang={lang} />
   </div>
+  {(sourceHome || canonicalPath === '/about') && <SiteLaunch lang={lang} />}
 </BaseLayout>
+
+<script>
+  window.addEventListener('pagereveal', event => {
+    const transition = (event as Event & { viewTransition?: ViewTransition }).viewTransition;
+    if (transition) document.documentElement.dataset.siteHandoff = 'native';
+  });
+</script>

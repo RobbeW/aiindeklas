@@ -15,6 +15,8 @@ import { MAX_ANSWER_LENGTH,type FlappyLessonNotes,type FlappyLessonStep,type Les
 import { flappyTourSteps } from './lesson-tour.ts';
 import { mountRewardLesson } from './reward-lesson.ts';
 import { mountFlappyArenaView } from './arena-view.ts';
+import { beginScreenLoad, latestNavigation } from '../ui/screen-motion.ts';
+import { mountActiveMarker } from '../ui/active-marker.ts';
 import intro from '../content/flappy-intro.nl.json';
 import '../styles/flappy-lesson.css';
 
@@ -31,6 +33,9 @@ export async function mountFlappyLearningView(root:HTMLElement,options:{state?:F
  const nav=root.querySelector('nav')!,content=root.querySelector<HTMLElement>('.lesson-page-content')!,pageNav=root.querySelector<HTMLElement>('.lesson-pages')!,actions=root.querySelector<HTMLElement>('.lesson-actions')!;
  const menu=mountNavigationDrawer(root.querySelector<HTMLElement>('.exercise-menu')!,{label:'Open oefeningen',kind:'exercise'});
  let active:{dispose():void}|undefined,tour:ReturnType<typeof mountControlTour>|undefined,epoch=0,disposed=false;
+ let screenMotion: ReturnType<typeof beginScreenLoad> | undefined;
+ const navigation = latestNavigation();
+ const pageMarker = mountActiveMarker(pageNav);
  let currentTab:FlappyLessonStep='play',currentPage:LessonPage='before';
  let teach=options.state?.teach,postRl=options.state?.postRl,practice=options.state?.practice,notes:FlappyLessonNotes={...options.state?.notes};
  let human:readonly EvaluationRecord[]=options.state?.human??[],modelRecords=options.state?.records??[];
@@ -50,11 +55,20 @@ export async function mountFlappyLearningView(root:HTMLElement,options:{state?:F
   wrapper.append(input);return wrapper;
  };
  const addAction=(label:string,page:LessonPage,secondary=false,tab:ExperienceStep=currentTab)=>{const button=document.createElement('button');button.type='button';button.textContent=label;if(secondary)button.className='secondary';button.onclick=()=>void show(tab,page,true);actions.append(button);};
- async function show(tab:ExperienceStep,page:LessonPage='before',focus=false){
+ function show(tab:ExperienceStep,page:LessonPage='before',focus=false){
+  if(!focus)return render(tab,page,false);
+  navigation.run(async()=>{await render(tab,page,true);await screenMotion?.finished;});
+ }
+ async function render(tab:ExperienceStep,page:LessonPage,focus:boolean){
   const token=++epoch;tour?.dispose();tour=undefined;active?.dispose();active=undefined;
   root.querySelector('.flappy-lesson')!.classList.toggle('flappy-lesson--arena',tab==='arena');pageNav.hidden=tab==='arena';
   if(tab==='arena')page='experiment';else currentTab=tab;currentPage=page;
+  screenMotion?.cancel();
   const host=document.createElement('div');host.className=`lesson-screen lesson-screen--${page}`;content.replaceChildren(host);actions.replaceChildren();
+  const label = page === 'experiment' ? 'Het speelveld klaarmaken…' : page === 'after' ? 'Je terugblik openen…' : 'De vliegles openen…';
+  const motion = focus ? beginScreenLoad(content, host, label, page==='experiment'?'playfield':page==='after'?'results':'reading') : undefined;
+  screenMotion = motion;
+  try {
   for(const b of nav.querySelectorAll('button'))if(b.dataset.tab===tab)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
   for(const b of pageNav.querySelectorAll('button'))if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   options.onStepChange?.(tab,page);menu.setCurrent(tabs.find(([id])=>id===tab)![1]);
@@ -107,10 +121,16 @@ export async function mountFlappyLearningView(root:HTMLElement,options:{state?:F
    }catch(e){if(token===epoch&&!disposed){const p=document.createElement('p');p.setAttribute('role','alert');p.textContent=e instanceof Error?e.message:String(e);experiment.replaceChildren(p);}}
   }
   if(focus&&token===epoch&&!disposed){const heading=host.querySelector<HTMLElement>('h1,h2')??host;heading.tabIndex=-1;heading.focus({preventScroll:true});root.querySelector('.flappy-lesson')?.scrollIntoView({block:'start',behavior:'instant'});}
+  } finally {
+   motion?.ready();
+  }
  }
  for(const [id,text]of tabs){const b=document.createElement('button');b.className='secondary';b.type='button';b.dataset.tab=id;b.textContent=text;b.onclick=()=>void show(id,'before',true);nav.append(b);}
- for(const [id,text]of pages){const b=document.createElement('button');b.className='secondary';b.type='button';b.dataset.page=id;b.textContent=text;b.onclick=()=>{if(currentPage!==id)void show(currentTab,id,true);};pageNav.append(b);}
+ for(const [id,text]of pages){const b=document.createElement('button');b.className='secondary';b.type='button';b.dataset.page=id;b.textContent=text;b.onclick=()=>navigation.run(async()=>{
+  if(currentPage===id)return;
+  await render(currentTab,id,true);await screenMotion?.finished;
+ });pageNav.append(b);}
 
  await show(tabs.some(([id])=>id===options.initialStep)?options.initialStep as ExperienceStep:'play',options.initialLesson??'before');
- return{getState,async reset(){teach=undefined;postRl=undefined;practice=undefined;human=[];modelRecords=[];notes={};imitationId='';publish();await show('play','before',true);},dispose(){disposed=true;epoch++;tour?.dispose();active?.dispose();menu.dispose();root.replaceChildren();}};
+ return{getState,async reset(){navigation.clear();teach=undefined;postRl=undefined;practice=undefined;human=[];modelRecords=[];notes={};imitationId='';publish();await render('play','before',true);},dispose(){disposed=true;epoch++;navigation.clear();screenMotion?.cancel();tour?.dispose();active?.dispose();pageMarker.dispose();menu.dispose();root.replaceChildren();}};
 }

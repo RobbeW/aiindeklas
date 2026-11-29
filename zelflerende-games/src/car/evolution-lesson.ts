@@ -1,3 +1,4 @@
+import { revealSection } from '../ui/screen-motion.ts';
 import '../styles/car-evolution-lesson.css';
 import {evolutionDiagramWeights,EXAMPLE_PARENTS} from './evolution-lesson-model.ts';
 
@@ -85,7 +86,9 @@ export function mountEvolutionLesson(root: HTMLElement, options: { onContinue: (
   let playing = !reducedMotion&&!options.manualTimeline;
   const stop = (): void => { if (timer !== undefined) win?.clearTimeout(timer); timer = undefined; view.dataset.animation = 'paused'; };
   const render = (manual = false): void => {
+    const changed = view.dataset.phase !== String(phase);
     view.dataset.phase = String(phase);
+    if (changed) revealSection(phasePanel);
     if (!compact) phaseTitle!.textContent = phases[phase].title;
     phaseCopy.textContent = compact ? compactCaptions[phase]! : phases[phase].text;
     step.textContent = `${phase + 1} / 4`;

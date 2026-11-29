@@ -1,3 +1,4 @@
+import { revealSection } from '../ui/screen-motion.ts';
 import { mountGameFullscreen } from '../ui/game-fullscreen.ts';
 import {CarRaceSession} from './race-session.ts';
 import type {CarSnapshot} from './policy-adapter.ts';
@@ -64,10 +65,10 @@ export function mountCarRaceView(root:HTMLElement,options:{document:CircuitDocum
   phase='lobby';start.hidden=false;if(newPlayers)input=new CarRaceInput(humans);session=new CarRaceSession(circuit,model,humans);clear();
   setup.hidden=false;overlay.hidden=true;q('.race-results').hidden=true;pauseButton.hidden=true;stamp='';renderSeats();updateSeats(readPads());tell('Kies de bediening en start de wedstrijd.');
  }
- function pause(reason='Even pauze.'){if(phase!=='running'&&phase!=='countdown')return;session.pause();phase='paused';clear();overlay.hidden=false;q('.race-count').textContent='Pauze';q('.race-pause-reason').textContent=reason;resume.hidden=false;pauseButton.hidden=true;setup.hidden=false;start.hidden=true;updateSeats(readPads());tell(reason);resume.focus({preventScroll:true});}
- function begin(){if(loading||document.hidden||!input.ready(readPads())||!['lobby','paused'].includes(phase))return;phase='countdown';countdown=performance.now();clear();setup.hidden=true;start.hidden=false;overlay.hidden=false;resume.hidden=true;q('.race-pause-reason').textContent='Klaar?';q('.race-count').textContent='3';pauseButton.hidden=false;canvas.focus({preventScroll:true});tell('De race start over drie seconden.');}
+ function pause(reason='Even pauze.'){if(phase!=='running'&&phase!=='countdown')return;session.pause();phase='paused';clear();overlay.hidden=false;revealSection(q('.race-overlay > div'));q('.race-count').textContent='Pauze';q('.race-pause-reason').textContent=reason;resume.hidden=false;pauseButton.hidden=true;setup.hidden=false;start.hidden=true;updateSeats(readPads());tell(reason);resume.focus({preventScroll:true});}
+ function begin(){if(loading||document.hidden||!input.ready(readPads())||!['lobby','paused'].includes(phase))return;phase='countdown';countdown=performance.now();clear();setup.hidden=true;start.hidden=false;overlay.hidden=false;revealSection(q('.race-overlay > div'));resume.hidden=true;q('.race-pause-reason').textContent='Klaar?';q('.race-count').textContent='3';pauseButton.hidden=false;canvas.focus({preventScroll:true});tell('De race start over drie seconden.');}
  function finish(){
-  phase='finished';clear();pauseButton.hidden=true;overlay.hidden=true;q('.race-results').hidden=false;
+  phase='finished';clear();pauseButton.hidden=true;overlay.hidden=true;q('.race-results').hidden=false;revealSection(q('.race-results'));
   const rows=session.standings,winners=rows.filter(r=>r.rank===1),title=winners.length>1?'Gelijkspel!':`${name(winners[0]!.id,humans)} wint!`;
   q('.race-result-title').textContent=title;q('.race-ranking').replaceChildren(...rows.map(r=>{const li=document.createElement('li');li.textContent=`${r.rank}. ${name(r.id,humans)} · ${r.result?.laps?'finish':decimal(r.world.progress.bestDistance/session.route.length*100)+'% van het circuit'} · ${decimal(r.world.steps/60)} s`;return li;}));
   tell(title);q('.race-result-title').focus({preventScroll:true});paint();

@@ -91,11 +91,30 @@ const languageShortLabel = otherLocale === "en" ? "EN" : "NL";
     const button = header.querySelector<HTMLButtonElement>("[data-menu-button]");
     const menu = header.querySelector<HTMLElement>("[data-menu]");
     if (!button || !menu) continue;
+    const marker = document.createElement('span');
+    marker.className = 'site-nav-marker';
+    marker.setAttribute('aria-hidden', 'true');
+    menu.append(marker);
+    const active = menu.querySelector<HTMLAnchorElement>('[aria-current="page"]');
+    const placeMarker = () => {
+      marker.hidden = !active?.getClientRects().length;
+      if (!active || marker.hidden) return;
+      const link = active.getBoundingClientRect();
+      const nav = menu.getBoundingClientRect();
+      Object.assign(marker.style, { insetInlineStart: `${link.left - nav.left + menu.scrollLeft + 9}px`, insetBlockStart: `${link.bottom - nav.top + menu.scrollTop - 5}px`, width: `${link.width - 18}px` });
+    };
+    const measure = new ResizeObserver(placeMarker);
+    measure.observe(menu);
+    if (active) measure.observe(active);
+    menu.addEventListener('scroll', placeMarker, { passive: true });
 
     const setOpen = (open: boolean) => {
       button.setAttribute("aria-expanded", String(open));
       menu.dataset.open = String(open);
+      menu.inert = !open && !desktopMenu.matches;
+      placeMarker();
     };
+    setOpen(false);
 
     button.addEventListener("click", () => setOpen(button.getAttribute("aria-expanded") !== "true"));
     menu.addEventListener("click", (event) => {
@@ -210,15 +229,19 @@ const languageShortLabel = otherLocale === "en" ? "EN" : "NL";
   :global(.site-js) .menu-button { display: inline-flex; }
 
 
-  @keyframes menu-enter {
-    from { opacity: 0; transform: translateY(-0.5rem); }
-    to { opacity: 1; transform: translateY(0); }
+  :global(.site-js) .primary-navigation {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out), display 150ms allow-discrete;
   }
+  :global(.site-js) .primary-navigation[data-open="true"] { opacity: 1; transform: none; }
+  :global(.site-js) .primary-navigation[data-open="false"] { pointer-events: none; }
+  @starting-style { :global(.site-js) .primary-navigation[data-open="true"] { opacity: 0; transform: translateY(-8px); } }
+  .primary-navigation :global(.site-nav-marker) { position: absolute; height: 2px; border-radius: 2px; background: var(--brand-purple); pointer-events: none; }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .primary-navigation[data-open="true"] {
-      animation: menu-enter var(--motion-fast) var(--ease-out) both;
-    }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.site-js) .primary-navigation { transform: none; transition: opacity 150ms var(--ease-out), display 150ms allow-discrete !important; }
+    @starting-style { :global(.site-js) .primary-navigation[data-open="true"] { transform: none; } }
   }
 
   .navigation-list {
@@ -265,7 +288,7 @@ const languageShortLabel = otherLocale === "en" ? "EN" : "NL";
     .primary-navigation[data-open="true"],
     :global(.site-js) .primary-navigation,
     :global(.site-js) .primary-navigation[data-open="true"] {
-      position: static;
+      position: relative;
       flex: 0 1 auto;
       display: flex;
       align-items: center;
@@ -274,6 +297,9 @@ const languageShortLabel = otherLocale === "en" ? "EN" : "NL";
       background: transparent;
       padding: 0;
       box-shadow: none;
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
     }
 
     .navigation-list { display: flex; align-items: center; }

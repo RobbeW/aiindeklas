@@ -382,24 +382,42 @@
     }
 
     .dots-nav {
+      position:relative;
       display:flex;
       justify-content:center;
       gap:0.3rem;
       margin-top:0.55rem;
     }
     .dot {
-      width:9px;
-      height:9px;
+      width:44px;
+      height:44px;
       border-radius:999px;
-      border:1px solid var(--border);
-      background:#ffffff;
+      border:0;
+      background:transparent;
       cursor:pointer;
       padding:0;
     }
-    .dot.active {
-      width:22px;
-      background:var(--brand-purple);
-      border-color:var(--brand-purple);
+    .dot::before { content:''; display:block; width:9px; height:9px; border:1px solid var(--border); border-radius:50%; background:var(--card); margin:auto; }
+    .dot.active::before { background:var(--brand-purple); border-color:var(--brand-purple); }
+    .exercise-marker {position:absolute; top:31px; width:22px; height:3px; border-radius:3px; background:var(--brand-purple); pointer-events:none;}
+    .knn-exercise-stage {position:relative;}
+    .knn-loader:not([hidden]) {display:grid; gap:.55rem; background:var(--card); padding:.65rem; border-radius:10px; pointer-events:none;}
+    .knn-exercise-stage > .knn-loader {position:absolute; inset:0; align-content:start;}
+    .knn-loader__line {display:flex; align-items:center; gap:.65rem; margin:0; color:var(--muted);}
+    .knn-dots {display:inline-flex; gap:4px;}
+    .knn-dots i {width:7px; height:7px; border-radius:50%; background:var(--brand-purple); animation:knn-dot 900ms ease infinite;}
+    .knn-dots i:nth-child(2) {animation-delay:120ms;}
+    .knn-dots i:nth-child(3) {animation-delay:240ms;}
+    .knn-placeholder {position:relative; overflow:hidden; min-height:54px; background:var(--border); border-radius:8px;}
+    .knn-placeholder:nth-child(2) {width:58%; min-height:15px;}
+    .knn-placeholder::after {content:''; position:absolute; inset:0; background:linear-gradient(90deg, transparent, var(--card), transparent); animation:knn-shimmer 1200ms ease infinite;}
+    @keyframes knn-dot {0%,100% {opacity:.52; transform:scale(.65);} 50% {opacity:1; transform:none;}}
+    @keyframes knn-shimmer {from {transform:translateX(-100%);} to {transform:translateX(100%);}}
+    @keyframes knn-pulse {0%,100% {opacity:.52;} 50% {opacity:1;}}
+    @media (prefers-reduced-motion:reduce) {
+      .knn-dots i,.knn-placeholder::after {animation-name:knn-pulse;}
+      .knn-placeholder::after {background:var(--card);}
+      .brand-btn {transition:none;}
     }
 
     .modal-overlay {
@@ -588,6 +606,7 @@
       <p>De uitleg en oefeningen laden zonder externe diensten. Kies hieronder om CodeMirror en jsPDF van jsDelivr te laden. Deze aanbieder kan je IP-adres ontvangen. De Python-omgeving (Pyodide) wordt pas van jsDelivr gedownload wanneer je voor het eerst Python uitvoert.</p>
       <button id="enable-online-resources" class="brand-btn" type="button">Laad lesbibliotheken</button>
       <p id="resource-choice-status" class="resource-choice__status" role="status" aria-live="polite">Python uitvoeren en PDF-export zijn uitgeschakeld tot je dit kiest.</p>
+      <div id="resource-loader" class="knn-loader" hidden aria-hidden="true"><span class="knn-loader__line"><span class="knn-dots"><i></i><i></i><i></i></span>Lesbibliotheken laden…</span><span class="knn-placeholder"></span><span class="knn-placeholder"></span></div>
     </section>
 
     <main class="layout">
@@ -833,10 +852,11 @@ print("We berekenen hieronder de afstanden:")
           <canvas id="ex3-canvas" class="graph-canvas" width="520" height="340" style="display:none;"></canvas>
         </article>
 
-        <div class="dots-nav">
+        <div class="dots-nav" role="group" aria-label="Oefeningen">
           <button class="dot active" data-ex="0" type="button"></button>
           <button class="dot" data-ex="1" type="button"></button>
           <button class="dot" data-ex="2" type="button"></button>
+          <span class="exercise-marker" aria-hidden="true"></span>
         </div>
       </section>
     </main>
@@ -937,6 +957,15 @@ print("We berekenen hieronder de afstanden:")
 
   <script>
     const $ = (id) => document.getElementById(id);
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    function reveal(element) {
+      if (document.hidden) return Promise.resolve();
+      const animation = element.animate(reducedMotion.matches
+        ? [{opacity:0},{opacity:1}]
+        : [{opacity:0, transform:'translateY(8px)'},{opacity:1, transform:'none'}],
+      {duration:260, easing:'cubic-bezier(.22,1,.36,1)'});
+      return animation.finished.catch(() => {});
+    }
 
     // Thema-toggle (op dit moment alleen een data-attribuut, geen echte dark-mode)
     (function initTheme() {
@@ -952,6 +981,7 @@ print("We berekenen hieronder de afstanden:")
     // External libraries are loaded only after an informed visitor action.
     let editor;
     let pyodideReady;
+    let resourceLoaderTimer;
     const resourceStatus = $("resource-choice-status");
     const loadExternalScript = (src) => new Promise((resolve, reject) => {
       const existing = document.querySelector(`script[src="${src}"]`);
@@ -976,8 +1006,13 @@ print("We berekenen hieronder de afstanden:")
 
     $("enable-online-resources").addEventListener("click", async (event) => {
       const button = event.currentTarget;
+      clearTimeout(resourceLoaderTimer);
       button.disabled = true;
       resourceStatus.textContent = "Lesbibliotheken worden geladen…";
+      $("resource-loader").hidden = false;
+      const editorPanel = document.querySelector('.editor-panel');
+      editorPanel.setAttribute('aria-busy', 'true');
+      const started = performance.now();
       try {
         await Promise.all([
           loadExternalStylesheet("https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.css"),
@@ -998,6 +1033,13 @@ print("We berekenen hieronder de afstanden:")
       } catch (error) {
         resourceStatus.textContent = error.message + " Controleer je verbinding en probeer opnieuw.";
         button.disabled = false;
+      } finally {
+        editorPanel.removeAttribute('aria-busy');
+        clearTimeout(resourceLoaderTimer);
+        resourceLoaderTimer = setTimeout(() => {
+          $("resource-loader").hidden = true;
+          if (editor) void reveal(editorPanel);
+        }, Math.max(0, 450 - (performance.now() - started)));
       }
     });
 
@@ -1041,22 +1083,77 @@ print("We berekenen hieronder de afstanden:")
       { id:"exercise-2", title:"Netflix-series en fans" }
     ];
     let currentExercise = 0;
+    let exerciseChanging = false;
+    let pendingExercise;
+    let markerLeft;
+    let markerMotion;
+    const nav = document.querySelector('.dots-nav');
+    const dots = [...nav.querySelectorAll('.dot')];
+    const marker = nav.querySelector('.exercise-marker');
+    const stage = document.createElement('div');
+    stage.className = 'knn-exercise-stage';
+    $(exercises[0].id).before(stage);
+    for (const exercise of exercises) stage.append($(exercise.id));
+    const exerciseLoader = $('resource-loader').cloneNode(true);
+    exerciseLoader.removeAttribute('id');
+    exerciseLoader.removeAttribute('aria-hidden');
+    exerciseLoader.querySelector('.knn-loader__line').lastChild.textContent = 'Oefening laden…';
+    exerciseLoader.querySelector('.knn-dots').setAttribute('aria-hidden', 'true');
+    exerciseLoader.setAttribute('role', 'status');
+    stage.append(exerciseLoader);
 
-    function setExercise(idx) {
+    function placeMarker(animate) {
+      const left = dots[currentExercise].offsetLeft + (dots[currentExercise].offsetWidth - marker.offsetWidth) / 2;
+      if (left === markerLeft) return;
+      const previous = markerLeft;
+      markerLeft = left;
+      marker.style.left = left + 'px';
+      markerMotion?.cancel();
+      if (animate && previous !== undefined) {
+        markerMotion = marker.animate(reducedMotion.matches
+          ? [{opacity:0},{opacity:1}]
+          : [{transform:'translateX(' + (previous - left) + 'px)'},{transform:'none'}],
+        {duration:260, easing:'cubic-bezier(.2,0,0,1)'});
+      }
+    }
+    new ResizeObserver(() => placeMarker(false)).observe(nav);
+
+    function setExercise(idx, animate = false) {
       currentExercise = idx;
       exercises.forEach((ex, i) => {
         $(ex.id).classList.toggle("hidden", i !== idx);
       });
-      document.querySelectorAll(".dot").forEach((dot, i) => {
+      dots.forEach((dot, i) => {
         dot.classList.toggle("active", i === idx);
+        if (i === idx) dot.setAttribute('aria-current', 'step');
+        else dot.removeAttribute('aria-current');
       });
       $("exercise-progress").textContent = "Oefening " + (idx + 1) + " van " + exercises.length;
+      placeMarker(animate);
     }
-    document.querySelectorAll(".dot").forEach(dot => {
-      dot.addEventListener("click", () => {
-        const idx = parseInt(dot.getAttribute("data-ex"), 10);
-        setExercise(idx);
-      });
+
+    async function showExercise(index) {
+      if (exerciseChanging) { pendingExercise = index; return; }
+      if (index === currentExercise) return;
+      exerciseChanging = true;
+      setExercise(index, !document.hidden);
+      const lesson = $(exercises[index].id);
+      if (!document.hidden) {
+        exerciseLoader.hidden = false;
+        lesson.setAttribute('aria-busy', 'true');
+        await new Promise(resolve => setTimeout(resolve, 450));
+        exerciseLoader.hidden = true;
+        lesson.removeAttribute('aria-busy');
+        await reveal(lesson);
+      }
+      exerciseChanging = false;
+      const next = pendingExercise;
+      pendingExercise = undefined;
+      if (next !== undefined) void showExercise(next);
+    }
+    dots.forEach((dot, index) => {
+      dot.setAttribute('aria-label', 'Oefening ' + (index + 1) + ' · ' + exercises[index].title);
+      dot.addEventListener('click', () => void showExercise(index));
     });
 
     // Feedback helper

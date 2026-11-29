@@ -136,8 +136,15 @@ function ResponsiveWorkshopDetail({ offer, open, onOpenChange, answers, contactL
     query.addEventListener("change", sync);
     return () => query.removeEventListener("change", sync);
   }, []);
+  React.useEffect(() => {
+    if (open || !trigger) return;
+    const frame = requestAnimationFrame(() => {
+      if (trigger.isConnected && (document.activeElement === document.body || contentRef.current?.contains(document.activeElement))) trigger.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [open, trigger]);
   if (!offer) return null;
-  const restoreFocus = (event: Event) => { event.preventDefault(); trigger?.focus(); };
+  const restoreFocus = (event: Event) => { event.preventDefault(); if (document.activeElement === document.body) trigger?.focus(); };
   const initialFocus = (event: Event) => { event.preventDefault(); contentRef.current?.focus(); };
   const categoryLabel = offer.subcategory ? labels.subcategoryLabels[offer.subcategory] : labels.categoryLabels[offer.category];
   const content = <WorkshopDetailContent containerRef={contentRef} offer={offer} categoryLabel={categoryLabel ?? offer.category} answers={answers} contactLink={contactLink} close={() => onOpenChange(false)} />;
@@ -178,6 +185,43 @@ export default function WorkshopExperience({ data, contactHref }: Props) {
   const [selected, setSelected] = React.useState<Offer | null>(null);
   const [detailOpen, setDetailOpen] = React.useState(false);
   const [detailTrigger, setDetailTrigger] = React.useState<HTMLButtonElement | null>(null);
+  const [motion, setMotion] = React.useState<{ phase: 'loading' | 'reveal'; label: string; shape: 'question' | 'results' } | null>(null);
+  const [screenVersion, setScreenVersion] = React.useState(0);
+  const screen = React.useRef<HTMLDivElement>(null);
+  const activeMotion = React.useRef(false);
+  const pendingMotion = React.useRef<(() => void) | undefined>(undefined);
+  const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  React.useEffect(() => () => { clearTimeout(timer.current); pendingMotion.current = undefined; activeMotion.current = false; }, []);
+  React.useLayoutEffect(() => {
+    if (!screenVersion) return;
+    const title = screen.current?.querySelector<HTMLElement>('legend, [data-screen-title]');
+    if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+  }, [screenVersion]);
+
+  const changeScreen = (action: () => void, label: string, shape: 'question' | 'results') => {
+    const begin = () => {
+      action();
+      setScreenVersion(version => version + 1);
+      if (document.hidden) return;
+      activeMotion.current = true;
+      setMotion({ phase: 'loading', label, shape });
+      timer.current = setTimeout(() => {
+        setMotion({ phase: 'reveal', label, shape });
+        timer.current = setTimeout(() => {
+          activeMotion.current = false;
+          const next = pendingMotion.current;
+          pendingMotion.current = undefined;
+          setMotion(null);
+          next?.();
+        }, 260);
+      }, 450);
+    };
+    if (activeMotion.current) pendingMotion.current = begin;
+    else begin();
+  };
+  const showQuestion = (action: () => void) => changeScreen(action, 'De vraag laden…', 'question');
+  const showResults = (action: () => void, label = 'De aanbevelingen laden…') => changeScreen(action, label, 'results');
 
   const enabledQuestions = (state: Answers) => data.questions.filter((question) => !question.conditionalNeed || state.need === question.conditionalNeed);
   const effectiveAnswers = (state: Answers) => state.need === "vakspecifiek" ? state : Object.fromEntries(Object.entries(state).filter(([key]) => key !== "subject"));
@@ -198,11 +242,14 @@ export default function WorkshopExperience({ data, contactHref }: Props) {
     } else url.searchParams.set("workshop_request", "1");
     return `${url.pathname}${url.search}`;
   };
-  const finish = (state: Answers) => setResults(rankWorkshopOffers({ offers: data.offers, relatedFor: (offer: Offer) => offer.related }, effectiveAnswers(state), data.ranking) as Offer[]);
+  const finish = (state: Answers) => {
+    const offers = rankWorkshopOffers({ offers: data.offers, relatedFor: (offer: Offer) => offer.related }, effectiveAnswers(state), data.ranking) as Offer[];
+    showResults(() => setResults(offers));
+  };
   const advance = (questionId: string, state: Answers) => {
     const enabled = enabledQuestions(state);
     const current = enabled.findIndex((question) => question.id === questionId);
-    if (current < enabled.length - 1) setActiveStep(current + 1);
+    if (current < enabled.length - 1) showQuestion(() => setActiveStep(current + 1));
     else finish(state);
   };
   const choose = (questionId: string, value: string) => {
@@ -226,6 +273,13 @@ export default function WorkshopExperience({ data, contactHref }: Props) {
         <CardDescription>Je antwoorden blijven bewaard wanneer je teruggaat.</CardDescription>
       </CardHeader>
       <CardContent>
+        <div ref={screen} className="interactive-screen" data-motion={motion?.phase}>
+        <p role="status" className="visually-hidden">{motion?.phase === 'loading' ? motion.label : ''}</p>
+        {motion?.phase === 'loading' && <div className="interactive-loader" data-shape={motion.shape} aria-hidden="true">
+          <p className="interactive-loader__status"><span className="interactive-loader__dots"><i /><i /><i /></span>{motion.label}</p>
+          <span className="interactive-loader__placeholder" /><span className="interactive-loader__placeholder" /><span className="interactive-loader__placeholder" />
+        </div>}
+        <div className="interactive-screen__content" aria-busy={motion?.phase === 'loading' || undefined}>
         {results === null ? <Questionnaire
           questions={questionModels}
           activeStep={activeStep}
@@ -246,12 +300,12 @@ export default function WorkshopExperience({ data, contactHref }: Props) {
               onSelect={(value) => choose(question.id, value)}
             />)}</div>
             <QuestionnaireActions>
-              {step > 1 ? <QuestionnairePrevious onClick={previous} /> : null}
+              {step > 1 ? <QuestionnairePrevious onClick={() => showQuestion(previous)} /> : null}
               {answer ? <QuestionnaireNext onClick={() => advance(question.id, effectiveAnswers(answers))} /> : null}
             </QuestionnaireActions>
           </>;
         }}</Questionnaire> : !catalogueMode ? <section aria-live="polite" data-recommendations>
-          <h3>{results.length ? "Dit past het best bij je vraag" : "Geen bevestigde sessie voor deze combinatie"}</h3>
+          <h3 tabIndex={-1} data-screen-title>{results.length ? "Dit past het best bij je vraag" : "Geen bevestigde sessie voor deze combinatie"}</h3>
           {results.length ? <div className="workshop-grid">{results.map((offer) => <WorkshopCard
             key={offer.id}
             offer={offer}
@@ -263,11 +317,11 @@ export default function WorkshopExperience({ data, contactHref }: Props) {
             <a className={buttonVariants()} href={contactLink(null, answers)}>Bespreek je vraag</a>
           </div>}
           <div className="workshop-actions">
-            <Button variant="ghost" onClick={() => { setResults(null); setActiveStep(Math.max(0, enabledQuestions(answers).length - 1)); }}>Pas keuzes aan</Button>
-            <Button variant="outline" onClick={() => setCatalogueMode(true)}>Bekijk het volledige aanbod</Button>
+            <Button variant="ghost" onClick={() => showQuestion(() => { setResults(null); setActiveStep(Math.max(0, enabledQuestions(answers).length - 1)); })}>Pas keuzes aan</Button>
+            <Button variant="outline" onClick={() => showResults(() => setCatalogueMode(true), 'Het volledige aanbod laden…')}>Bekijk het volledige aanbod</Button>
           </div>
         </section> : <section data-catalogue-mode>
-          <h3>Volledig aanbod</h3>
+          <h3 tabIndex={-1} data-screen-title>Volledig aanbod</h3>
           <div className="workshop-grid workshop-grid--catalogue">{data.offers.map((offer) => <WorkshopCard
             key={offer.id}
             offer={offer}
@@ -275,8 +329,10 @@ export default function WorkshopExperience({ data, contactHref }: Props) {
             labels={data}
             onOpen={(trigger) => openDetail(offer, trigger)}
           />)}</div>
-          <Button variant="ghost" onClick={() => setCatalogueMode(false)}>Terug naar mijn aanbevelingen</Button>
+          <Button variant="ghost" onClick={() => showResults(() => setCatalogueMode(false))}>Terug naar mijn aanbevelingen</Button>
         </section>}
+        </div>
+        </div>
       </CardContent>
     </Card>
     <ResponsiveWorkshopDetail

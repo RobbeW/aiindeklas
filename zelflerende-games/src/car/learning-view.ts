@@ -19,6 +19,8 @@ import type { EvaluationRecord } from '../evaluation/records.ts';
 import { stableIdentity } from '../core/identity.ts';
 import { MAX_ANSWER_LENGTH } from '../flappy/lesson-notes.ts';
 import type { CarLessonNotes,CarLessonStep,LessonPage } from './lesson-notes.ts';
+import { beginScreenLoad, latestNavigation } from '../ui/screen-motion.ts';
+import { mountActiveMarker } from '../ui/active-marker.ts';
 import intro from '../content/car-intro.nl.json';
 import '../styles/car-lesson.css';
 export interface CarLearningState {readonly document:CircuitDocument;readonly draft?:CircuitDocument;readonly library?:CircuitLibrary;readonly notes?:CarLessonNotes;readonly teach?:CarTeachState;readonly practice?:CarPracticeProgress;readonly records:readonly EvaluationRecord[];readonly evolution?:EvolutionProgress;}
@@ -30,15 +32,22 @@ export async function mountCarLearningView(root:HTMLElement,options:{state?:CarL
  let state:CarLearningState=options.state??{document:createInitialLibrary().entries[0]!.document,records:[]},disposed=false,epoch=0;
  if(!state.library){let library=createInitialLibrary();try{assertTrainingTrack(state.document);if(!library.entries.some(e=>trackIdentity(e.document)===trackIdentity(state.document)))library=saveCircuit(library,'Mijn bewaarde circuit',state.document);}catch{/* Reserved legacy test document remains available to drive, outside training. */}state={...state,library};}
  let active:{dispose():void}|undefined,currentStep:CarLessonStep='play',currentPage:LessonPage='before';
+ let screenMotion: ReturnType<typeof beginScreenLoad> | undefined;
+ const navigation = latestNavigation();
  root.innerHTML='<main class="car-learning car-lesson"><div class="exercise-menu"><nav aria-label="Leerroute raceauto"></nav></div><nav class="lesson-pages" aria-label="Onderdelen van de oefening"></nav><div class="lesson-page-content"></div><nav class="lesson-actions" aria-label="Verder in deze oefening"></nav></main>';
  const nav=root.querySelector<HTMLElement>('.exercise-menu nav')!,stage=root.querySelector<HTMLElement>('.lesson-page-content')!,pageNav=root.querySelector<HTMLElement>('.lesson-pages')!,actions=root.querySelector<HTMLElement>('.lesson-actions')!;
  const menu=mountNavigationDrawer(root.querySelector<HTMLElement>('.exercise-menu')!,{label:'Open oefeningen',kind:'exercise'});
+ const pageMarker = mountActiveMarker(pageNav);
  const publish=()=>{if(!disposed)options.onChange?.(state);};
  const all=[...entries,...legacy];
  const addAction=(text:string,step:CarLessonStep,page:LessonPage,secondary=false)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.className=secondary?'secondary':'';b.onclick=()=>show(step,page,true);actions.append(b);};
  const answer=(field:'prediction'|'reflection',label:string)=>{const wrap=document.createElement('div');wrap.className='lesson-answer';const l=document.createElement('label'),input=document.createElement('textarea');input.id=`car-answer-${currentStep}-${field}`;input.rows=3;input.maxLength=MAX_ANSWER_LENGTH;input.value=state.notes?.[currentStep]?.[field]??'';l.htmlFor=input.id;l.textContent=label;const step=currentStep;input.oninput=()=>{state={...state,notes:{...state.notes,[step]:{prediction:'',reflection:'',...state.notes?.[step],[field]:input.value}}};publish();};wrap.append(l,input);return wrap;};
  const useDocument=(document:CircuitDocument)=>{buildRoute(document);const changed=trackIdentity(document)!==trackIdentity(state.document);state={...state,document,draft:document,...(changed?{practice:undefined,teach:state.teach?{...state.teach,stale:!!state.teach.imitation}:undefined}:{})};publish();};
  function show(step:CarLessonStep,page:LessonPage='before',focus=false){
+  if(!focus){render(step,page,false);return;}
+  navigation.run(async()=>{render(step,page,true);await screenMotion?.finished;});
+ }
+ function render(step:CarLessonStep,page:LessonPage,focus:boolean){
   if(disposed)return;if(step==='edit'&&page==='after')page='experiment';
   const token=++epoch;active?.dispose();active=undefined;currentStep=step;currentPage=page;
   const phase=intro.phases.find(p=>p.id===step)!;const index=entries.findIndex(([id])=>id===step);
@@ -48,6 +57,7 @@ export async function mountCarLearningView(root:HTMLElement,options:{state?:CarL
    if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   }
   menu.setCurrent(all.find(([id])=>id===step)![1]);options.onStepChange?.(step,page);actions.replaceChildren();
+  screenMotion?.cancel();
   const host=document.createElement('div');host.className=`car-lesson-screen car-lesson-screen--${page}`;stage.replaceChildren(host);
   if(page==='before'){
    host.innerHTML=`<section class="card car-brief"><p class="eyebrow">${esc(all.find(([id])=>id===step)![1])} · Vooraf</p><h1 tabindex="-1">${esc(phase.title)}</h1>${step==='population'?'':`<p class="lesson-explanation">${esc(phase.explanation)}</p>`}<div class="car-illustration-host"></div><div class="car-answers"></div></section>`;
@@ -103,10 +113,18 @@ export async function mountCarLearningView(root:HTMLElement,options:{state?:CarL
    }catch(e){const p=document.createElement('p');p.setAttribute('role','alert');p.textContent=e instanceof Error?e.message:String(e);experiment.append(p);}
    const duplicate=experiment.querySelector('h2');if(duplicate?.textContent?.replace(/[.!?]+$/,'')===phase.title.replace(/[.!?]+$/,''))duplicate.hidden=true;
   }
-  if(focus){const heading=host.querySelector<HTMLElement>('h1')!;heading.focus({preventScroll:true});root.scrollIntoView({block:'start',behavior:'instant'});}
+  if(focus){
+   const label = page === 'experiment' ? 'Het circuit klaarmaken…' : page === 'after' ? 'Je terugblik openen…' : 'De rijles openen…';
+   screenMotion = beginScreenLoad(stage, host, label, page==='experiment'?(step==='edit'?'editor':'playfield'):page==='after'?'results':'reading');
+   screenMotion.ready();
+   const heading=host.querySelector<HTMLElement>('h1')!;heading.focus({preventScroll:true});root.scrollIntoView({block:'start',behavior:'instant'});
+  }
  }
  for(const [key,text]of entries){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=text;b.dataset.step=key;b.onclick=()=>show(key,'before',true);nav.append(b);}
- for(const[key,text]of pages){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=text;b.dataset.page=key;b.onclick=()=>{if(currentPage!==key)show(currentStep,key,true);};pageNav.append(b);}
+ for(const[key,text]of pages){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=text;b.dataset.page=key;b.onclick=()=>navigation.run(async()=>{
+  if(currentPage===key)return;
+  render(currentStep,key,true);await screenMotion?.finished;
+ });pageNav.append(b);}
  publish();show(all.some(([id])=>id===options.initialStep)?options.initialStep as CarLessonStep:'play',options.initialLesson??'before');
- return{getState:()=>state,dispose(){disposed=true;epoch++;active?.dispose();menu.dispose();root.replaceChildren();}};
+ return{getState:()=>state,dispose(){disposed=true;epoch++;navigation.clear();screenMotion?.cancel();active?.dispose();pageMarker.dispose();menu.dispose();root.replaceChildren();}};
 }

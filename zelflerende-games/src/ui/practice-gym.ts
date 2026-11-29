@@ -1,3 +1,4 @@
+import { revealSection } from './screen-motion.ts';
 import {trainingGymScene} from './training-gym.ts';
 import '../styles/practice-gym.css';
 import type { PracticeModelCheck } from '../learning/practice-check.ts';
@@ -28,7 +29,7 @@ export function mountPracticeGym(trigger:HTMLButtonElement,actions:{onPause:()=>
   const close=()=>{if(dialog.open)dialog.close();if(trigger.isConnected)trigger.focus({preventScroll:true});};
   const update=(p:PracticeGymProgress)=>{
     if(disposed)return;const wasActive=current?.status==='running'||current?.status==='paused';current=p;
-    const active=p.status==='running'||p.status==='paused';dialog.dataset.state=p.status;dialog.dataset.animation=animationPaused?'paused':'playing';
+    const active=p.status==='running'||p.status==='paused';const stateChanged=dialog.dataset.state!==p.status;dialog.dataset.state=p.status;dialog.dataset.animation=animationPaused?'paused':'playing';
     q('.gym-heading').textContent=p.status==='complete'?'Training klaar.':p.status==='stopped'?'Training gestopt.':p.status==='paused'?'Even pauze.':p.status==='error'?'Trainen is onderbroken.':'Even naar de gym.';
     const bar=q<HTMLProgressElement>('.gym-progress');bar.max=p.budget;bar.value=p.completed;
     q('.gym-count').textContent=`${p.completed} / ${p.budget} rondes`;
@@ -38,6 +39,7 @@ export function mountPracticeGym(trigger:HTMLButtonElement,actions:{onPause:()=>
     q('.gym-status').textContent=p.message;q('.gym-status').setAttribute('role',p.status==='error'?'alert':'status');
     pause.hidden=stop.hidden=animation.hidden=!active;pause.textContent=p.status==='paused'?'Hervat training':'Pauzeer training';
     back.hidden=active;test.hidden=active||!p.canTest;
+    if(stateChanged&&dialog.open)revealSection(q('.gym-heading'));
     if(wasActive&&!active&&dialog.open)(p.canTest?test:back).focus({preventScroll:true});
   };
   const cancel=(event:Event)=>{event.preventDefault();if(current?.status==='running'||current?.status==='paused')actions.onStop();else close();};

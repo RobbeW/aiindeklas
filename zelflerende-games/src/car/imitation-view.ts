@@ -1,3 +1,4 @@
+import { revealSection } from '../ui/screen-motion.ts';
 import { WORKLOADS } from '../config/workload-presets.ts';
 import type { CircuitDocument } from '../tracks/document.ts';
 import { mountCarTeachView } from './teach-view.ts';
@@ -24,10 +25,10 @@ export function mountCarImitationView(root:HTMLElement,options:{document:Circuit
   fit.onclick=()=>{try{const splits=splitCarEpisodes(state.episodes);if(!splits.training.length||!splits.control.length)throw new Error('Verzamel minimaal één trainingspoging en één controlepoging.');
     invalidate();const token=++epoch;running=true;controls();status.textContent='Imitatie leert van de trainingsvoorbeelden…';
     const job=jobs.start({initialSnapshot:state.initial,episodes:state.episodes,updateBudget:WORKLOADS.supervisedUpdates},p=>{if(disposed||token!==epoch)return;status.textContent=`Training: ${p.completedUpdates}/250 updates`;});
-    void job.promise.then(result=>{if(disposed||token!==epoch)return;state={...state,imitation:validateCarSnapshot(result.snapshot),stale:false};status.textContent='Imitatie klaar. Bekijk hoe die rijdt.';publish();}).catch(e=>{if(!disposed&&token===epoch)status.textContent=e instanceof Error?e.message:String(e);}).finally(()=>{if(!disposed&&token===epoch){running=false;controls();}});
+    void job.promise.then(result=>{if(disposed||token!==epoch)return;state={...state,imitation:validateCarSnapshot(result.snapshot),stale:false};status.textContent='Imitatie klaar. Bekijk hoe die rijdt.';revealSection(status);publish();}).catch(e=>{if(!disposed&&token===epoch)status.textContent=e instanceof Error?e.message:String(e);}).finally(()=>{if(!disposed&&token===epoch){running=false;controls();}});
   }catch(e){status.textContent=e instanceof Error?e.message:String(e);}};
   cancel.onclick=()=>{epoch++;jobs.cancel();running=false;status.textContent='Training gestopt. Onvoltooide training wordt niet bewaard.';pause.textContent='Pauzeer training';controls();};
   pause.onclick=()=>{if(pause.textContent==='Pauzeer training'){jobs.pause();pause.textContent='Hervat training';}else{jobs.resume();pause.textContent='Pauzeer training';}};
-  watch.onclick=()=>{if(!state.imitation||state.stale)return;clone?.dispose();const policy=restoreCarSnapshot(state.imitation);clone=mountCarPlayView(q('.car-clone'),{document:options.document,worldVersion:state.imitation.worldVersion,getSeed:()=>2005,controller:o=>policy.action(o),controllerLabel:`Imitatie · test op hetzelfde circuit`});q('.car-clone').scrollIntoView({block:'start'});};
+  watch.onclick=()=>{if(!state.imitation||state.stale)return;clone?.dispose();const policy=restoreCarSnapshot(state.imitation);clone=mountCarPlayView(q('.car-clone'),{document:options.document,worldVersion:state.imitation.worldVersion,getSeed:()=>2005,controller:o=>policy.action(o),controllerLabel:`Imitatie · test op hetzelfde circuit`});revealSection(q('.car-clone'));q('.car-clone').scrollIntoView({block:'start'});};
   return{getState:()=>state,dispose(){disposed=true;epoch++;jobs.dispose();collector.dispose();clone?.dispose();root.replaceChildren();}};
 }

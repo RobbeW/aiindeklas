@@ -1,3 +1,4 @@
+import { revealSection } from './screen-motion.ts';
 import { startTrainingGym,updateTrainingGym,type TrainingGymState,type TrainingGymEvent } from './training-gym-state.ts';
 import '../styles/training-gym.css';
 let gymNumber=0;
@@ -17,12 +18,13 @@ export function mountTrainingGym(trigger:HTMLButtonElement,onCancel:()=>void){
  const q=<T extends HTMLElement>(selector:string)=>dialog.querySelector<T>(selector)!;
  const status=q('.gym-status'),count=q('.gym-count'),bar=q<HTMLProgressElement>('.gym-progress'),animation=q<HTMLButtonElement>('.gym-animation-toggle'),stop=q<HTMLButtonElement>('.gym-stop'),back=q<HTMLButtonElement>('.gym-return'),result=q('.gym-result-copy');
  let state:TrainingGymState|undefined,disposed=false;
- const render=()=>{if(!state)return;const active=state.status==='running'||state.status==='stopping';dialog.dataset.state=state.status;bar.max=state.budget;bar.value=state.completed;
+ const render=()=>{if(!state)return;const active=state.status==='running'||state.status==='stopping';const stateChanged=dialog.dataset.state!==state.status;dialog.dataset.state=state.status;bar.max=state.budget;bar.value=state.completed;
   count.textContent=`${state.completed} van ${state.budget} oefenrondes · ${Math.floor(state.completed/state.budget*100)}%`;
   q('.gym-heading').textContent=state.status==='complete'?'Training klaar.':state.status==='cancelled'?'Training gestopt.':state.status==='error'?'Trainen lukt nog niet.':'Even naar de gym.';
   status.setAttribute('role',state.status==='error'?'alert':'status');if(status.textContent!==state.message)status.textContent=state.message;
   stop.hidden=!active;stop.disabled=state.status==='stopping';animation.hidden=!active;animation.disabled=state.status==='stopping';back.hidden=active;result.hidden=active||state.status==='complete';
   result.textContent=state.status==='complete'?'':state.status==='cancelled'?'Je voorbeelden blijven bewaard. Je kunt opnieuw trainen.':'Kies Terug naar experiment om je voorbeelden aan te passen.';
+  if(stateChanged&&dialog.open)revealSection(q('.gym-heading'));
   if(!active&&dialog.open)back.focus({preventScroll:true});
  };
  const close=()=>{if(dialog.open)dialog.close();if(trigger.isConnected)trigger.focus({preventScroll:true});};

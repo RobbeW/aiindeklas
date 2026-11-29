@@ -1,3 +1,4 @@
+import { revealSection } from '../ui/screen-motion.ts';
 import { mountGameFullscreen } from '../ui/game-fullscreen.ts';
 import {ArenaControllers,type ArenaInputMode,type ArenaPad} from '../input/arena-controllers.ts';
 import {advanceFixedFrame} from '../core/fixed-step.ts';
@@ -50,7 +51,7 @@ export async function mountFlappyArenaView(root:HTMLElement,options:{snapshot?:P
   if(newPlayers){const heading=q('#arena-title');heading.tabIndex=-1;heading.focus({preventScroll:true});}else start.focus({preventScroll:true});
  };
  const finish=()=>{
-  phase='finished';arena.dataset.phase=phase;pauseButton.hidden=true;overlay.hidden=true;results.hidden=false;
+  phase='finished';arena.dataset.phase=phase;pauseButton.hidden=true;overlay.hidden=true;results.hidden=false;revealSection(results);
   const snapshot=session.snapshot,winners=snapshot.standings.filter(s=>s.rank===1);
   const title=winners.length>1?'Gelijkspel!':`${names[winners[0]!.id]} wint deze ronde!`;
   q('#arena-result-title').textContent=title;tell(title);
@@ -59,12 +60,12 @@ export async function mountFlappyArenaView(root:HTMLElement,options:{snapshot?:P
  };
  const pause=(reason:string)=>{
   if(phase!=='running'&&phase!=='countdown')return;
-  if(session.snapshot.phase==='running')session.pause();phase='paused';pauseReason=reason;arena.dataset.phase=phase;overlay.hidden=false;count.textContent='Pauze';q('.arena-overlay-label').textContent='Even wachten';resume.hidden=false;resume.disabled=!controls.allReady;pauseButton.hidden=true;clearInput();tell(reason);resume.focus({preventScroll:true});
+  if(session.snapshot.phase==='running')session.pause();phase='paused';pauseReason=reason;arena.dataset.phase=phase;overlay.hidden=false;revealSection(q('.arena-overlay > div'));count.textContent='Pauze';q('.arena-overlay-label').textContent='Even wachten';resume.hidden=false;resume.disabled=!controls.allReady;pauseButton.hidden=true;clearInput();tell(reason);resume.focus({preventScroll:true});
  };
  const beginCountdown=()=>{
   if(!loaded||!controls.allReady||(phase!=='lobby'&&phase!=='paused'))return;
   if(document.hidden)return;
-  countdownResume=session.snapshot.phase==='paused';phase='countdown';arena.dataset.phase=phase;countdownAt=performance.now();lastCount='';overlay.hidden=false;resume.hidden=true;pauseDetail.textContent='';start.hidden=true;pauseButton.hidden=false;pauseButton.textContent='Pauzeer';q('.arena-overlay-label').textContent='Iedereen klaar?';clearInput();tell('We beginnen over drie seconden.');
+  countdownResume=session.snapshot.phase==='paused';phase='countdown';arena.dataset.phase=phase;countdownAt=performance.now();lastCount='';overlay.hidden=false;revealSection(q('.arena-overlay > div'));resume.hidden=true;pauseDetail.textContent='';start.hidden=true;pauseButton.hidden=false;pauseButton.textContent='Pauzeer';q('.arena-overlay-label').textContent='Iedereen klaar?';clearInput();tell('We beginnen over drie seconden.');
  };
  const keyboardToggle=()=>{
   if(phase!=='lobby')return;

@@ -1,0 +1,107 @@
+.has-screen-loader {
+  position: relative;
+  min-block-size: 230px;
+}
+
+.screen-loader {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  padding: clamp(16px, 4vw, 24px);
+  border-radius: 16px;
+  background: var(--card);
+  pointer-events: none;
+}
+
+.boot-screen > .screen-loader {
+  inset-inline: 16px;
+  max-inline-size: 1168px;
+  margin: 16px auto 0;
+}
+
+.screen-loader__status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.screen-loader__dots { display: inline-flex; flex: none; gap: 4px; }
+.screen-loader__dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand-purple);
+  animation: screen-dot 900ms var(--ease-standard) infinite;
+}
+.screen-loader__dots i:nth-child(2) { animation-delay: 120ms; }
+.screen-loader__dots i:nth-child(3) { animation-delay: 240ms; }
+
+.screen-loader__skeletons {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 12px;
+}
+
+.screen-loader__skeleton {
+  position: relative;
+  min-block-size: 106px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f1ebff;
+}
+
+.screen-loader__skeleton:first-child {
+  grid-column: 1 / -1;
+  inline-size: min(60%, 320px);
+  min-block-size: 20px;
+}
+
+.screen-loader[data-shape="playfield"] .screen-loader__skeleton:nth-child(2) { min-block-size: clamp(170px, 30vh, 270px); }
+.screen-loader[data-shape="editor"] .screen-loader__skeleton:nth-child(2) {
+  min-block-size: 230px;
+  background-image: linear-gradient(#e2ddea 1px, transparent 1px), linear-gradient(90deg, #e2ddea 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.screen-loader[data-shape="results"] .screen-loader__skeletons { grid-template-columns: 1fr; }
+.screen-loader[data-shape="results"] .screen-loader__skeleton:not(:first-child) { min-block-size: 56px; }
+
+.app-stage details[open] > :not(summary) { animation: screen-fade 150ms var(--ease-out) both; }
+.app-stage details[open]:focus-within > :not(summary):focus-within { animation: none; }
+
+:where(.parallel-layout, .parallel-fast-note, .parallel-fast-result, .parallel-model-check, .gym-model-check, .gym-result-copy,
+  .model-match-results, .evo-garage, .evo-live-scene, .grid-custom, .circuit-replace-choice):not([hidden]),
+.training-gym[open] { animation: screen-rise var(--motion-medium) var(--ease-out) both; }
+
+.screen-loader__skeleton::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--card), transparent);
+  animation: screen-shimmer 1200ms var(--ease-standard) infinite;
+  content: '';
+}
+
+.screen-reveal { animation: screen-rise var(--motion-medium) var(--ease-out) both; }
+
+@keyframes screen-dot {
+  0%, 100% { opacity: 0.52; transform: scale(0.65); }
+  50% { opacity: 1; transform: none; }
+}
+
+@keyframes screen-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes screen-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes screen-pulse { 0%, 100% { opacity: 0.52; } 50% { opacity: 1; } }
+@keyframes screen-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-reveal { animation-name: screen-fade; }
+  :where(.parallel-layout, .parallel-fast-note, .parallel-fast-result, .parallel-model-check, .gym-model-check, .gym-result-copy,
+    .model-match-results, .evo-garage, .evo-live-scene, .grid-custom, .circuit-replace-choice):not([hidden]),
+  .training-gym[open], .training-gym[open] :is(.gym-model-check, .gym-result-copy):not([hidden]) {
+    animation: screen-fade var(--motion-medium) var(--ease-out) both !important;
+  }
+  .screen-loader__dots i, .screen-loader__skeleton::after { animation-name: screen-pulse; }
+  .screen-loader__skeleton::after { background: rgb(255 255 255 / 28%); }
+}

@@ -27,6 +27,7 @@ const english = lang === "en";
     let opener = null;
     const setHidden = (hidden) => {
       notice.hidden = hidden;
+      notice.inert = hidden;
       document.querySelectorAll("[data-privacy-open]").forEach((control) => control.setAttribute("aria-expanded", String(!hidden)));
       if (!hidden && opener) dismiss?.focus({ preventScroll: true });
       if (hidden && opener) { opener.focus({ preventScroll: true }); opener = null; }
@@ -73,9 +74,12 @@ const english = lang === "en";
     cursor: pointer;
   }
   .privacy-notice__dismiss:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
-  @media (prefers-reduced-motion: no-preference) {
-    .privacy-notice:not([hidden]) { animation: privacy-in 180ms ease-out; }
-    @keyframes privacy-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .privacy-notice { opacity: 1; transform: none; transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), display 180ms allow-discrete; }
+  .privacy-notice[hidden] { opacity: 0; transform: translateY(8px); pointer-events: none; }
+  @starting-style { .privacy-notice:not([hidden]) { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .privacy-notice, .privacy-notice[hidden] { transform: none; transition: opacity 180ms var(--ease-out), display 180ms allow-discrete !important; }
+    @starting-style { .privacy-notice:not([hidden]) { transform: none; } }
   }
   .privacy-notice__inner {
     display: flex;

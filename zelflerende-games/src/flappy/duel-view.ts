@@ -1,3 +1,4 @@
+import { revealSection } from '../ui/screen-motion.ts';
 import { mountGameFullscreen } from '../ui/game-fullscreen.ts';
 import { createFlappyInput } from "../input/flappy-input.ts";
 import { advanceFlappyFrame } from "./play-view.ts";
@@ -137,6 +138,7 @@ export async function mountFlappyDuelView(
   const showSnapshot = (next: DuelSnapshot): void => {
     if (next.playerWorld !== snapshot.playerWorld) playerRenderer?.render(next.playerWorld);
     if (next.computerWorld !== snapshot.computerWorld) computerRenderer?.render(next.computerWorld);
+    const justFinished = !!next.completion && !snapshot.completion;
     snapshot = next;
     updateSide(next.playerWorld.steps, next.playerPipesPassed, next.playerResult, playerSummary);
     updateSide(next.computerWorld.steps, next.computerPipesPassed, next.computerResult, computerSummary);
@@ -145,6 +147,7 @@ export async function mountFlappyDuelView(
 
     if (next.completion) {
       status.textContent = `${winnerMessage(next.completion.winner)} Jij: ${next.completion.player.pipesPassed} punten en ${(next.completion.player.survivalSteps * PHYSICS.dt).toFixed(1)} s. Computer: ${next.completion.computer.pipesPassed} punten en ${(next.completion.computer.survivalSteps * PHYSICS.dt).toFixed(1)} s.`;
+      if (justFinished) revealSection(status);
       pauseButton.disabled = true;
       pauseButton.textContent = "Pauzeer";
       flapButton.disabled = true;
