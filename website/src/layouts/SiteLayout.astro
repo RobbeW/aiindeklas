@@ -39,6 +39,7 @@ const {
 const translationLinks = hasDirectTranslation && alternatePath
   ? [{ lang, path: canonicalPath ?? Astro.url.pathname }, { lang: lang === "en" ? "nl-BE" as const : "en" as const, path: alternatePath }]
   : [];
+const showLaunch = sourceHome || canonicalPath === '/about';
 ---
 
 <BaseLayout
@@ -54,6 +55,19 @@ const translationLinks = hasDirectTranslation && alternatePath
   modifiedAt={modifiedAt}
 >
   <slot name="head" slot="head" />
+  <!-- A classic script in <head>, so the listener exists before the first paint fires `pagereveal`
+       (a deferred module script can miss it). While the native page transition plays, the page's own entry
+       animation stands down; if the browser skips the transition, the entry animation runs instead and the
+       rejected `ready` promise is handled rather than reported as an uncaught error. -->
+  <script is:inline slot="head">addEventListener('pagereveal',function(e){var t=e.viewTransition,d=document.documentElement;if(!t)return;d.dataset.siteHandoff='native';t.ready.catch(function(){delete d.dataset.siteHandoff});t.finished.catch(function(){})});</script>
+  {showLaunch && (
+    <Fragment slot="head">
+      <!-- Before the first paint: hide the page behind the launch background when the launch will show.
+           SiteLaunch clears the class once the panel mounts; it clears itself after 4 s if scripts never run. -->
+      <style is:inline>html.site-launch-pending{background:var(--brand-purple-dark,#3700b3)}html.site-launch-pending .site-frame{visibility:hidden}</style>
+      <script is:inline>(function(){var d=document.documentElement;try{var n=performance.getEntriesByType('navigation')[0];if(document.hidden||location.hash||(n&&n.type==='back_forward')||sessionStorage.getItem('rw-site-launched'))return;d.classList.add('site-launch-pending');setTimeout(function(){d.classList.remove('site-launch-pending')},4000)}catch(e){d.classList.remove('site-launch-pending')}})();</script>
+    </Fragment>
+  )}
   <div class="site-frame">
     <SiteHeader
       lang={lang}
@@ -65,12 +79,5 @@ const translationLinks = hasDirectTranslation && alternatePath
     <SiteFooter lang={lang} sourceHome={sourceHome} />
     <PrivacyNotice lang={lang} />
   </div>
-  {(sourceHome || canonicalPath === '/about') && <SiteLaunch lang={lang} />}
+  {showLaunch && <SiteLaunch lang={lang} />}
 </BaseLayout>
-
-<script>
-  window.addEventListener('pagereveal', event => {
-    const transition = (event as Event & { viewTransition?: ViewTransition }).viewTransition;
-    if (transition) document.documentElement.dataset.siteHandoff = 'native';
-  });
-</script>

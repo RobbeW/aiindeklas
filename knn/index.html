@@ -11,14 +11,14 @@
 
   <style>
     :root {
-      --brand-purple:#5200FF;
-      --brand-green:#00FF99;
-      --bg:#F9F8FC;
-      --ink:#1A224C;
-      --muted:#9aa3b2;
-      --card:#ffffff;
-      --border:#e2e4f0;
-      --danger:#d7263d;
+      /* Copy of the brand tokens (brand_motion.md); this standalone tool cannot import website/src/styles/tokens.css. */
+      --brand-purple:#5200FF; --brand-purple-dark:#3700B3; --brand-aqua:#3DFFD0;
+      --bg:#F8F7F3; --card:#FFFFFF; --ink:#160033; --muted:#625B70; --border:#E2DDEA;
+      --success:#00a66a; --danger:#d0006f;
+      --brand-soft:color-mix(in srgb, var(--brand-purple) 7%, var(--card));
+      --field-border:color-mix(in srgb, var(--muted) 75%, var(--card));
+      --font-body:system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      --motion-fast:150ms; --motion-medium:260ms; --ease-standard:cubic-bezier(0.2, 0, 0, 1); --ease-out:cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -26,7 +26,7 @@
     }
     body {
       margin:0;
-      font-family:Roboto, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family:var(--font-body);
       background:var(--bg);
       color:var(--ink);
     }
@@ -37,7 +37,7 @@
     }
     header {
       border-bottom:1px solid var(--border);
-      background:linear-gradient(90deg, #f7f5ff, #f5fffb);
+      background:linear-gradient(90deg, var(--brand-soft), color-mix(in srgb, var(--brand-aqua) 7%, var(--card)));
       padding:0.5rem 1.5rem;
       display:flex;
       align-items:center;
@@ -73,13 +73,13 @@
       font-size:0.8rem;
       font-weight:500;
       background:var(--brand-purple);
-      color:#fff;
+      color:var(--card);
       cursor:pointer;
       display:inline-flex;
       align-items:center;
       gap:0.35rem;
-      box-shadow:0 4px 12px rgba(82,0,255,0.35);
-      transition:background 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+      box-shadow:0 4px 12px color-mix(in srgb, var(--brand-purple) 35%, transparent);
+      transition:transform var(--motion-fast) var(--ease-standard);
     }
     .brand-btn.small {
       padding:0.25rem 0.7rem;
@@ -87,17 +87,17 @@
       box-shadow:none;
     }
     .brand-btn.secondary {
-      background:#ffffff;
+      background:var(--card);
       color:var(--ink);
       border-color:var(--border);
       box-shadow:none;
     }
     .brand-btn:hover {
       transform:translateY(-1px);
-      box-shadow:0 6px 18px rgba(82,0,255,0.4);
+      box-shadow:0 6px 18px color-mix(in srgb, var(--brand-purple) 40%, transparent);
     }
     .brand-btn.secondary:hover {
-      box-shadow:0 4px 10px rgba(0,0,0,0.08);
+      box-shadow:0 4px 10px color-mix(in srgb, var(--ink) 8%, transparent);
     }
     .theme-toggle {
       border-radius:999px;
@@ -121,12 +121,12 @@
     .editor-panel,
     .exercise-panel {
       background:var(--card);
-      border-radius:18px;
+      border-radius:16px;
       border:1px solid var(--border);
       padding:0.75rem 0.85rem;
       display:flex;
       flex-direction:column;
-      box-shadow:0 12px 32px rgba(15,23,42,0.06);
+      box-shadow:0 12px 32px color-mix(in srgb, var(--ink) 6%, transparent);
     }
     .editor-panel {
       flex:3;
@@ -180,7 +180,7 @@
       align-items:center;
       justify-content:space-between;
       gap:0.5rem;
-      background:linear-gradient(90deg, #fafbff, #f6f9ff);
+      background:var(--bg);
     }
     .run-btn {
       border-radius:999px;
@@ -188,8 +188,8 @@
       padding:0.3rem 0.8rem;
       font-size:0.8rem;
       font-weight:500;
-      background:var(--brand-green);
-      color:#041017;
+      background:var(--brand-aqua);
+      color:var(--ink);
       cursor:pointer;
       display:inline-flex;
       align-items:center;
@@ -204,7 +204,7 @@
       margin-top:0.5rem;
       border-radius:12px;
       border:1px dashed var(--border);
-      background:rgba(9,9,22,0.03);
+      background:color-mix(in srgb, var(--ink) 3%, transparent);
       padding:0.4rem 0.5rem;
     }
     .output-label {
@@ -245,7 +245,7 @@
       border-radius:14px;
       border:1px solid var(--border);
       padding:0.75rem 0.8rem 0.6rem;
-      background:radial-gradient(circle at 0 0, rgba(82,0,255,0.05), transparent 55%);
+      background:radial-gradient(circle at 0 0, color-mix(in srgb, var(--brand-purple) 5%, transparent), transparent 55%);
     }
     .exercise-card.hidden {
       display:none;
@@ -276,7 +276,7 @@
     }
 
     .formularium-card {
-      background:#ffffff;
+      background:var(--card);
       margin-bottom:0.7rem;
     }
 
@@ -293,7 +293,7 @@
       text-align:center;
     }
     .data-table th {
-      background:rgba(82,0,255,0.06);
+      background:color-mix(in srgb, var(--brand-purple) 6%, transparent);
       font-weight:600;
     }
     .data-table td.label {
@@ -324,15 +324,15 @@
       border-radius:10px;
       border:1px solid var(--border);
       padding:0.35rem 0.45rem;
-      background:rgba(0,0,0,0.015);
+      background:color-mix(in srgb, var(--ink) 1.5%, transparent);
     }
     .feedback-box.ok {
-      border-color:#16a34a;
-      background:rgba(22,163,74,0.06);
+      border-color:var(--success);
+      background:color-mix(in srgb, var(--success) 6%, transparent);
     }
     .feedback-box.bad {
       border-color:var(--danger);
-      background:rgba(215,38,61,0.06);
+      background:color-mix(in srgb, var(--danger) 6%, transparent);
     }
     .feedback-title {
       font-weight:600;
@@ -348,7 +348,7 @@
       margin-top:0.45rem;
       border-radius:12px;
       border:1px solid var(--border);
-      background:#ffffff;
+      background:var(--card);
     }
 
     .radio-row {
@@ -374,8 +374,8 @@
     }
     .input-row input[type="text"] {
       padding:0.25rem 0.4rem;
-      border-radius:8px;
-      border:1px solid var(--border);
+      border-radius:10px;
+      border:1px solid var(--field-border);
       font-size:0.85rem;
       min-width:0;
       flex:0 0 130px;
@@ -405,33 +405,38 @@
     .knn-exercise-stage > .knn-loader {position:absolute; inset:0; align-content:start;}
     .knn-loader__line {display:flex; align-items:center; gap:.65rem; margin:0; color:var(--muted);}
     .knn-dots {display:inline-flex; gap:4px;}
-    .knn-dots i {width:7px; height:7px; border-radius:50%; background:var(--brand-purple); animation:knn-dot 900ms ease infinite;}
+    .knn-dots i {width:7px; height:7px; border-radius:50%; background:var(--brand-purple); animation:knn-dot 900ms var(--ease-standard) infinite;}
     .knn-dots i:nth-child(2) {animation-delay:120ms;}
     .knn-dots i:nth-child(3) {animation-delay:240ms;}
-    .knn-placeholder {position:relative; overflow:hidden; min-height:54px; background:var(--border); border-radius:8px;}
+    .knn-placeholder {position:relative; overflow:hidden; min-height:54px; background:var(--border); border-radius:10px;}
     .knn-placeholder:nth-child(2) {width:58%; min-height:15px;}
-    .knn-placeholder::after {content:''; position:absolute; inset:0; background:linear-gradient(90deg, transparent, var(--card), transparent); animation:knn-shimmer 1200ms ease infinite;}
+    .knn-placeholder::after {content:''; position:absolute; inset:0; background:linear-gradient(90deg, transparent, var(--card), transparent); animation:knn-shimmer 1200ms var(--ease-standard) infinite;}
     @keyframes knn-dot {0%,100% {opacity:.52; transform:scale(.65);} 50% {opacity:1; transform:none;}}
     @keyframes knn-shimmer {from {transform:translateX(-100%);} to {transform:translateX(100%);}}
     @keyframes knn-pulse {0%,100% {opacity:.52;} 50% {opacity:1;}}
     @media (prefers-reduced-motion:reduce) {
       .knn-dots i,.knn-placeholder::after {animation-name:knn-pulse;}
       .knn-placeholder::after {background:var(--card);}
-      .brand-btn {transition:none;}
+      .brand-btn:hover {transform:none;}
+      .modal-overlay .modal-box {transform:none;}
+      .skip-link {opacity:0; pointer-events:none; transform:none; transition:opacity var(--motion-fast) var(--ease-out);}
+      .skip-link:focus {opacity:1; pointer-events:auto;}
     }
 
     .modal-overlay {
       position:fixed;
       inset:0;
-      background:rgba(249,248,252,0.9);
+      background:color-mix(in srgb, var(--bg) 90%, transparent);
       display:flex;
       align-items:center;
       justify-content:center;
       z-index:40;
       opacity:0;
       pointer-events:none;
-      transition:opacity 0.15s ease;
+      transition:opacity var(--motion-medium) var(--ease-out);
     }
+    .modal-overlay .modal-box {transform:translateY(8px); transition:transform var(--motion-medium) var(--ease-out);}
+    .modal-overlay.visible .modal-box {transform:none;}
     .modal-overlay.visible {
       opacity:1;
       pointer-events:auto;
@@ -439,11 +444,11 @@
     .modal-box {
       width:100%;
       max-width:540px;
-      border-radius:18px;
+      border-radius:16px;
       background:var(--card);
       border:1px solid var(--border);
       padding:1rem 1.1rem 0.9rem;
-      box-shadow:0 18px 42px rgba(15,23,42,0.25);
+      box-shadow:0 18px 42px color-mix(in srgb, var(--ink) 25%, transparent);
       position:relative;
     }
     .modal-box h2 {
@@ -466,7 +471,7 @@
       border:1px solid var(--border);
       padding:0.4rem 0.45rem;
       font-size:0.78rem;
-      background:radial-gradient(circle at 0 0, rgba(0,255,153,0.12), transparent 55%);
+      background:radial-gradient(circle at 0 0, color-mix(in srgb, var(--brand-aqua) 12%, transparent), transparent 55%);
     }
     .intro-card h3 {
       margin:0 0 0.2rem;
@@ -485,7 +490,7 @@
       gap:0.35rem;
       padding:0.25rem 0.55rem;
       border-radius:999px;
-      background:#f2f4ff;
+      background:var(--brand-soft);
       font-size:0.8rem;
     }
     .brand-icon-small {
@@ -497,7 +502,7 @@
       justify-content:center;
       font-size:0.75rem;
       font-weight:800;
-      color:#fff;
+      color:var(--card);
     }
     .brand-tiktok { background:#000000; }
     .brand-spotify { background:#1DB954; }
@@ -542,8 +547,8 @@
       gap:0.15rem;
     }
     .export-input {
-      border-radius:8px;
-      border:1px solid var(--border);
+      border-radius:10px;
+      border:1px solid var(--field-border);
       padding:0.3rem 0.45rem;
       font-size:0.85rem;
       max-width:260px;
@@ -564,7 +569,7 @@
       padding:0.85rem 1rem;
       border:1px solid var(--border);
       border-radius:14px;
-      background:#fff;
+      background:var(--card);
     }
     .resource-choice h2 { margin:0 0 0.35rem; font-size:1rem; }
     .resource-choice p { margin:0 0 0.6rem; max-width:75ch; font-size:0.88rem; }
@@ -580,9 +585,14 @@
         max-height:none;
       }
     }
+    :is(a, button, input, textarea, select, summary, [tabindex]):focus-visible {outline:3px solid var(--ink); outline-offset:3px; box-shadow:0 0 0 6px var(--card);}
+    .modal-box:focus-visible {outline-offset:-3px; box-shadow:none;}
+    .skip-link {position:fixed; z-index:100; top:0.75rem; left:0.75rem; border-radius:999px; color:var(--card); background:var(--ink); padding:0.75rem 1rem; transform:translateY(-200%); transition:transform var(--motion-fast) var(--ease-out);}
+    .skip-link:focus {transform:none;}
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Ga naar de oefeningen</a>
   <div class="page">
     <header>
       <div class="brand-block">
@@ -609,7 +619,7 @@
       <div id="resource-loader" class="knn-loader" hidden aria-hidden="true"><span class="knn-loader__line"><span class="knn-dots"><i></i><i></i><i></i></span>Lesbibliotheken laden…</span><span class="knn-placeholder"></span><span class="knn-placeholder"></span></div>
     </section>
 
-    <main class="layout">
+    <main class="layout" id="main-content">
       <!-- LINKERKANT — PYTHON EDITOR -->
       <section class="editor-panel">
         <div class="editor-header">
@@ -864,9 +874,9 @@ print("We berekenen hieronder de afstanden:")
 
   <!-- EXPORT MODAL -->
   <div id="export-modal" class="modal-overlay">
-    <div class="modal-box">
-      <button id="export-close" class="modal-close-btn" type="button">x</button>
-      <h2>Exporteren naar PDF</h2>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="export-title" tabindex="-1">
+      <button id="export-close" class="modal-close-btn" type="button" aria-label="Sluiten">x</button>
+      <h2 id="export-title">Exporteren naar PDF</h2>
       <p class="modal-lead">
         Maak een eenvoudige PDF met je huidige code, uitvoer en antwoorden op de oefeningen.
       </p>
@@ -892,9 +902,9 @@ print("We berekenen hieronder de afstanden:")
 
   <!-- INTRO MODAL -->
   <div id="intro-modal" class="modal-overlay visible">
-    <div class="modal-box">
-      <button id="intro-close" class="modal-close-btn" type="button">x</button>
-      <h2>Wat doen “dichtste buren” in machine learning?</h2>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="intro-title" tabindex="-1">
+      <button id="intro-close" class="modal-close-btn" type="button" aria-label="Sluiten">x</button>
+      <h2 id="intro-title">Wat doen “dichtste buren” in machine learning?</h2>
       <p class="modal-lead">
         In deze omgeving oefen je met het k-nabije-buren-algoritme (k-nearest neighbours). Je leert hoe “afstand”
         tussen personen of profielen leidt tot aanbevelingen.
@@ -1189,7 +1199,7 @@ print("We berekenen hieronder de afstanden:")
       ctx.stroke();
 
       ctx.fillStyle = "#1A224C";
-      ctx.font = "10px Roboto, Arial";
+      ctx.font = "10px system-ui, Arial";
       ctx.fillText("x", w-padding+10, h-padding+3);
       ctx.fillText("y", padding-10, padding-12);
 
@@ -1230,7 +1240,7 @@ print("We berekenen hieronder de afstanden:")
         const mx = (x1 + x2)/2;
         const my = (y1 + y2)/2;
         ctx.fillStyle = "#1A224C";
-        ctx.font = "10px Roboto, Arial";
+        ctx.font = "10px system-ui, Arial";
         ctx.fillText("d ≈ " + d.toFixed(2), mx + 4, my - 4);
       });
 
@@ -1242,13 +1252,13 @@ print("We berekenen hieronder de afstanden:")
         ctx.arc(cx, cy, p.name === "Noah" ? 6 : 5, 0, Math.PI*2);
         ctx.fill();
 
-        ctx.font = "11px Roboto, Arial";
+        ctx.font = "11px system-ui, Arial";
         ctx.fillStyle = "#111827";
         const label = p.name === "Noah" ? "Noah (doel)" : p.name;
         ctx.fillText(label, cx + 8, cy - 4);
       });
 
-      ctx.font = "10px Roboto, Arial";
+      ctx.font = "10px system-ui, Arial";
       ctx.fillStyle = "#6b7280";
       ctx.fillText("Lijnen tonen de 2D-afstand van Noah tot de andere klanten.", padding, padding - 12);
     }
@@ -1273,7 +1283,7 @@ print("We berekenen hieronder de afstanden:")
       ctx.stroke();
 
       ctx.fillStyle = "#1A224C";
-      ctx.font = "10px Roboto, Arial";
+      ctx.font = "10px system-ui, Arial";
       ctx.fillText("P1 (zonnecrème)", padding, h-padding+22);
       ctx.save();
       ctx.translate(16, (h-padding+padding)/2);
@@ -1308,13 +1318,13 @@ print("We berekenen hieronder de afstanden:")
         ctx.arc(cx, cy, c.name === "Noah" ? 6 : 5, 0, Math.PI*2);
         ctx.fill();
 
-        ctx.font = "11px Roboto, Arial";
+        ctx.font = "11px system-ui, Arial";
         ctx.fillStyle = "#111827";
         const label = c.name === "Noah" ? "Noah (?)" : c.name;
         ctx.fillText(label, cx + 8, cy - 4);
       });
 
-      ctx.font = "10px Roboto, Arial";
+      ctx.font = "10px system-ui, Arial";
       ctx.fillStyle = "#6b7280";
       ctx.fillText("Groen = kocht zwembroek, rood = geen zwembroek, paars = Noah.", padding, padding - 12);
     }
@@ -1339,7 +1349,7 @@ print("We berekenen hieronder de afstanden:")
       ctx.stroke();
 
       ctx.fillStyle = "#1A224C";
-      ctx.font = "10px Roboto, Arial";
+      ctx.font = "10px system-ui, Arial";
       ctx.fillText("Stranger Things (afl.)", padding, h-padding+22);
       ctx.save();
       ctx.translate(18, (h-padding+padding)/2);
@@ -1377,11 +1387,11 @@ print("We berekenen hieronder de afstanden:")
         ctx.arc(cx, cy, c.name === "Noah" ? 6 : 5, 0, Math.PI*2);
         ctx.fill();
 
-        ctx.font = "11px Roboto, Arial";
+        ctx.font = "11px system-ui, Arial";
         ctx.fillStyle = "#111827";
         ctx.fillText(c.name, cx + 8, cy - 4);
 
-        ctx.font = "9px Roboto, Arial";
+        ctx.font = "9px system-ui, Arial";
         ctx.fillStyle = "#4b5563";
         ctx.fillText("OP: " + c.op, cx + 8, cy + 8);
       });
@@ -1409,11 +1419,11 @@ print("We berekenen hieronder de afstanden:")
         const mx = (x1 + x2)/2;
         const my = (y1 + y2)/2;
         ctx.fillStyle = "#1A224C";
-        ctx.font = "10px Roboto, Arial";
+        ctx.font = "10px system-ui, Arial";
         ctx.fillText("d3D ≈ " + d.toFixed(2), mx + 4, my - 4);
       });
 
-      ctx.font = "10px Roboto, Arial";
+      ctx.font = "10px system-ui, Arial";
       ctx.fillStyle = "#6b7280";
       ctx.fillText("Lijnen tonen de 3D-afstand tot Noah; assen tonen alleen Stranger Things en Wednesday.", padding, padding - 14);
     }
@@ -1489,14 +1499,25 @@ print("We berekenen hieronder de afstanden:")
       drawExercise3Graph();
     });
 
+    // Dialogs: the page behind is inert while one is open, focus moves in and returns, Escape closes.
+    function makeDialog(overlay) {
+      const box = overlay.querySelector('.modal-box');
+      const behind = [document.querySelector('.page'), document.querySelector('.skip-link')];
+      let opener = null;
+      const setOpen = (open) => { overlay.classList.toggle('visible', open); overlay.inert = !open; behind.forEach(el => { if (el) el.inert = open; }); };
+      overlay.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); });
+      function open(from) { opener = from || null; setOpen(true); box.focus({ preventScroll:true }); }
+      function close() { if (!overlay.classList.contains('visible')) return; setOpen(false); opener?.focus({ preventScroll:true }); opener = null; }
+      if (overlay.classList.contains('visible')) open(); else overlay.inert = true;
+      return { open, close };
+    }
+
     // Intro-modal
     (function initIntroModal() {
       const overlay = $("intro-modal");
       const ok = $("intro-ok");
       const close = $("intro-close");
-      function hide() {
-        overlay.classList.remove("visible");
-      }
+      const { close: hide } = makeDialog(overlay);
       ok.addEventListener("click", hide);
       close.addEventListener("click", hide);
       overlay.addEventListener("click", (e) => {
@@ -1512,12 +1533,9 @@ print("We berekenen hieronder de afstanden:")
       const cancelBtn = $("export-cancel");
       const genBtn = $("export-generate");
 
-      function open() {
-        overlay.classList.add("visible");
-      }
-      function close() {
-        overlay.classList.remove("visible");
-      }
+      const dialog = makeDialog(overlay);
+      const open = () => dialog.open(openBtn);
+      const close = dialog.close;
 
       openBtn.addEventListener("click", open);
       closeBtn.addEventListener("click", close);
@@ -1605,7 +1623,7 @@ print("We berekenen hieronder de afstanden:")
 
       genBtn.addEventListener("click", async () => {
         await generatePDF();
-        overlay.classList.remove("visible");
+        close();
       });
     })();
 

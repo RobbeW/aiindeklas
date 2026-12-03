@@ -2,26 +2,27 @@
 const english = Astro.props.lang === 'en';
 ---
 <template id="site-launch-template">
-  <div class="site-launch" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="site-launch-title" aria-describedby="site-launch-caption site-launch-skip">
-    <div class="site-launch__content">
-      <div class="site-launch__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <p class="site-launch__title" id="site-launch-title">Robbe Wulgaert</p>
-      <p id="site-launch-caption">{english ? 'Teaching, technology and AI in the classroom' : 'Onderwijs, technologie en AI in de klas'}</p>
-      <p class="visually-hidden" id="site-launch-skip">{english ? 'Press any key or tap to continue.' : 'Druk op een toets of tik om verder te gaan.'}</p>
-    </div>
+  <div class="site-launch" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="site-launch-title" aria-describedby="site-launch-skip">
+    <p class="site-launch__wordmark" aria-hidden="true">
+      <span class="site-launch__ai">AI</span>
+      <span class="site-launch__in">in de</span>
+      <span class="site-launch__klas">Klas<i></i></span>
+    </p>
+    <p class="visually-hidden" id="site-launch-title" lang="nl-BE">AI in de Klas</p>
+    <p class="visually-hidden" id="site-launch-skip">{english ? 'Press any key or tap to continue.' : 'Druk op een toets of tik om verder te gaan.'}</p>
   </div>
 </template>
 
 <script>
+  // The boot snippet in SiteLayout's <head> sets this class before the first paint when the launch should show,
+  // and hides the page behind a purple background until the panel mounts (it clears itself after 4 s).
+  const root = document.documentElement;
   const template = document.querySelector<HTMLTemplateElement>('#site-launch-template');
   const frame = document.querySelector<HTMLElement>('.site-frame');
   const firstVisit = () => {
-    if (document.hidden || location.hash || performance.getEntriesByType('navigation').some(entry => (entry as PerformanceNavigationTiming).type === 'back_forward')) return false;
-    try {
-      if (sessionStorage.getItem('rw-site-launched')) return false;
-      sessionStorage.setItem('rw-site-launched', '1');
-      return true;
-    } catch { return false; }
+    if (!root.classList.contains('site-launch-pending') || document.hidden) return false;
+    try { sessionStorage.setItem('rw-site-launched', '1'); } catch { /* Blocked storage: the launch may show again. */ }
+    return true;
   };
 
   if (template && frame && firstVisit()) {
@@ -37,43 +38,59 @@ const english = Astro.props.lang === 'en';
       clearTimeout(leaving);
       launch.remove();
       frame.inert = false;
-      document.documentElement.classList.remove('site-launching');
+      root.classList.remove('site-launching', 'site-launch-pending');
       if (previous instanceof HTMLElement && frame.contains(previous)) previous.focus({ preventScroll: true });
     };
+    // The last piece (the aqua underline) lands at 790 ms; hold until 1.2 s, then fade out in 240 ms.
     const hold = setTimeout(() => {
       launch.classList.add('site-launch--leaving');
       leaving = setTimeout(dismiss, 240);
     }, 1200);
-    document.addEventListener('keydown', dismiss, capture);
-    document.addEventListener('pointerdown', dismiss, capture);
+    document.addEventListener('keydown', event => {
+      // Tab moves focus into the page as soon as the panel is gone; other keys only skip the launch.
+      if (event.key !== 'Tab') event.stopImmediatePropagation();
+      dismiss();
+    }, capture);
+    document.addEventListener('pointerdown', () => {
+      dismiss();
+      // The press only skips the launch: swallow the click it would otherwise land on the page underneath.
+      const swallow = (event: Event) => { event.preventDefault(); event.stopImmediatePropagation(); };
+      document.addEventListener('pointerup', () => {
+        document.addEventListener('click', swallow, { capture: true, once: true });
+        setTimeout(() => document.removeEventListener('click', swallow, { capture: true }), 0);
+      }, { capture: true, once: true });
+    }, capture);
     document.addEventListener('dragover', event => event.preventDefault(), capture);
-    document.addEventListener('drop', event => { event.preventDefault(); dismiss(); }, capture);
+    document.addEventListener('drop', event => { event.preventDefault(); event.stopImmediatePropagation(); dismiss(); }, capture);
     document.addEventListener('visibilitychange', () => { if (document.hidden) dismiss(); }, capture);
     window.addEventListener('pagehide', dismiss, capture);
     frame.inert = true;
-    document.documentElement.classList.add('site-launching');
-    document.body.append(launch);
+    root.classList.add('site-launching');
+    // First in <body>, so the next Tab after the panel goes to the skip link rather than past the page.
+    document.body.prepend(launch);
+    root.classList.remove('site-launch-pending');
     launch.focus({ preventScroll: true });
+  } else {
+    root.classList.remove('site-launch-pending');
   }
 </script>
 
 <style>
   :global(html.site-launching) { overflow: hidden; }
-  .site-launch { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; overflow: auto; text-align: center; color: var(--card); background: radial-gradient(ellipse at 50% 35%, var(--brand-purple), var(--brand-purple-dark) 84%); padding: 1.5rem; outline: none; }
+  .site-launch { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; overflow: auto; text-align: center; color: var(--color-on-brand); background: radial-gradient(ellipse at 50% 35%, var(--brand-purple), var(--brand-purple-dark) 84%); padding: 1.5rem; outline: none; }
   .site-launch--leaving { animation: site-fade-out 240ms var(--ease-out) both; }
-  .site-launch__mark { position: relative; width: 140px; height: 107px; margin: 0 auto 1.25rem; }
-  .site-launch__mark i { position: absolute; display: block; background: var(--card); animation: site-mark-in 400ms var(--delay, 0ms) var(--ease-out) both; }
-  .site-launch__mark i:first-child { left: 12px; bottom: 8px; width: 54px; height: 60px; border-radius: 7px 12px 3px 7px; transform: skewY(9deg); }
-  .site-launch__mark i:nth-child(2) { --delay: 130ms; right: 12px; bottom: 8px; width: 54px; height: 60px; border-radius: 12px 7px 7px 3px; transform: skewY(-9deg); }
-  .site-launch__mark i:nth-child(3) { --delay: 260ms; width: 8px; height: 54px; bottom: 2px; left: 66px; border-radius: 6px; background: #cdb9ff; }
-  .site-launch__mark i:nth-child(4) { --delay: 390ms; width: 16px; height: 16px; top: 7px; left: 62px; border-radius: 50%; background: var(--brand-aqua); }
-  .site-launch__title, #site-launch-caption { margin: 0; animation: site-rise 520ms 340ms var(--ease-out) both; }
-  .site-launch__title { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 850; }
-  #site-launch-caption { margin-top: .5rem; color: var(--brand-aqua); animation-delay: 460ms; }
-  @keyframes site-mark-in { from { opacity: 0; translate: 0 9px; scale: .82; } to { opacity: 1; translate: 0 0; scale: 1; } }
+  .site-launch__wordmark { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .16em .3em; margin: 0; font-size: clamp(2.5rem, 8vw, 4.75rem); font-weight: 850; line-height: 1.1; letter-spacing: -0.02em; }
+  .site-launch__wordmark > span { display: inline-block; animation: site-word-in 400ms var(--delay, 0ms) var(--ease-out) both; }
+  .site-launch__wordmark > .site-launch__ai { padding: .02em .26em .06em; border-radius: var(--radius-brand); color: var(--brand-purple); background: var(--card); animation-name: site-word-pop; }
+  .site-launch__in { --delay: 130ms; }
+  .site-launch__klas { --delay: 260ms; position: relative; }
+  .site-launch__klas i { position: absolute; inset-inline: 0; inset-block-end: -.14em; block-size: .13em; border-radius: .1em; background: var(--brand-aqua); transform-origin: left center; animation: site-underline-in 400ms 390ms var(--ease-out) both; }
+  @keyframes site-word-pop { from { opacity: 0; scale: .82; } to { opacity: 1; scale: 1; } }
+  @keyframes site-word-in { from { opacity: 0; translate: -12px 0; } to { opacity: 1; translate: 0 0; } }
+  @keyframes site-underline-in { from { opacity: 0; scale: 0 1; } to { opacity: 1; scale: 1 1; } }
   @media (prefers-reduced-motion: reduce) {
     .site-launch--leaving { animation-duration: 240ms !important; }
-    .site-launch__mark i { animation-name: site-fade; animation-duration: 400ms !important; }
-    .site-launch__title, #site-launch-caption { animation-name: site-fade; animation-duration: 520ms !important; }
+    .site-launch__wordmark > span, .site-launch__wordmark > .site-launch__ai { animation-name: site-fade !important; animation-duration: 400ms !important; }
+    .site-launch__klas i { animation-name: site-fade !important; animation-duration: 400ms !important; }
   }
 </style>

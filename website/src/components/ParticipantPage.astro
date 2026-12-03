@@ -35,7 +35,9 @@ const renderedBlocks = await Promise.all(data.blocks.map(async (block) => block.
     shell?.remove();
     heading?.focus({ preventScroll: true });
   };
-  if (sessionStorage.getItem(key) === 'granted') reveal();
+  let granted = false;
+  try { granted = sessionStorage.getItem(key) === 'granted'; } catch { /* Blocked storage: ask for the code again. */ }
+  if (granted) reveal();
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const error = form.querySelector('[data-courtesy-error]');
@@ -43,7 +45,10 @@ const renderedBlocks = await Promise.all(data.blocks.map(async (block) => block.
     const code = new FormData(form).get('code');
     const bytes = new TextEncoder().encode(`${salt}:${code}`);
     const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), (byte) => byte.toString(16).padStart(2, '0')).join('');
-    if (hash === digest) { sessionStorage.setItem(key, 'granted'); reveal(); }
+    if (hash === digest) {
+      try { sessionStorage.setItem(key, 'granted'); } catch { /* Blocked storage: the code is asked again next visit. */ }
+      reveal();
+    }
     else error?.removeAttribute('hidden');
   });
 </script>}

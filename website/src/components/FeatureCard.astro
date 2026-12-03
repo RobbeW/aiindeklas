@@ -30,10 +30,7 @@ const { number, title, text, href, linkLabel, hrefLang } = Astro.props;
     background: var(--color-surface);
     padding: clamp(1.35rem, 3vw, 2rem);
     box-shadow: var(--shadow-card);
-    transition: transform var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard);
   }
-
-  .feature-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-soft); }
 
   .feature-number {
     display: grid;

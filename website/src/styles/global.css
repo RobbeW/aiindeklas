@@ -11,8 +11,11 @@ html {
   background: var(--color-background);
   font-family: var(--font-body);
   line-height: var(--line-height-body);
-  scroll-behavior: smooth;
   text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 body { min-width: 320px; min-height: 100vh; margin: 0; }
@@ -108,7 +111,7 @@ summary:focus-visible {
   top: 0.75rem;
   left: 0.75rem;
   border-radius: var(--radius-pill);
-  color: white;
+  color: var(--color-on-brand);
   background: var(--color-ink);
   padding: 0.75rem 1rem;
   transform: translateY(-200%);
@@ -155,18 +158,15 @@ summary:focus-visible {
   padding: 0.72rem 1.15rem;
   font-weight: 850;
   text-decoration: none;
-  transition:
-    transform var(--motion-fast) var(--ease-standard),
-    box-shadow var(--motion-fast) var(--ease-standard),
-    background var(--motion-fast) var(--ease-standard);
+  transition: transform var(--motion-fast) var(--ease-standard);
 }
 
 .button:hover { transform: translateY(-1px); }
-.button--primary { color: white; background: var(--color-brand); box-shadow: var(--shadow-action); }
+.button--primary { color: var(--color-on-brand); background: var(--color-brand); box-shadow: var(--shadow-action); }
 .button--primary:hover { background: var(--color-brand-dark); }
 .button--secondary { border-color: var(--color-line); color: var(--color-ink); background: var(--color-surface); }
 
-.ui-button { display:inline-flex; min-height:44px; align-items:center; justify-content:center; gap:.45rem; border:1px solid transparent; border-radius:var(--radius-brand); padding:.65rem 1rem; color:var(--primary-foreground); background:var(--primary); font:inherit; font-weight:750; line-height:1.2; text-decoration:none; cursor:pointer; transition:transform var(--motion-fast) var(--ease-standard),background var(--motion-fast) var(--ease-standard),box-shadow var(--motion-fast) var(--ease-standard); }
+.ui-button { display:inline-flex; min-height:44px; align-items:center; justify-content:center; gap:.45rem; border:1px solid transparent; border-radius:var(--radius-brand); padding:.65rem 1rem; color:var(--primary-foreground); background:var(--primary); font:inherit; font-weight:750; line-height:1.2; text-decoration:none; cursor:pointer; transition:transform var(--motion-fast) var(--ease-standard); }
 .ui-button:hover { transform:translateY(-1px); background:var(--brand-purple-dark); }
 .ui-button:disabled { opacity:.55; cursor:not-allowed; }
 .ui-button--secondary,.ui-button--outline { border-color:var(--border); color:var(--foreground); background:var(--card); }
@@ -206,7 +206,7 @@ summary:focus-visible {
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
-  transition: transform var(--motion-fast) var(--ease-standard), background var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard);
+  transition: transform var(--motion-fast) var(--ease-standard);
 }
 
 .content-button--primary { color: var(--color-surface); background: var(--color-brand); box-shadow: var(--shadow-card); }
@@ -255,13 +255,11 @@ summary:focus-visible {
   .button { border-color: ButtonText; }
 }
 
+/* Reduced motion keeps the same timing but drops movement: no hover lift, no sliding skip link,
+   no rotating accordion icon. Fades and loader pulses live in site-motion.css. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
+  :is(.button, .ui-button, .content-button):hover { transform: none; }
+  .skip-link { opacity: 0; pointer-events: none; transform: none; transition: opacity var(--motion-fast) var(--ease-out); }
+  .skip-link:focus { opacity: 1; pointer-events: auto; }
+  .ui-accordion__indicator { transition: none; }
 }

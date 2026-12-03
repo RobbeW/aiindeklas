@@ -41,15 +41,15 @@ const breakIndex = titleBreakAfter ? title.indexOf(titleBreakAfter) + titleBreak
 
   .page-hero--brand {
     position: relative;
-    color: white;
+    color: var(--color-on-brand);
     background:
-      radial-gradient(circle at 90% 15%, rgb(61 255 208 / 28%), transparent 28rem),
-      linear-gradient(140deg, var(--color-brand-dark), var(--color-brand) 62%, #6a2cff);
+      radial-gradient(circle at 90% 15%, color-mix(in srgb, var(--brand-aqua) 28%, transparent), transparent 28rem),
+      linear-gradient(140deg, var(--color-brand-dark), var(--color-brand) 62%, color-mix(in srgb, var(--brand-purple) 88%, var(--card)));
   }
 
   .page-hero--light {
     background:
-      radial-gradient(circle at 85% 10%, rgb(82 0 255 / 13%), transparent 24rem),
+      radial-gradient(circle at 85% 10%, color-mix(in srgb, var(--brand-purple) 13%, transparent), transparent 24rem),
       var(--color-background);
   }
 
@@ -82,14 +82,13 @@ const breakIndex = titleBreakAfter ? title.indexOf(titleBreakAfter) + titleBreak
   .page-hero--light .lead { color: var(--color-muted); opacity: 1; }
   .hero-actions:empty,
   .hero-aside:empty { display: none; }
-  .hero-aside--image { overflow: hidden; border-radius: 1.25rem; aspect-ratio: 4 / 3; box-shadow: 0 1.25rem 3rem rgb(19 11 56 / 16%); }
+  .hero-aside--image { overflow: hidden; border-radius: var(--radius-hero); aspect-ratio: 4 / 3; box-shadow: var(--shadow-soft); }
   .hero-aside--image img { width: 100%; height: 100%; display: block; object-fit: cover; }
-  .page-hero--brand .hero-aside--image { border: 1px solid rgb(255 255 255 / 32%); }
+  .page-hero--brand .hero-aside--image { border: 1px solid var(--color-border-on-dark); }
   .hero-actions { margin-top: 2rem; }
 
   @media (min-width: 52rem) {
     .page-hero-grid:has(.hero-aside:not(:empty)) { grid-template-columns: minmax(0, 1.45fr) minmax(17rem, 0.75fr); }
   }
 
-  @media (prefers-reduced-motion: reduce) { .hero-aside--image { scroll-behavior: auto; } }
 </style>

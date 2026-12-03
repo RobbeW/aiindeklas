@@ -30,6 +30,3 @@
   .workshop-detail__footer { bottom: -1.5rem; justify-content: stretch; }
   .workshop-detail__footer > * { flex: 1 1 auto; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .workshop-experience,.workshop-experience *,.workshop-experience *::before,.workshop-experience *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
-}
