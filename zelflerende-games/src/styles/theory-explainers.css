@@ -36,7 +36,6 @@
 .td-feedback-example strong,.td-feedback-reward strong { font-size:14px; }
 .handoff-explainer[data-mode="examples"] .td-feedback-example,.handoff-explainer[data-mode="rewards"] .td-feedback-reward { color:var(--brand-purple-dark); background:#eee6ff; box-shadow:inset 0 0 0 1px var(--brand-purple-dark); }
 @media(max-width:600px) { .theory-explainer { padding:14px; gap:12px; } .theory-explainer button { flex:1 1 130px; } .theory-explainer .td-observations { grid-template-columns:1fr; } .td-trays { grid-template-columns:1fr; } .theory-explainer .td-role-platform { min-height:72px; margin-bottom:8px; } }
-@media(prefers-reduced-motion:reduce) { .theory-explainer * { animation:none!important; transition:none!important; } }
 
 .td-feedback-example,.td-feedback-reward { display:none; }
 .handoff-explainer[data-mode="examples"] .td-feedback-example,.handoff-explainer[data-mode="rewards"] .td-feedback-reward { display:flex; }

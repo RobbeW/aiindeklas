@@ -12,11 +12,11 @@ dialog.training-gym {
   border-radius: 16px;
   color: var(--ink);
   background: var(--bg);
-  box-shadow: 0 18px 56px #16003330;
+  box-shadow: 0 18px 56px color-mix(in srgb, var(--ink) 19%, transparent);
 }
 
 dialog.training-gym[open] { display: block; }
-dialog.training-gym::backdrop { background: #16003388; }
+dialog.training-gym::backdrop { background: color-mix(in srgb, var(--ink) 53%, transparent); }
 .training-gym, .training-gym * { box-sizing: border-box; }
 .training-gym .gym-kicker {
   margin: 0 0 5px;
@@ -227,11 +227,8 @@ dialog.training-gym::backdrop { background: #16003388; }
   .training-gym .gym-actions { margin-top: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .training-gym *, .training-gym *::before, .training-gym *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
+  .training-gym .gym-bird, .training-gym .gym-barbell, .training-gym .gym-lifter::before, .training-gym .gym-lifter::after { animation-name: screen-pulse; }
+  .training-gym .gym-actions button:hover:not(:disabled) { transform: none; }
 }
 
 .training-gym [hidden] { display: none !important; }

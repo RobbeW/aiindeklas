@@ -45,6 +45,8 @@ label:has(select) { display: inline-flex; flex-direction: column; align-items: f
   select option:hover, select option:focus-visible { background: #f1ebff; color: var(--ink); outline: 2px solid var(--brand-purple); outline-offset: -2px; }
   select option:checked { background: var(--brand-purple); color: white; font-weight: 650; }
   select option:checked:hover, select option:checked:focus-visible { background: var(--brand-purple-dark); color: white; }
+  /* A purple ring inside the dark purple fill is too faint; draw it in the light card colour. */
+  select option:checked:focus-visible { outline-color: var(--card); }
   select option::checkmark { color: inherit; }
   select option:disabled { color: var(--muted); background: var(--bg); }
 }

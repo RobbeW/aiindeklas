@@ -47,7 +47,7 @@ export async function mountFlappyDuelView(
   documentRef.head.append(style);
 
   root.innerHTML = `
-    <main class="duel-page">
+    <div class="view-main duel-page">
       <header class="duel-header">
         <p class="eyebrow">Flappy-uitdaging</p>
         <h1>Kan jij een ongetraind AI-model verslaan?</h1>
@@ -74,7 +74,7 @@ export async function mountFlappyDuelView(
         </div>
         <p class="muted">Gebruik Spatie of ↑, kies Flap of druk op A op een standaardcontroller. Een wedstrijd pauzeert zodra je dit venster verlaat.</p>
       </section>
-    </main>
+    </div>
   `;
 
   const playerCanvas = root.querySelector<HTMLCanvasElement>("#duel-player-canvas");

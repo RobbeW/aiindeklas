@@ -35,7 +35,7 @@
 .oe__detail summary { width:fit-content; min-height:44px; padding:10px 0; cursor:pointer; font-weight:650; }
 .oe__detail p { margin:8px 0 0; }
 @media(max-width:600px) { .observation-explainer { gap:12px; padding:14px; } .oe__value { grid-template-columns:1fr; } .oe__value p:first-child { grid-column:auto; } .oe__measurements button,.oe__controls button { flex:1 1 140px; } }
-@media(prefers-reduced-motion:reduce) { .observation-explainer *,.observation-explainer *::before,.observation-explainer *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+@media(prefers-reduced-motion:reduce) { .oe__measurements button:hover,.oe__controls button:hover { transform:none; } }
 
 .oe__selected-point { fill:none; stroke-width:3; }
 .oe__scene { max-height:260px; width:auto; max-width:100%; margin:auto; }

@@ -35,10 +35,10 @@
 .app-stage .flappy-lesson .flock-panel canvas,.app-stage .flappy-lesson #practice-canvas,.app-stage .flappy-lesson #human-canvas { width: min(100%,calc((100svh - 220px)*.75)) !important; max-width: none; margin-inline: auto; }
 .app-stage .flappy-lesson .practice-layout { grid-template-columns: minmax(240px,.8fr) minmax(0,1.2fr); }
 .control-tour { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; margin: 0; padding: 0; background: transparent; color: var(--ink); overflow: hidden; }
-.control-tour::backdrop { background: #16003335; }
-.tour-target { position: fixed; pointer-events: none; border: 3px solid var(--brand-purple); outline: 2px solid white; border-radius: 12px; box-shadow: 0 0 0 9999px #16003335; }
+.control-tour::backdrop { background: color-mix(in srgb, var(--ink) 21%, transparent); }
+.tour-target { position: fixed; pointer-events: none; border: 3px solid var(--brand-purple); outline: 2px solid white; border-radius: 12px; box-shadow: 0 0 0 9999px color-mix(in srgb, var(--ink) 21%, transparent); }
 .tour-target::after { content: ''; position: absolute; inset: -3px; border: 3px solid var(--brand-purple-dark); border-radius: inherit; animation: tour-pulse 1.6s ease-in-out infinite; }
-.tour-card { position: fixed; width: min(380px,calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 22px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 12px 40px #16003330; }
+.tour-card { position: fixed; width: min(380px,calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 22px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 12px 40px color-mix(in srgb, var(--ink) 19%, transparent); }
 .tour-card h2 { font-size: 23px; margin: 4px 0 12px; }
 .tour-card p { margin: 8px 0; line-height: 1.6; }
 .tour-card .tour-counter { color: var(--brand-purple-dark); font-size: 12px; font-weight: 700; }

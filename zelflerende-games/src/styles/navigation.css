@@ -3,8 +3,8 @@
 .hamburger-icon { display: grid; gap: 4px; width: 19px; }
 .hamburger-icon i { display: block; height: 2px; width: 100%; background: currentColor; border-radius: 2px; }
 .navigation-current { color: var(--ink); font-weight: 650; font-size: 14px; }
-.navigation-drawer { position: fixed; margin: 0; padding: 20px; width: min(340px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); overflow: auto; border: 1px solid var(--border); border-radius: 16px; background: var(--card); color: var(--ink); box-shadow: 0 16px 60px #16003330; }
-.navigation-drawer::backdrop { background: #16003355; }
+.navigation-drawer { position: fixed; margin: 0; padding: 20px; width: min(340px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); overflow: auto; border: 1px solid var(--border); border-radius: 16px; background: var(--card); color: var(--ink); box-shadow: 0 16px 60px color-mix(in srgb, var(--ink) 19%, transparent); }
+.navigation-drawer::backdrop { background: color-mix(in srgb, var(--ink) 33%, transparent); }
 .drawer-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .drawer-header h2 { margin: 0; font-size: 22px; }
 .drawer-close { font-size: 26px; line-height: 1; padding: 6px; width: 44px; }
@@ -28,7 +28,7 @@
 .navigation-drawer[open] { opacity: 1; transform: var(--drawer-position); }
 .navigation-drawer:not([open]) { pointer-events: none; }
 @starting-style { .navigation-drawer[open] { opacity: 0; transform: var(--drawer-position) var(--drawer-offset); } }
-.exercise-toggle { position: fixed; z-index: 5; left: 0; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; min-height: 132px; width: 44px; padding: 16px 10px; border-radius: 0 12px 12px 0; box-shadow: 0 4px 16px #16003315; }
+.exercise-toggle { position: fixed; z-index: 5; left: 0; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; min-height: 132px; width: 44px; padding: 16px 10px; border-radius: 0 12px 12px 0; box-shadow: 0 4px 16px color-mix(in srgb, var(--ink) 8%, transparent); }
 .exercise-toggle:hover:not(:disabled) { transform: translateY(-50%); }
 .exercise-navigation { margin: 8px 0 12px; }
 .app-shell.has-exercises { padding-left: 60px; }

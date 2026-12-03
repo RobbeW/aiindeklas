@@ -65,7 +65,7 @@
   .evolution-lesson .el__branch { transform: rotate(90deg); }
   .evolution-lesson .el__actions button { flex: 1 1 140px; }
 }
-@media (prefers-reduced-motion: reduce) { .evolution-lesson *, .evolution-lesson *::before, .evolution-lesson *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) { .evolution-lesson[data-phase="1"] .el__car { animation-name: screen-pulse; animation-direction: normal; } .evolution-lesson .el__actions button:hover { transform: none; } }
 
 @container (max-width: 800px) {
  .el__family { grid-template-columns:1fr !important; }
@@ -89,7 +89,7 @@
 .evolution-lesson .el__inheritance-key span { border-left:3px solid; padding-left:6px; }
 .evolution-lesson .el__inheritance-key span:nth-child(1) { color:#16845B; }
 .evolution-lesson .el__inheritance-key span:nth-child(2) { color:#A32E62; }
-.evolution-lesson .el__inheritance-key span:nth-child(3) { color:#5200FF; }
+.evolution-lesson .el__inheritance-key span:nth-child(3) { color:var(--brand-purple); }
 
 .evolution-lesson--compact { gap:8px; min-height:330px; padding:10px; }
 .evolution-lesson--compact .el__scene { min-height:270px; }

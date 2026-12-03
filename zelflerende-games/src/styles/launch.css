@@ -9,10 +9,12 @@
   place-items: center;
   overflow: auto;
   padding: 24px;
-  outline: none;
   color: var(--bg);
   background: radial-gradient(ellipse at 50% 38%, var(--brand-purple), var(--brand-purple-dark) 80%);
 }
+
+/* The dialog takes focus so screen readers announce it; a keyboard user sees a light inset ring. */
+.game-launch:focus-visible { outline: 3px solid var(--bg); outline-offset: -10px; }
 
 .game-launch.is-leaving { animation: launch-exit 240ms var(--ease-standard) both; }
 
@@ -23,6 +25,7 @@
   text-align: center;
 }
 
+/* Reward loop: a circuit loop, the race car and the bird on it, the direction of the loop and a +1 reward. */
 .game-launch__mark {
   position: relative;
   width: 192px;
@@ -35,72 +38,75 @@
   animation: launch-shape 400ms var(--shape-delay, 0ms) var(--ease-out) both;
 }
 
-.game-launch__road {
-  --shape-offset: 12px;
-  right: 17px;
-  bottom: 10px;
-  width: 157px;
-  height: 97px;
-  border: solid var(--mark-tint);
-  border-width: 0 26px 26px 0;
-  border-bottom-right-radius: 64px;
-  transform-origin: right bottom;
+.game-launch__loop {
+  left: 12px;
+  top: 30px;
+  width: 168px;
+  height: 104px;
+  border: 14px solid var(--mark-tint);
+  border-radius: 52px;
 }
 
-.game-launch__dash {
+.game-launch__car {
   --shape-delay: 130ms;
   --shape-offset: 0px;
-  --shape-slide: -14px;
+  --shape-slide: 16px;
   --shape-scale: 1;
-  left: 42px;
-  bottom: 21px;
-  width: 48px;
-  height: 4px;
-  border-radius: 4px;
-  background: var(--brand-purple-dark);
+  left: 92px;
+  top: 115px;
+  width: 38px;
+  height: 24px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--bg) 0 7px, var(--brand-purple-dark) 7px 15px, var(--bg) 15px);
 }
 
 .game-launch__bird {
   --shape-delay: 260ms;
-  --shape-offset: 11px;
-  top: 24px;
-  left: 32px;
-  width: 91px;
-  height: 59px;
-  clip-path: path('M 0 28 L 21 32 C 25 17 36 5 53 5 C 68 5 78 14 80 24 L 91 30 L 80 35 C 77 50 63 58 48 58 C 27 58 11 46 0 28 Z');
-  background: radial-gradient(circle at 69px 22px, var(--brand-purple-dark) 0 3px, var(--bg) 3.5px);
+  --shape-offset: 10px;
+  top: 4px;
+  left: 36px;
+  width: 55px;
+  height: 36px;
+  clip-path: path('M 0 17 L 13 19 C 15 10 22 3 32 3 C 41 3 47 8 48 14 L 55 18 L 48 21 C 46 30 38 35 29 35 C 16 35 7 28 0 17 Z');
+  background: radial-gradient(circle at 41px 13px, var(--brand-purple-dark) 0 2px, var(--bg) 2.5px);
 }
 
-.game-launch__wing {
+.game-launch__arrow {
   --shape-delay: 390ms;
-  --shape-offset: 6px;
-  top: 60px;
-  left: 57px;
-  width: 38px;
-  height: 13px;
-  clip-path: path('M 0 0 L 38 0 C 34 8 27 13 19 13 C 11 13 4 8 0 0 Z');
-  background: var(--mark-tint);
+  --shape-offset: -12px;
+  --shape-scale: 1;
+  left: 162px;
+  top: 74px;
+  width: 22px;
+  height: 16px;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: var(--brand-purple-dark);
 }
 
-.game-launch__checkpoint {
+.game-launch__reward {
   --shape-delay: 520ms;
   --shape-offset: 0px;
   --shape-scale: 0.3;
-  top: 25px;
-  right: 22px;
-  width: 16px;
-  height: 16px;
+  display: grid;
+  place-items: center;
+  left: 156px;
+  top: 2px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
+  color: var(--ink);
   background: var(--brand-aqua);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
-#game-launch-title, #game-launch-caption {
+#game-launch-title {
   margin: 0;
   animation: launch-rise 520ms 340ms var(--ease-out) both;
+  font-size: clamp(2.1rem, 5vw, 3.65rem);
+  font-weight: 800;
 }
-
-#game-launch-title { font-size: clamp(2.1rem, 5vw, 3.65rem); font-weight: 800; }
-#game-launch-caption { color: var(--brand-aqua); animation-delay: 460ms; }
 
 .game-launch__skip {
   position: absolute;
@@ -125,5 +131,5 @@
 @keyframes launch-exit { to { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .game-launch__mark span, #game-launch-title, #game-launch-caption { animation-name: launch-enter; }
+  .game-launch__mark span, #game-launch-title { animation-name: launch-enter; }
 }

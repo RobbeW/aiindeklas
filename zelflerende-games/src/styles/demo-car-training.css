@@ -9,7 +9,7 @@
   max-height:100%;
   object-fit:contain;
   margin:auto;
-  background:#F8F7F3;
+  background:var(--bg);
 }
 @media(max-width:1000px) {
  .demo-car-training-canvas { width:min(100%,68svh)!important; height:auto!important; aspect-ratio:1; }

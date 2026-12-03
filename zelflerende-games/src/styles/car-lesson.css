@@ -31,11 +31,11 @@
 @media(max-width:700px){.car-lesson #library-list{grid-template-columns:minmax(0,1fr)}}
 .car-lesson .evo-garage {border:1px solid var(--border);border-radius:16px;background:#f3eddf;padding:30px;text-align:center;line-height:1.7}
 .car-lesson .evo-garage[hidden] {display:none}
-.garage-car {width:100px;height:52px;border-radius:12px;background:#5200ff;border:3px solid #25221d;margin:16px auto 28px;box-shadow:0 9px 0 #25221d;position:relative;animation:garage-prepare 1.6s ease-in-out infinite}
-.garage-car span {position:absolute;right:18px;top:7px;width:18px;height:30px;background:#e2ddea;border:2px solid #25221d;border-radius:5px}
+.garage-car {width:100px;height:52px;border-radius:12px;background:var(--brand-purple);border:3px solid #25221d;margin:16px auto 28px;box-shadow:0 9px 0 #25221d;position:relative;animation:garage-prepare 1.6s ease-in-out infinite}
+.garage-car span {position:absolute;right:18px;top:7px;width:18px;height:30px;background:var(--border);border:2px solid #25221d;border-radius:5px}
 .is-paused .garage-car {animation-play-state:paused}
 @keyframes garage-prepare {50%{transform:translateY(-5px)}}
-@media(prefers-reduced-motion:reduce){.garage-car{animation:none}}
+@media(prefers-reduced-motion:reduce){.garage-car{animation-name:screen-pulse}}
 
 .car-lesson .evo-live-scene[hidden] {display:none}
 

@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f8f7f3" />
     <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=ff7968036640" />
+    <!-- Boot: on app routes hide the prerendered landing until src/main.ts mounts, and on a first game entry
+         show the launch background at once. Classes clear themselves after 4 s if the app never starts. -->
+    <style>html.is-booting #app{visibility:hidden}html.launch-pending{background:var(--brand-purple-dark,#3700b3)}</style>
+    <script>(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search),v=q.get('view'),demo=q.get('demo')==='1';if(!v&&!demo)return;d.classList.add('is-booting');var seen=false;try{seen=sessionStorage.getItem('zelflerende-games:launch-seen')==='1'}catch(e){}if(!demo&&(v==='flappy'||v==='car')&&!seen&&!document.hidden)d.classList.add('launch-pending');setTimeout(function(){d.classList.remove('is-booting','launch-pending')},4000)}catch(e){d.classList.remove('is-booting','launch-pending')}})();</script>
     <!-- SEO_HEAD -->
   </head>
   <body>

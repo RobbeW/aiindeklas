@@ -10,7 +10,7 @@ import { mountCarLearningView,type CarLearningState } from '../car/learning-view
 import { browserExperimentStore } from '../storage/database.ts';
 import { createExperiment,type Game,type SavedExperiment } from '../storage/experiment-files.ts';
 import { mountDataManagerView } from '../storage/data-manager-view.ts';
-import { showGameLaunch } from '../ui/launch.ts';
+import { launchAvailable, showGameLaunch } from '../ui/launch.ts';
 import { beginScreenLoad, gameLoadingLabels, latestNavigation } from '../ui/screen-motion.ts';
 
 const loadingLabels = { ...gameLoadingLabels, games: 'De spellen laden…', data: 'Je experimenten laden…' };
@@ -19,7 +19,9 @@ export async function mountAppRouter(root:HTMLElement,options:{store?:Awaited<Re
  const store=options.store??await browserExperimentStore();let flappy=store.read('flappy')?.payload as FlappyLearningState|undefined,car=store.read('car')?.payload as CarLearningState|undefined;
  let shownPage:AppPage|undefined,shownStep:string|undefined,shownLesson:LessonPage|undefined;let deletionPending=false;
  let active:{dispose():void;reset?():Promise<void>}|undefined,epoch=0,disposed=false,dirty=new Set<Game>(),timer:ReturnType<typeof setTimeout>|undefined,saveError='',confirmation:(()=>void)|undefined;
- root.innerHTML='<div class="app-shell"><div class="app-navigation"><nav class="app-nav" aria-label="Spellen"><button data-page="home" class="secondary">Start</button><button data-page="flappy" class="secondary">Flappy Bird</button><button data-page="car" class="secondary">Raceauto</button><button type="button" class="secondary menu-reset" data-action="reset-flappy" hidden>Reset Flappy Bird</button></nav></div><div class="toolbar"><p class="app-storage saved-indicator" role="status"></p><button type="button" class="secondary retry-storage" hidden>Opnieuw opslaan</button></div><div class="app-stage"></div><footer class="muted"><p><a href="./#privacy-license">Startpagina en licentie</a></p></footer></div>';
+ root.innerHTML='<div class="app-shell"><a class="app-skip" href="#app-main">Spring naar de inhoud</a><div class="app-navigation"><nav class="app-nav" aria-label="Spellen"><button data-page="home" class="secondary">Start</button><button data-page="flappy" class="secondary">Flappy Bird</button><button data-page="car" class="secondary">Raceauto</button><button type="button" class="secondary menu-reset" data-action="reset-flappy" hidden>Reset Flappy Bird</button></nav></div><div class="toolbar"><p class="app-storage saved-indicator" role="status"></p><button type="button" class="secondary retry-storage" hidden>Opnieuw opslaan</button></div><div class="app-stage"></div><footer class="muted"><p><a href="./#privacy-license">Startpagina en licentie</a></p></footer></div>';
+ // The skip link moves focus to the page heading without adding #app-main to the lesson URL.
+ root.querySelector<HTMLAnchorElement>('.app-skip')!.onclick=event=>{event.preventDefault();const main=stage.querySelector<HTMLElement>('#app-main');const target=main?.querySelector<HTMLElement>('h1')??main;if(!target)return;if(target.tabIndex<0)target.tabIndex=-1;target.focus();};
  const menu=mountNavigationDrawer(root.querySelector<HTMLElement>('.app-navigation')!,{label:'Open menu',kind:'global'});
  const stage=root.querySelector<HTMLElement>('.app-stage')!,status=root.querySelector<HTMLElement>('.app-storage')!;
  let screenMotion: ReturnType<typeof beginScreenLoad> | undefined;
@@ -29,7 +31,7 @@ export async function mountAppRouter(root:HTMLElement,options:{store?:Awaited<Re
  const chooseGame = (game: Game) => {
   navigation.clear();
   closeLaunch?.();
-  launchFinished = new Promise<void>(resolve => { closeLaunch = showGameLaunch(root.closest<HTMLElement>('#app') ?? root, resolve); });
+  launchFinished = launchAvailable() ? new Promise<void>(resolve => { closeLaunch = showGameLaunch(root.closest<HTMLElement>('#app') ?? root, resolve); }) : undefined;
   void show(game, 'play');
  };
  const resetButton=root.querySelector<HTMLButtonElement>('[data-action="reset-flappy"]')!;
@@ -43,7 +45,7 @@ export async function mountAppRouter(root:HTMLElement,options:{store?:Awaited<Re
  const updateLocation=(page:AppPage,step:string|undefined,mode:'push'|'replace',lesson?:LessonPage)=>{const current=new URL(location.href);if(page!=='home'&&['#top','#werking','#spellen','#leerlijn','#groeipad','#privacy-license','#leerkrachten','#landing-main','#ai-geletterdheid'].includes(current.hash))current.hash='';const url=routeUrl(current,page,step,lesson);if(url!==location.pathname+location.search+location.hash)history[mode==='push'?'pushState':'replaceState']({},'',url);};
  const show=async(page:AppPage,step?:string,mode:'push'|'replace'|'none'='push',lesson?:LessonPage)=>{if(deletionPending){updateLocation(shownPage??'data',shownStep,'replace',shownLesson);return;}
  const returningToApp = shownPage !== undefined;
- const token=++epoch;confirmation?.();confirmation=undefined;resetButton.hidden=page!=='flappy';resetButton.disabled=true;document.documentElement.lang=page==='home'&&landingLocale(location.pathname)==='en'?'en':'nl-BE';shownPage=page;shownStep=step;shownLesson=page==='flappy'||page==='car'?(lesson??'before'):undefined;if(mode!=='none')updateLocation(page,step,mode,shownLesson);let mounting=true;const stepChanged=(value:string,lessonPage?:LessonPage)=>{if(token===epoch&&!disposed){shownStep=value;shownLesson=lessonPage;updateLocation(page,value,mounting?'replace':'push',lessonPage);}};flush();active?.dispose();active=undefined;const pageHost=document.createElement('div');
+ const token=++epoch;confirmation?.();confirmation=undefined;resetButton.hidden=page!=='flappy';resetButton.disabled=true;document.documentElement.lang=page==='home'&&landingLocale(location.pathname)==='en'?'en':'nl-BE';shownPage=page;shownStep=step;shownLesson=page==='flappy'||page==='car'?(lesson??'before'):undefined;if(mode!=='none')updateLocation(page,step,mode,shownLesson);let mounting=true;const stepChanged=(value:string,lessonPage?:LessonPage)=>{if(token===epoch&&!disposed){shownStep=value;shownLesson=lessonPage;updateLocation(page,value,mounting?'replace':'push',lessonPage);}};flush();active?.dispose();active=undefined;const pageHost=document.createElement(page==='home'?'div':'main');pageHost.className='app-page';if(page!=='home')pageHost.id='app-main';
  screenMotion?.cancel();
  stage.replaceChildren(pageHost);
  const afterLaunch = launchFinished;
@@ -63,7 +65,7 @@ export async function mountAppRouter(root:HTMLElement,options:{store?:Awaited<Re
  mounting=false;if(disposed||token!==epoch)view.dispose();else {
   active=view;resetButton.disabled=!view.reset;
   if(mode==='none'){
-   const heading=pageHost.querySelector<HTMLElement>('.lesson-page-content h1, .lesson-page-content h2, main h1, h1');
+   const heading=pageHost.querySelector<HTMLElement>('.lesson-page-content h1, .lesson-page-content h2, .view-main h1, h1');
    if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
   }
   motion?.ready(afterLaunch);

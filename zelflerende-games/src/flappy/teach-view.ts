@@ -50,7 +50,7 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string): HTMLE
 
 /** Mount the learner-facing record → train → frozen clone workflow. */
 export async function mountFlappyTeachView(root: HTMLElement, options: TeachViewOptions = {}): Promise<TeachView> {
-  root.innerHTML = `<main class="teach">
+  root.innerHTML = `<div class="view-main teach">
     <section class="card" aria-labelledby="teach-title">
       <p class="eyebrow">AI in de klas · leren van voorbeelden</p>
       <h1 id="teach-title">Kijk hoe ik speel</h1>
@@ -84,7 +84,7 @@ export async function mountFlappyTeachView(root: HTMLElement, options: TeachView
         </section>
       </div>
     </section>
-  </main>`;
+  </div>`;
   const style = el('style'); style.textContent = styles; root.prepend(style);
   const required = <T extends HTMLElement>(selector: string): T => {
     const found = root.querySelector<T>(selector); if (!found) throw new Error(`Teach view missing ${selector}`); return found;

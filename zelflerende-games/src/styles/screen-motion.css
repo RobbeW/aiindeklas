@@ -62,7 +62,7 @@
 .screen-loader[data-shape="playfield"] .screen-loader__skeleton:nth-child(2) { min-block-size: clamp(170px, 30vh, 270px); }
 .screen-loader[data-shape="editor"] .screen-loader__skeleton:nth-child(2) {
   min-block-size: 230px;
-  background-image: linear-gradient(#e2ddea 1px, transparent 1px), linear-gradient(90deg, #e2ddea 1px, transparent 1px);
+  background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 .screen-loader[data-shape="results"] .screen-loader__skeletons { grid-template-columns: 1fr; }

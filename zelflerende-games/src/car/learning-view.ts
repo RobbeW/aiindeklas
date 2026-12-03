@@ -34,7 +34,7 @@ export async function mountCarLearningView(root:HTMLElement,options:{state?:CarL
  let active:{dispose():void}|undefined,currentStep:CarLessonStep='play',currentPage:LessonPage='before';
  let screenMotion: ReturnType<typeof beginScreenLoad> | undefined;
  const navigation = latestNavigation();
- root.innerHTML='<main class="car-learning car-lesson"><div class="exercise-menu"><nav aria-label="Leerroute raceauto"></nav></div><nav class="lesson-pages" aria-label="Onderdelen van de oefening"></nav><div class="lesson-page-content"></div><nav class="lesson-actions" aria-label="Verder in deze oefening"></nav></main>';
+ root.innerHTML='<div class="view-main car-learning car-lesson"><div class="exercise-menu"><nav aria-label="Leerroute raceauto"></nav></div><nav class="lesson-pages" aria-label="Onderdelen van de oefening"></nav><div class="lesson-page-content"></div><nav class="lesson-actions" aria-label="Verder in deze oefening"></nav></div>';
  const nav=root.querySelector<HTMLElement>('.exercise-menu nav')!,stage=root.querySelector<HTMLElement>('.lesson-page-content')!,pageNav=root.querySelector<HTMLElement>('.lesson-pages')!,actions=root.querySelector<HTMLElement>('.lesson-actions')!;
  const menu=mountNavigationDrawer(root.querySelector<HTMLElement>('.exercise-menu')!,{label:'Open oefeningen',kind:'exercise'});
  const pageMarker = mountActiveMarker(pageNav);

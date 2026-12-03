@@ -101,7 +101,7 @@
   .skinner-box .sb__controls button { flex: 1 1 100px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .skinner-box *, .skinner-box *::before, .skinner-box *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .skinner-box .sb__controls button:hover { transform: none; }
 }
 
 .skinner-box .sb__floor-grid { fill: none; stroke: #a69984; stroke-width: 1; opacity: .5; }
@@ -112,7 +112,8 @@
 .skinner-box .sb__food { opacity: 0; fill: #a97934; stroke: #503b22; stroke-width: 2; }
 .skinner-box[data-step="feedback"] .sb__food { opacity: 1; animation: sb-food-drop 850ms var(--ease-out) both; }
 @keyframes sb-food-drop { from { transform: translateY(-82px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-@media(prefers-reduced-motion:reduce) { .skinner-box .sb__bird,.skinner-box .sb__lever-arm { transition: none; } .skinner-box .sb__food { animation: none; } }
+/* Reduced motion: the bird and lever take their new state at once (the explainer steps manually); the food fades in. */
+@media(prefers-reduced-motion:reduce) { .skinner-box .sb__bird,.skinner-box .sb__lever-arm { transition: none; } .skinner-box[data-step="feedback"] .sb__food { animation-name: screen-fade; } }
 
 .skinner-box .sb__key,.skinner-box .sb__mobile-markers { display: none; }
 @media(max-width:560px) {
@@ -145,7 +146,3 @@
 .skinner-box[data-step="green-food"] .sb__reward rect { fill: #ecfff3; stroke: #237c4c; }
 .skinner-box .sb__counter { font-family: system-ui, sans-serif; }
 @keyframes sb-shock-flash { 0%, 100% { opacity: .35; } 35% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .skinner-box[data-step="red-shock"] .sb__shock { animation: none; }
-  .skinner-box[data-step="green-food"] .sb__food { animation: none; }
-}

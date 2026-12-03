@@ -46,7 +46,7 @@ export async function mountFlappyPlayView(
   root: HTMLElement,
 ): Promise<{ dispose(): void }> {
   root.innerHTML = `
-    <main>
+    <div class="view-main">
       <section class="card" aria-labelledby="flappy-title">
         <p class="eyebrow">AI in de klas · simulatie</p>
         <h1 id="flappy-title">Help de vogel door de openingen</h1>
@@ -62,7 +62,7 @@ export async function mountFlappyPlayView(
         <p id="input-help" class="muted">Toetsenbord: Spatie of ↑. Raak Flap aan om te springen.</p>
         <button id="flap" type="button" class="secondary" aria-label="Flap: laat de vogel omhoog gaan" disabled>Flap</button>
       </section>
-    </main>
+    </div>
   `;
 
   const canvas = root.querySelector<HTMLCanvasElement>("#flappy-canvas");

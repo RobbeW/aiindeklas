@@ -38,7 +38,7 @@
 .frozen-flock-explainer .se-flock-flow { grid-template-columns:minmax(120px,.7fr) 24px minmax(0,1.3fr); }
 .frozen-flock-explainer[data-connections="false"] .se-connection { visibility:hidden; }
 @media(max-width:600px) { .se-explainer { padding:14px; } .se-benches,.se-coverage-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; } .se-explainer .se-controls button { flex:1 1 130px; } .frozen-flock-explainer .se-flock-flow { grid-template-columns:minmax(0,1fr); } .se-birds { grid-template-columns:repeat(3,minmax(0,1fr)); } .se-bird-action { font-size:14px; } }
-@media(prefers-reduced-motion:reduce) { .se-explainer * { animation:none!important; transition:none!important; } }
+@media(prefers-reduced-motion:reduce) { .se-bird img { transition:none; } .se-bird[data-action="1"] img { transform:none; } }
 @media(max-width:600px) {
  .se-explainer .se-coverage-item { padding:10px 5px; }
  .se-benches { grid-template-columns:minmax(0,1fr); }
