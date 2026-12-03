@@ -36,6 +36,15 @@ jobs:
         working-directory: website
       - run: node scripts/p14-pages-smoke.mjs --local dist
         working-directory: website
+      - run: npm ci
+        working-directory: zelflerende-games
+      - run: npm test
+        working-directory: zelflerende-games
+      # The website above is built as a preview (noindex); the game must match or assembly stops.
+      - run: npm run build
+        working-directory: zelflerende-games
+        env:
+          PUBLIC_INDEXING_ENABLED: 'false'
       - run: node scripts/assemble-pages-artifact.mjs
       - run: node scripts/validate-p18-privacy.mjs
         working-directory: website
