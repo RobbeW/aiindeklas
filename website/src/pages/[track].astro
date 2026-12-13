@@ -1,0 +1,80 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import TrackNav from "../components/TrackNav.astro";
+import { catalogue, hubs, type Language } from "../data/tracks";
+import { withBase } from "../lib/routing";
+
+export function getStaticPaths() {
+  return (["nl", "en"] as const).flatMap(lang =>
+    [hubs[lang], ...catalogue(lang).map(track => track.path)].map((path, i) =>
+      ({ params: { track: path.slice(1) }, props: { lang, active: i-1 } })));
+}
+interface Props { lang: Language; active: number }
+const { lang, active } = Astro.props;
+const en = lang === "en";
+const other = en ? "nl" : "en";
+const tracks = catalogue(lang);
+const selected = tracks[active];
+const path = selected?.path ?? hubs[lang];
+const alternate = catalogue(other)[active]?.path ?? hubs[other];
+const title = selected?.title ?? (en ? "Learning pathways" : "Leerlijnen");
+const description = selected?.intro ?? (en
+  ? "Find classroom activities for secondary education in computational thinking, STEaM and AI literacy."
+  : "Kies lesmateriaal voor het secundair onderwijs rond computationeel denken, STEaM-projecten en AI-geletterdheid.");
+const absolute = (href: string) => new URL(withBase(href), Astro.site).href;
+// Keep existing /projects fragment links working after the catalogue migration.
+const anchors: Record<string, string> = { Blockly: "blockly", jsindeklas: "javascript-in-de-klas",
+  htmlindeklas: "html-in-de-klas", slimme_vuilnisbak: "slimme-vuilnisbak", games: "zelflerende-games" };
+const resourceAnchor = (id: string) => anchors[id] ?? id;
+const sections = selected ? [selected] : tracks;
+const schema = {
+  "@context": "https://schema.org", "@type": "CollectionPage", url: absolute(path), name: title,
+  description, inLanguage: en ? "en" : "nl-BE",
+  author: { "@type": "Person", name: "Robbe Wulgaert", "@id": absolute("/") + "#robbe-wulgaert" },
+  isPartOf: { "@type": selected ? "CollectionPage" : "WebSite", url: absolute(selected ? hubs[lang] : "/") },
+  mainEntity: sections.map(track => ({
+    "@type": "ItemList", name: track.title, url: absolute(track.path),
+    itemListElement: track.items.filter(item => item.href && !item.pending).map((item, i) => ({
+      "@type": "ListItem", position: i+1, item: { "@type": "LearningResource", name: item.title,
+        description: item.detail, url: absolute(item.href), teaches: item.group || track.title }
+    }))
+  }))
+};
+---
+<SiteLayout title={title + (en ? " for secondary schools" : " voor het secundair onderwijs") + " — Robbe Wulgaert"}
+  lang={en ? "en" : "nl-BE"} description={description} canonicalPath={path} alternatePath={alternate} hasDirectTranslation>
+  <link slot="head" rel="alternate" type="application/json" title={en ? "Bilingual resource catalogue" : "Tweetalige lescatalogus"} href={withBase("/resources.json")} />
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll("<", "\\u003c")} />
+  <main id="main-content" tabindex="-1">
+    <PageHero title={title} lead={description} compact>
+      {selected && <a slot="actions" href={withBase(hubs[lang])}>{en ? "All pathways" : "Alle leerlijnen"}</a>}
+    </PageHero>
+    <TrackNav lang={lang} active={active} />
+    <div class="shell resources">
+      {sections.map(track => (
+        <section>
+          <h2>{selected ? (en ? "Classroom resources" : "Lesmateriaal") : <a href={withBase(track.path)}>{track.title}</a>}</h2>
+          {track.items.map((item, i) => <>
+            {item.group && item.group !== track.items[i-1]?.group && <h3>{item.group}</h3>}
+            <div class="resource" id={item.id === "slimme_vuilnisbak" && track === tracks[2] ? "ai-bin" : resourceAnchor(item.id)}>
+              {item.href ? <a href={withBase(item.href)}>{item.title} <span aria-hidden="true">→</span></a> : <strong>{item.title}</strong>}
+              <p>{item.detail}</p>
+            </div>
+          </>)}
+        </section>
+      ))}
+    </div>
+  </main>
+</SiteLayout>
+<style>
+  .resources { padding-bottom: var(--section-space); }
+  section { margin-top: 2.5rem; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.35rem); letter-spacing: -.04em; margin-bottom: 1rem; }
+  h3 { margin: 1.7rem 0 .6rem; font-size: 1.18rem; }
+  .resource { scroll-margin-top: 9rem; display: grid; grid-template-columns: 30% 1fr; gap: 1rem; padding: 1.15rem 0; border-top: 1px solid var(--border); }
+  a { color: var(--color-brand-dark); font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  a:hover { color: var(--color-brand); }
+  p { margin: 0; max-width: 65ch; }
+  @media(max-width: 42rem) { .resource { grid-template-columns: 1fr; gap: .3rem; } }
+</style>

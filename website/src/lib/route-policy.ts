@@ -1,7 +1,10 @@
+import { aiTopics, topicPath, catalogue, hubs } from "../data/tracks.ts";
 import fs from "node:fs";
 import path from "node:path";
 
 export const excludedRouteReasons: Readonly<Record<string, string>> = Object.freeze({
+  ...Object.fromEntries((["nl", "en"] as const).flatMap(lang =>
+    aiTopics.map(id => [topicPath(lang, id), "awaiting notebook review"]))),
   "/404": "error fallback",
   "/admin": "internal admin",
   "/contact-english": "legacy redirect to /contactinfo",
@@ -54,7 +57,7 @@ export const routeKey = (value: string) => normalizeRoute(value).toLocaleLowerCa
 let contractCache: string[] | null = null;
 const routeMapPath = () => path.resolve(process.cwd(), "migration/route-map.csv");
 
-/** The physical public route contract: 360 case-folded legacy outputs plus P25's archive. */
+/** The physical public route contract: 360 case-folded legacy outputs plus the archive and learning pathways. */
 export const productionRouteContract = () => {
   if (contractCache) return [...contractCache];
   const rows = parseCsv(fs.readFileSync(routeMapPath(), "utf8"));
@@ -65,6 +68,9 @@ export const productionRouteContract = () => {
     paths.set(routeKey(route), route);
   }
   paths.set(routeKey("/onderwijs/archief"), "/onderwijs/archief");
+  for (const lang of ["nl", "en"] as const) {
+    for (const route of [hubs[lang], ...aiTopics.map(id => topicPath(lang, id)), ...catalogue(lang).map(track => track.path)]) paths.set(routeKey(route), route);
+  }
   contractCache = [...paths.values()].sort((a, b) => a.localeCompare(b, "en"));
   return [...contractCache];
 };

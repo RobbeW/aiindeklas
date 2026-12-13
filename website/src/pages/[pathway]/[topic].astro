@@ -1,0 +1,31 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import ProjectFamily from "../../components/ProjectFamily.astro";
+import { aiTopics, aiPath, topicPath, catalogue, type Language, type AiTopic } from "../../data/tracks";
+import { withBase } from "../../lib/routing";
+
+export function getStaticPaths() {
+  return (["nl", "en"] as const).flatMap(lang => aiTopics.map(id => {
+    const [, pathway, topic] = topicPath(lang, id).split("/");
+    return { params: { pathway, topic }, props: { lang, id } };
+  }));
+}
+interface Props { lang: Language; id: AiTopic }
+const { lang, id } = Astro.props;
+const en = lang === "en";
+const track = catalogue(lang).find(track => track.path === aiPath(lang))!;
+const item = track.items.find(item => item.id === id)!;
+---
+<SiteLayout title={item.title + " — " + item.detail + " — Robbe Wulgaert"}
+  description={item.title + " · " + item.detail} canonicalPath={topicPath(lang, id)}
+  alternatePath={topicPath(en ? "nl" : "en", id)} hasDirectTranslation lang={en ? "en" : "nl-BE"} noindex>
+  <main id="main-content" tabindex="-1">
+    <PageHero title={item.title} lead={item.detail} compact>
+      <a slot="actions" class="content-button content-button--primary" href={withBase(track.path)}>
+        {en ? "Back to AI literacy" : "Terug naar AI-geletterdheid"}
+      </a>
+    </PageHero>
+    <ProjectFamily lang={lang} current={id} />
+  </main>
+</SiteLayout>

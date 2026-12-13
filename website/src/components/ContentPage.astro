@@ -1,6 +1,7 @@
 ---
 import PageHero from "./PageHero.astro";
 import ContactEmailForm from "./ContactEmailForm.astro";
+import TrackNav from "./TrackNav.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import type { DocumentViewModel } from "../lib/content-view";
 import { fitDescription } from "../lib/content-view";
@@ -54,6 +55,7 @@ const noindex = !shouldIndexRoute({ status: view.status, migration_status: view.
       {(["/contact", "/contactinfo"].includes(view.canonicalPath)) && <ContactEmailForm lang={view.locale === "en" ? "en" : "nl-BE"} />}
       <div class="prose"><slot /></div>
     </section>
+    {view.canonicalPath === "/about" && <TrackNav lang="en" compact />}
   </main>
 </SiteLayout>
 

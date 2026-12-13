@@ -14,7 +14,11 @@ test('shared renderer uses URL locale and definition', async () => {
   assert.match(en,/Self-learning games lets students/i);
   for (const markup of [nl, en]) {
    assert.doesNotMatch(markup,/class="lp-facts"/);
-   assert.match(markup, /class="lp-tree-node root" href="https:\/\/www\.robbewulgaert\.be"/);
+   assert.equal(markup.match(/class="rw-branch"/g)?.length, 3);
+   assert.match(markup, /reinforcement learning/i);
+   assert.match(markup, /supervised learning/i);
+   assert.ok(markup.includes('href="https://robbew.github.io/aiindeklas/' + (markup === en ? 'projects' : 'leerlijn') + '"'));
+   assert.ok(markup.includes('href="https://robbew.github.io/Blockly/' + (markup === en ? 'en.html' : '') + '"'));
   }
   assert.match(en,/<a href="en.html" data-language-choice="en" aria-current="page">/);
   assert.match(en,/Privacy and licence/);

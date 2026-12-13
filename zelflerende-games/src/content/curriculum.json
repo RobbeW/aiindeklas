@@ -1,182 +1,330 @@
 {
-  "version": 1,
-  "section": {
-    "kicker": {
-      "nl": "Plaats in de leerlijn",
-      "en": "Place in the learning path"
-    },
-    "title": {
-      "nl": "Van platformen naar projecten.",
-      "en": "From platforms to projects."
-    },
-    "intro": {
-      "nl": "De platformen bouwen het computationeel denken op. De projecten gebruiken dat denken in een vakoverschrijdende opdracht waarin leerlingen bouwen, meten, testen en besluiten.",
-      "en": "The platforms build computational thinking. The projects use that thinking in a cross-curricular assignment in which students build, measure, test and conclude."
-    },
-    "ariaLabel": {
-      "nl": "Leerlijn van platformen en projecten",
-      "en": "Learning path of platforms and projects"
-    }
+  "nl": {
+    "hub": "https://robbew.github.io/aiindeklas/leerlijn",
+    "tracks": [
+      {
+        "title": "Computationeel denken",
+        "path": "https://robbew.github.io/aiindeklas/computationeel-denken",
+        "items": [
+          {
+            "id": "Blockly",
+            "title": "Blockly",
+            "detail": "Los doolhoven op met stappen, keuzes en herhalingen.",
+            "group": "",
+            "href": "https://robbew.github.io/Blockly/"
+          },
+          {
+            "id": "arduino",
+            "title": "Arduino in de Klas",
+            "group": "",
+            "href": "",
+            "detail": "In ontwikkeling · Leer elektronische schakelingen programmeren."
+          },
+          {
+            "id": "jsindeklas",
+            "title": "JavaScript",
+            "detail": "Zet de logica van je blokken om in code en test de uitvoer.",
+            "group": "",
+            "href": "https://robbew.github.io/jsindeklas/"
+          },
+          {
+            "id": "delphi",
+            "title": "Project Delphi",
+            "detail": "Oefen Python stap voor stap in je browser.",
+            "group": "",
+            "href": "https://robbew.github.io/delphi/"
+          },
+          {
+            "id": "dodona",
+            "title": "Dodona",
+            "group": "",
+            "href": "https://dodona.be/nl/courses/2641/",
+            "detail": "Werk aan Python-oefeningen met opvolging."
+          },
+          {
+            "id": "htmlindeklas",
+            "title": "HTML",
+            "detail": "Zijtraject · Geef een webpagina structuur met HTML.",
+            "group": "",
+            "href": "https://robbew.github.io/htmlindeklas/"
+          }
+        ]
+      },
+      {
+        "title": "STEaM-projecten",
+        "path": "https://robbew.github.io/aiindeklas/steam-projecten",
+        "items": [
+          {
+            "id": "smartplants",
+            "title": "Smart Plants",
+            "detail": "Kalibreer een bodemvochtsensor met Arduino.",
+            "group": "",
+            "href": "https://robbew.github.io/smartplants/"
+          },
+          {
+            "id": "robothand",
+            "title": "Robothand",
+            "detail": "Laat servomotoren de beweging van je vingers volgen.",
+            "group": "",
+            "href": "https://robbew.github.io/robothand/"
+          },
+          {
+            "id": "projectwind",
+            "title": "Project Wind",
+            "detail": "Bouw een windmolen en meet spanning en stroom met een micro:bit.",
+            "group": "",
+            "href": "https://robbew.github.io/projectwind/"
+          },
+          {
+            "id": "slimme_vuilnisbak",
+            "title": "Slimme Vuilnisbak",
+            "detail": "Train een beeldherkenner met gelabelde foto’s en stuur een Arduino aan met supervised learning.",
+            "group": "",
+            "href": "https://robbew.github.io/slimme_vuilnisbak/"
+          },
+          {
+            "id": "projectfijnstof",
+            "title": "Project Fijnstof",
+            "detail": "Meet de luchtkwaliteit en presenteer je onderzoek op een poster.",
+            "group": "",
+            "href": "https://robbew.github.io/projectfijnstof/"
+          }
+        ]
+      },
+      {
+        "title": "AI-geletterdheid",
+        "path": "https://robbew.github.io/aiindeklas/ai-geletterdheid",
+        "items": [
+          {
+            "id": "games",
+            "title": "Zelflerende Games",
+            "detail": "Ontdek reinforcement learning door een spel te spelen en het effect van beloningen te testen.",
+            "group": "Machine learning",
+            "href": "https://robbew.github.io/aiindeklas/zelflerende-games/"
+          },
+          {
+            "id": "slimme_vuilnisbak",
+            "title": "Slimme Vuilnisbak",
+            "detail": "Train een beeldherkenner met gelabelde foto’s en stuur een Arduino aan met supervised learning.",
+            "group": "Machine learning",
+            "href": "https://robbew.github.io/slimme_vuilnisbak/"
+          },
+          {
+            "id": "generative",
+            "title": "Generatieve AI",
+            "detail": "ChatGPT",
+            "group": "Generatieve AI",
+            "href": "https://robbew.github.io/aiindeklas/ai-geletterdheid#generative",
+            "links": []
+          },
+          {
+            "id": "sentiment",
+            "title": "Taaltechnologie · Wordt verwacht",
+            "detail": "Sentimentanalyse · Stemklonen",
+            "group": "Taaltechnologie",
+            "pending": true,
+            "href": "https://robbew.github.io/aiindeklas/ai-geletterdheid#sentiment",
+            "links": [
+              {
+                "title": "Sentimentanalyse",
+                "href": "https://robbew.github.io/aiindeklas/ai-geletterdheid/sentimentanalyse"
+              },
+              {
+                "title": "Stemklonen",
+                "href": "https://robbew.github.io/aiindeklas/ai-geletterdheid/stemklonen"
+              }
+            ]
+          },
+          {
+            "id": "aeneas",
+            "title": "Klassieke talen · Wordt verwacht",
+            "detail": "Aeneas · Tacitus · Romeinse keizers",
+            "group": "Klassieke talen",
+            "pending": true,
+            "href": "https://robbew.github.io/aiindeklas/ai-geletterdheid#aeneas",
+            "links": [
+              {
+                "title": "Aeneas",
+                "href": "https://robbew.github.io/aiindeklas/ai-geletterdheid/aeneas"
+              },
+              {
+                "title": "Tacitus",
+                "href": "https://robbew.github.io/aiindeklas/ai-geletterdheid/tacitus"
+              },
+              {
+                "title": "Romeinse keizers",
+                "href": "https://robbew.github.io/aiindeklas/ai-geletterdheid/romeinse-keizers"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "title": "Drie leerlijnen",
+    "intro": "Oefen computationeel denken, bouw een STEaM-project of vergelijk hoe AI leert uit voorbeelden en beloningen."
   },
-  "root": {
-    "title": {
-      "nl": "Leren computationeel denken",
-      "en": "Learning computational thinking"
-    },
-    "description": {
-      "nl": "van blokken naar code, van code naar onderzoek",
-      "en": "from blocks to code, from code to research"
-    },
-    "href": "https://www.aiindeklas.be"
-  },
-  "platforms": [
-    {
-      "id": "blockly",
-      "title": {
-        "nl": "Blockly",
-        "en": "Blockly"
+  "en": {
+    "hub": "https://robbew.github.io/aiindeklas/projects",
+    "tracks": [
+      {
+        "title": "Computational thinking",
+        "path": "https://robbew.github.io/aiindeklas/computational-thinking",
+        "items": [
+          {
+            "id": "Blockly",
+            "title": "Blockly",
+            "detail": "Solve mazes with sequences, decisions and loops.",
+            "group": "",
+            "href": "https://robbew.github.io/Blockly/en.html"
+          },
+          {
+            "id": "arduino",
+            "title": "Arduino in de Klas",
+            "group": "",
+            "href": "",
+            "detail": "In development · Learn to program electronic circuits."
+          },
+          {
+            "id": "jsindeklas",
+            "title": "JavaScript",
+            "detail": "Turn block logic into code and test the output.",
+            "group": "",
+            "href": "https://robbew.github.io/jsindeklas/en.html"
+          },
+          {
+            "id": "delphi",
+            "title": "Project Delphi",
+            "detail": "Practise Python step by step in your browser.",
+            "group": "",
+            "href": "https://robbew.github.io/delphi/en.html"
+          },
+          {
+            "id": "dodona",
+            "title": "Dodona (NL)",
+            "group": "",
+            "href": "https://dodona.be/nl/courses/2641/",
+            "detail": "Work through Python exercises with progress tracking."
+          },
+          {
+            "id": "htmlindeklas",
+            "title": "HTML",
+            "detail": "Optional path · Structure a web page with HTML.",
+            "group": "",
+            "href": "https://robbew.github.io/htmlindeklas/en.html"
+          }
+        ]
       },
-      "description": {
-        "nl": "visueel denken in stappen.",
-        "en": "visual step-by-step thinking."
+      {
+        "title": "STEaM projects",
+        "path": "https://robbew.github.io/aiindeklas/steam-projects",
+        "items": [
+          {
+            "id": "smartplants",
+            "title": "Smart Plants",
+            "detail": "Calibrate a soil moisture sensor with Arduino.",
+            "group": "",
+            "href": "https://robbew.github.io/smartplants/en.html"
+          },
+          {
+            "id": "robothand",
+            "title": "Robotic Hand",
+            "detail": "Make servo motors follow your finger movements.",
+            "group": "",
+            "href": "https://robbew.github.io/robothand/en.html"
+          },
+          {
+            "id": "projectwind",
+            "title": "Wind Project",
+            "detail": "Build a turbine and measure voltage and current with a micro:bit.",
+            "group": "",
+            "href": "https://robbew.github.io/projectwind/en.html"
+          },
+          {
+            "id": "slimme_vuilnisbak",
+            "title": "Smart Bin",
+            "detail": "Use supervised learning to classify labelled photos and control an Arduino.",
+            "group": "",
+            "href": "https://robbew.github.io/slimme_vuilnisbak/en.html"
+          },
+          {
+            "id": "projectfijnstof",
+            "title": "Particulate Matter Project",
+            "detail": "Measure air quality and present your research on a poster.",
+            "group": "",
+            "href": "https://robbew.github.io/projectfijnstof/en.html"
+          }
+        ]
       },
-      "href": "https://robbew.github.io/Blockly/"
-    },
-    {
-      "id": "javascript",
-      "title": {
-        "nl": "JavaScript",
-        "en": "JavaScript"
-      },
-      "description": {
-        "nl": "logica in echte code.",
-        "en": "logic in real code."
-      },
-      "href": "https://robbew.github.io/jsindeklas/"
-    },
-    {
-      "id": "html",
-      "title": {
-        "nl": "HTML",
-        "en": "HTML"
-      },
-      "description": {
-        "nl": "webpagina's structureren.",
-        "en": "structuring webpages."
-      },
-      "href": "https://robbew.github.io/htmlindeklas/"
-    },
-    {
-      "id": "dodona",
-      "title": {
-        "nl": "Dodona",
-        "en": "Dodona"
-      },
-      "description": {
-        "nl": "Python in de Klas met opvolging.",
-        "en": "Python in the Classroom with tracking."
-      },
-      "href": "https://dodona.be/nl/courses/2641/"
-    },
-    {
-      "id": "delphi",
-      "title": {
-        "nl": "Delphi",
-        "en": "Delphi"
-      },
-      "description": {
-        "nl": "Python oefenen in de browser.",
-        "en": "Practice Python in the browser."
-      },
-      "href": "https://robbew.github.io/delphi/"
-    }
-  ],
-  "projects": [
-    {
-      "id": "smartplants",
-      "title": {
-        "nl": "Smart Plants",
-        "en": "Smart Plants"
-      },
-      "description": {
-        "nl": "Arduino, bodemvochtigheid, kalibratie en data.",
-        "en": "Arduino, soil moisture, calibration and data."
-      },
-      "href": "https://robbew.github.io/smartplants/"
-    },
-    {
-      "id": "robothand",
-      "title": {
-        "nl": "Robothand",
-        "en": "Robotic hand"
-      },
-      "description": {
-        "nl": "Arduino, sensoren, servo's en beweging.",
-        "en": "Arduino, sensors, servos and movement."
-      },
-      "href": "https://robbew.github.io/robothand/"
-    },
-    {
-      "id": "wind",
-      "title": {
-        "nl": "Wind",
-        "en": "Wind"
-      },
-      "description": {
-        "nl": "Micro:bit, energie, spanning en stroom.",
-        "en": "Micro:bit, energy, voltage and current."
-      },
-      "href": "https://robbew.github.io/projectwind/"
-    },
-    {
-      "id": "slimme_vuilnisbak",
-      "title": {
-        "nl": "Slimme vuilnisbak",
-        "en": "Smart bin"
-      },
-      "description": {
-        "nl": "AI, beeldherkenning, data en microcontrollers.",
-        "en": "AI, image recognition, data and microcontrollers."
-      },
-      "href": "https://robbew.github.io/slimme_vuilnisbak/"
-    },
-    {
-      "id": "games",
-      "title": {
-        "nl": "Zelflerende games",
-        "en": "Self-learning games"
-      },
-      "description": {
-        "nl": "Aan de slag met machine learning",
-        "en": "Getting started with machine learning"
-      },
-      "href": "https://robbew.github.io/aiindeklas/zelflerende-games/"
-    },
-    {
-      "id": "fijnstof",
-      "title": {
-        "nl": "Fijnstof",
-        "en": "Particulate matter"
-      },
-      "description": {
-        "nl": "Arduino, luchtkwaliteit, data en postersessie.",
-        "en": "Arduino, air quality, data and poster session."
-      },
-      "href": "https://robbew.github.io/projectfijnstof/"
-    }
-  ],
-  "labels": {
-    "platforms": {
-      "nl": "Platformen",
-      "en": "Platforms"
-    },
-    "projects": {
-      "nl": "STEaM-projecten",
-      "en": "STEaM projects"
-    },
-    "dodonaPair": {
-      "nl": "Dodona en Delphi",
-      "en": "Dodona and Delphi"
-    }
+      {
+        "title": "AI literacy",
+        "path": "https://robbew.github.io/aiindeklas/ai-literacy",
+        "items": [
+          {
+            "id": "games",
+            "title": "Self-learning Games",
+            "detail": "Explore reinforcement learning by playing a game and testing how rewards influence behaviour.",
+            "group": "Machine learning",
+            "href": "https://robbew.github.io/aiindeklas/zelflerende-games/en.html"
+          },
+          {
+            "id": "slimme_vuilnisbak",
+            "title": "Smart Bin",
+            "detail": "Use supervised learning to classify labelled photos and control an Arduino.",
+            "group": "Machine learning",
+            "href": "https://robbew.github.io/slimme_vuilnisbak/en.html"
+          },
+          {
+            "id": "generative",
+            "title": "Generative AI",
+            "detail": "ChatGPT",
+            "group": "Generative AI",
+            "href": "https://robbew.github.io/aiindeklas/ai-literacy#generative",
+            "links": []
+          },
+          {
+            "id": "sentiment",
+            "title": "Language technology · Coming soon",
+            "detail": "Sentiment analysis · Voice cloning",
+            "group": "Language technology",
+            "pending": true,
+            "href": "https://robbew.github.io/aiindeklas/ai-literacy#sentiment",
+            "links": [
+              {
+                "title": "Sentiment analysis",
+                "href": "https://robbew.github.io/aiindeklas/ai-literacy/sentiment-analysis"
+              },
+              {
+                "title": "Voice cloning",
+                "href": "https://robbew.github.io/aiindeklas/ai-literacy/voice-cloning"
+              }
+            ]
+          },
+          {
+            "id": "aeneas",
+            "title": "Classics · Coming soon",
+            "detail": "Aeneas · Tacitus · Roman emperors",
+            "group": "Classics",
+            "pending": true,
+            "href": "https://robbew.github.io/aiindeklas/ai-literacy#aeneas",
+            "links": [
+              {
+                "title": "Aeneas",
+                "href": "https://robbew.github.io/aiindeklas/ai-literacy/aeneas"
+              },
+              {
+                "title": "Tacitus",
+                "href": "https://robbew.github.io/aiindeklas/ai-literacy/tacitus"
+              },
+              {
+                "title": "Roman emperors",
+                "href": "https://robbew.github.io/aiindeklas/ai-literacy/roman-emperors"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "title": "Three learning pathways",
+    "intro": "Explore computational thinking, build a STEaM project or compare how AI learns from examples and rewards."
   }
 }

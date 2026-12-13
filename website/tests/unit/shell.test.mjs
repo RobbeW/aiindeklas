@@ -16,11 +16,11 @@ test("global shell settings preserve the accepted routes and source facts", asyn
   const social = parse(socialSource);
 
   assert.deepEqual(navigation.locales["nl-BE"].items.map(({ label, path }) => [label, path]), [
-    ["Onderwijs", "/onderwijs"], ["Nascholingen", "/onderwijs/workshops-en-nascholingen"],
+    ["Onderwijs", "/onderwijs"], ["Leerlijnen", "/leerlijn"], ["Nascholingen", "/onderwijs/workshops-en-nascholingen"],
     ["Boek", "/boek"], ["Contact", "/contact"]
   ]);
   assert.deepEqual(navigation.locales.en.items.map(({ label, path }) => [label, path]), [
-    ["About", "/about"], ["Contact Info", "/contactinfo"], ["Education", "/education"], ["Projects", "/projects"]
+    ["About", "/about"], ["Contact Info", "/contactinfo"], ["Education", "/education"], ["Pathways", "/projects"]
   ]);
   assert.equal(footer.business_registration, "Ondernemingsnummer ‘AI in de Klas’: BE0802831980");
   assert.equal(footer.copyright_name, "Robbe Wulgaert");

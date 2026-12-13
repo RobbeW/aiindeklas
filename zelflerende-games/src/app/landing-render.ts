@@ -11,8 +11,8 @@ const trackPreview=()=>`<svg viewBox="0 0 260 230" aria-hidden="true">
  ${[[117,32,0,1],[172,32,0,.7],[229,104,90,.65],[173,198,180,.7],[76,198,180,.5],[31,103,-90,.45]].map(([x,y,angle,opacity])=>`<g transform="translate(${x} ${y}) rotate(${angle})" opacity="${opacity}"><rect x="-12" y="-7" width="24" height="14" rx="3" fill="#5200FF" stroke="white" stroke-width="1.2"/><rect x="3" y="-5" width="5" height="10" rx="1" fill="#E2DDEA"/><path d="M-7-5v10" stroke="#3700B3" stroke-width="2"/></g>`).join('')}
  </svg>`;
 const birdPreview=(baseUrl:string)=>`<div class="lp-bird-scene" aria-hidden="true"><span class="lp-pipe lp-pipe-top"></span><span class="lp-pipe lp-pipe-bottom"></span>${['redbird-downflap.png','redbird-midflap.png','redbird-upflap.png'].map((sprite,index)=>`<img class="lp-bird lp-bird-${index}" src="${baseUrl}assets/flappy/${sprite}" width="68" height="48" alt=""/>`).join('')}<span class="lp-ground"></span></div>`;
-type TreeNode = (typeof curriculum.platforms)[number];
-const treeNode=(node:TreeNode)=>`<a class="lp-tree-node ${node.id==='games'?'current':''} ${node.id==='dodona'?'dodona':''}" href="${esc(node.href)}" target="_blank" rel="noopener" ${node.id==='games'?'aria-current="page"':''}><strong>${esc(node.title.nl)}</strong><span>${esc(node.description.nl)}</span></a>`;
+import { renderTree } from './family-tree';
+import '../styles/family-tree.css';
 export type LandingLocale = 'nl'|'en';
 export function landingLocale(pathname:string):LandingLocale { return pathname.endsWith('/en.html')?'en':'nl'; }
 export function renderLandingMarkup(locale:LandingLocale,baseUrl:string):string {
@@ -31,10 +31,10 @@ export function renderLandingMarkup(locale:LandingLocale,baseUrl:string):string 
  <section class="lp-section" id="leerkrachten" aria-labelledby="teacher-title"><article class="lp-card"><p class="lp-kicker">Voor leerkrachten</p><h2 id="teacher-title">Praktisch voor in de klas.</h2><p class="lp-lede">${esc(content.teacher.intro)}</p><ul class="lp-teacher-points">${content.teacher.points.map(point=>`<li>${esc(point)}</li>`).join('')}</ul></article></section>
  <section class="lp-section lp-literacy" id="ai-geletterdheid" aria-labelledby="literacy-title"><p class="lp-kicker">AI-geletterdheid</p><h2 id="literacy-title">${esc(content.literacy.title)}</h2><p class="lp-lede">${esc(content.literacy.intro)}</p><ul class="lp-literacy-goals">${content.literacy.goals.map(goal=>`<li><h3>${esc(goal.title)}</h3><p>${esc(goal.body)}</p><span class="lp-goal-reference">${esc(goal.competences)}</span></li>`).join('')}</ul><a class="lp-framework-source" href="${esc(content.literacy.sourceUrl)}" target="_blank" rel="noopener">${esc(content.literacy.sourceLabel)}</a></section>
     <section class="lp-section lp-curriculum" id="groeipad" aria-labelledby="curriculum-title">
-      <p class="lp-kicker">${esc(curriculum.section.kicker.nl)}</p><h2 id="curriculum-title">${esc(curriculum.section.title.nl)}</h2><p class="lp-lede">${esc(curriculum.section.intro.nl)}</p>
-      <div class="lp-family-tree" aria-label="${esc(curriculum.section.ariaLabel.nl)}"><div class="lp-tree-root"><a class="lp-tree-node root" href="https://www.robbewulgaert.be" target="_blank" rel="noopener"><strong>${esc(curriculum.root.title.nl)}</strong><span>${esc(curriculum.root.description.nl)}</span></a></div>
-      <div class="lp-tree-branches"><div class="lp-tree-branch"><div class="lp-branch-title">${esc(curriculum.labels.platforms.nl)}</div><div class="lp-tree-stack">${curriculum.platforms.slice(0,3).map(node=>treeNode(node)).join('')}<div class="lp-delphi-dodona-pair" aria-label="${esc(curriculum.labels.dodonaPair.nl)}">${curriculum.platforms.slice(3).map(node=>treeNode(node)).join('')}</div></div></div>
-      <div class="lp-tree-branch"><div class="lp-branch-title">${esc(curriculum.labels.projects.nl)}</div><div class="lp-tree-stack">${curriculum.projects.map(node=>treeNode(node)).join('')}</div></div></div></div>
+      <p class="lp-kicker">${locale === 'en' ? 'Learning pathways' : 'Plaats in de leerlijn'}</p>
+      <h2 id="curriculum-title">${esc(curriculum[locale].title)}</h2>
+      <p class="lp-lede">${esc(curriculum[locale].intro)}</p>
+      ${renderTree(curriculum[locale], 'games', 'lp-')}
     </section>
 
  <section class="lp-section" id="privacy-license" aria-labelledby="privacy-license-title">
@@ -62,8 +62,6 @@ export function renderLandingMarkup(locale:LandingLocale,baseUrl:string):string 
  </main><footer class="lp-footer"><div><strong>Zelflerende games</strong><p>Robbe Wulgaert · AI in de Klas<br>© 2026 Robbe Wulgaert</p></div><nav aria-label="Meer informatie"><a href="#privacy-license">Privacy en licentie</a><a href="#leerkrachten">Voor leerkrachten</a><a href="https://www.aiindeklas.be" target="_blank" rel="noopener">AI in de Klas</a><a href="https://www.robbewulgaert.be" target="_blank" rel="noopener">robbewulgaert.be</a></nav></footer></div>`;
  if(locale==='en'){
   const dictionary:Record<string,string>={...translations};
-  const addPairs=(value:unknown)=>{if(!value||typeof value!=='object')return;const obj=value as Record<string,unknown>;if(typeof obj.nl==='string'&&typeof obj.en==='string')dictionary[obj.nl]=obj.en;else Object.values(obj).forEach(addPairs);};
-  addPairs(curriculum);
   dictionary[seo.locales.nl.definition]=seo.locales.en.definition;
   markup=markup.replace(/>([^<>]+)</g,(_match,text:string)=>{const trimmed=text.trim();const translated=dictionary[trimmed]??(/^0[1-9] · Raceauto$/.test(trimmed)?trimmed.replace('Raceauto','Racing car'):undefined);return `>${translated?text.replace(trimmed,esc(translated)) : text}<`;});
   markup=markup.replace(/aria-label="([^"]*)"/g,(match,value:string)=>dictionary[value]?`aria-label="${esc(dictionary[value])}"`:match);

@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { hubs } from "../data/tracks";
 import "../styles/site-motion.css";
 import { normaliseLogicalPath, withBase, withoutBase, type SiteLocale } from "../lib/routing";
 
@@ -39,6 +40,14 @@ const canonical = new URL(withBase(logicalCanonical), Astro.site);
 const allowIndexing = import.meta.env.PUBLIC_INDEXING_ENABLED === "true" && !noindex;
 const robots = allowIndexing ? "index, follow, max-image-preview:large" : "noindex, nofollow";
 const socialImage = image ? new URL(withBase(image), Astro.site) : null;
+const home = new URL(withBase("/"), Astro.site).href;
+const profile = {
+  "@context": "https://schema.org", "@type": "ProfilePage", url: canonical.href,
+  name: title, description, inLanguage: lang,
+  mainEntity: { "@type": "Person", "@id": home + "#robbe-wulgaert", name: "Robbe Wulgaert", url: home },
+  isPartOf: { "@type": "WebSite", name: "Robbe Wulgaert", url: home },
+  hasPart: { "@type": "CollectionPage", url: new URL(withBase(hubs[lang === "en" ? "en" : "nl"]), Astro.site).href }
+};
 const ogLocale = lang === "en" ? "en_US" : "nl_BE";
 const feedPath = lang === "en" ? "/education/rss.xml" : "/onderwijs/rss.xml";
 ---
@@ -59,7 +68,7 @@ const feedPath = lang === "en" ? "/education/rss.xml" : "/onderwijs/rss.xml";
       <link rel="alternate" hreflang={translation.lang} href={new URL(withBase(translation.path), Astro.site)} />
     ))}
     {translationLinks.length > 0 && (
-      <link rel="alternate" hreflang="x-default" href={new URL(withBase("/"), Astro.site)} />
+      <link rel="alternate" hreflang="x-default" href={new URL(withBase(translationLinks.find(link => link.lang === "nl-BE")?.path ?? "/"), Astro.site)} />
     )}
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Robbe Wulgaert" />
@@ -72,6 +81,7 @@ const feedPath = lang === "en" ? "/education/rss.xml" : "/onderwijs/rss.xml";
     {ogType === "article" && modifiedAt && <meta property="article:modified_time" content={modifiedAt} />}
     <meta name="twitter:card" content={socialImage ? "summary_large_image" : "summary"} />
     <title>{title}</title>
+    {["/", "/about"].includes(logicalCanonical) && <script is:inline type="application/ld+json" set:html={JSON.stringify(profile).replaceAll("<", "\\u003c")} />}
     <slot name="head" />
   </head>
   <body>

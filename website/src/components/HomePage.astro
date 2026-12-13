@@ -1,4 +1,5 @@
 ---
+import TrackNav from "./TrackNav.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { getImage } from "astro:assets";
 import type { DocumentViewModel } from "../lib/content-view";
@@ -29,6 +30,7 @@ const socialImage = content.socialImage ? (await getImage({ src: content.socialI
     <section class="home-introduction" aria-label="Introductie">
       <div class="shell source-home"><slot /></div>
     </section>
+    <TrackNav lang="nl" compact />
   </main>
 </SiteLayout>
 

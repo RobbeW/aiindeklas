@@ -1,0 +1,50 @@
+---
+import { catalogue, hubs, type AiTopic, type Language } from "../data/tracks";
+import { withBase } from "../lib/routing";
+
+interface Props { lang: Language; current: AiTopic }
+const { lang, current } = Astro.props;
+const en = lang === "en";
+const tracks = catalogue(lang);
+---
+<nav class="family shell" aria-label={en ? "Learning pathways" : "Leerlijnen"}>
+  <a class="root" href={withBase(hubs[lang])}>
+    <strong>Robbe Wulgaert</strong>
+    <span>{en ? "Three learning pathways" : "Drie leerlijnen"}</span>
+  </a>
+  <div class="branches">
+    {tracks.map(track => (
+      <section>
+        <h3><a href={withBase(track.path)}>{track.title}</a></h3>
+        <ul>
+          {track.items.map(item => (
+            <li>{item.href
+              ? <a href={withBase(item.href)} aria-current={current === item.id ? "page" : undefined}>{item.title}{item.pending && <small> · {item.detail}</small>}</a>
+              : <span>{item.title} · {en ? "In development" : "In ontwikkeling"}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</nav>
+<style>
+  .family { padding-block: var(--section-space); }
+  .root { display: grid; width: min(100%, 30rem); margin: 0 auto; border-radius: var(--radius-card); background: var(--brand-purple); color: var(--card); padding: 1rem; text-decoration: none; text-align: center; }
+  .root:hover { background: var(--brand-purple-dark); }
+  .branches { position: relative; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; margin-top: 1.6rem; }
+  .branches::before { content: ""; position: absolute; bottom: 100%; left: 50%; height: 1.6rem; border-left: 2px solid var(--border); }
+  section { border: 1px solid var(--border); background: var(--color-brand-soft); border-radius: var(--radius-panel); padding: 1rem; }
+  h3 { margin: 0 0 .9rem; font-size: 1.13rem; }
+  ul { display: grid; list-style: none; gap: .55rem; padding: 0; margin: 0; }
+  li > * { position: relative; display: block; padding: .7rem .95rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--card); font-weight: 720; text-decoration: none; }
+  li span { color: var(--muted); font-weight: 500; border-style: dashed; }
+  li a:hover, li a[aria-current] { border-color: var(--brand-purple); }
+  li a[aria-current] { background: var(--color-brand-soft); }
+  li a[aria-current]::before { content: ""; position: absolute; inset: .6rem auto .6rem 0; width: 3px; background: var(--brand-purple); }
+  @media (prefers-reduced-motion:no-preference) {
+    li a { transition: transform var(--motion-fast) var(--ease-standard); }
+    li a:hover { transform: translateY(-1px); }
+  }
+  @media (max-width: 56rem) { .branches { grid-template-columns: 1fr; } }
+</style>

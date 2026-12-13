@@ -1,5 +1,6 @@
 ---
 import PageHero from "./PageHero.astro";
+import TrackNav from "./TrackNav.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { withBase, type SiteLocale } from "../lib/routing";
 import type { ImageMetadata } from "astro";
@@ -57,6 +58,7 @@ const hrefFor = (card: ListingCard) => card.external ? card.href : withBase(card
 >
   <main id="main-content" tabindex="-1">
     <PageHero title={title} lead={description} compact image={heroImage} />
+    {["/onderwijs", "/education"].includes(canonicalPath) && <div class="pathways"><TrackNav lang={locale === "en" ? "en" : "nl"} compact /></div>}
     <section class="section shell listing-layout" aria-labelledby="listing-heading">
       <div class="intro prose"><slot /></div>
       {thematicLinks.length > 0 && <nav class="theme-links" aria-label={locale === "en" ? "Explore topics" : "Thema's ontdekken"}>
@@ -103,6 +105,8 @@ const hrefFor = (card: ListingCard) => card.external ? card.href : withBase(card
 </SiteLayout>
 
 <style>
+  .pathways { padding-top: 2rem; }
+  .pathways + .listing-layout { padding-top: 0; }
   .listing-layout { display: grid; gap: 2.25rem; }
   .intro:empty { display: none; }
   .prose { max-width: var(--content-readable); font-size: 1.06rem; }

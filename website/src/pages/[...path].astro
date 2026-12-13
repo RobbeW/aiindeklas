@@ -33,11 +33,10 @@ type RouteProps = { kind: "content"; entry: BodyEntry; socialImage: ImageMetadat
 type ParticipantProps = { kind: "participant"; entry: CollectionEntry<"participantPages"> };
 
 export const getStaticPaths = async () => {
-  const [pageEntries, articleEntries, workshopEntries, projectEntries, mediaEntries, participantEntries] = await Promise.all([
+  const [pageEntries, articleEntries, workshopEntries, mediaEntries, participantEntries] = await Promise.all([
     getCollection("pages"),
     getCollection("articles"),
     getCollection("workshops"),
-    getCollection("projects"),
     getCollection("media"), getCollection("participantPages")
   ]);
   const migratedImages = import.meta.glob<{ default: ImageMetadata }>("../assets/migrated/**/*.{avif,gif,jpeg,jpg,png,webp}", { eager: true });
@@ -139,23 +138,6 @@ export const getStaticPaths = async () => {
         })
       }
     },
-    {
-      params: { path: "projects" },
-      props: {
-        kind: "listing", title: pagesByPath.get("/projects")!.data.title,
-        description: pagesByPath.get("/projects")!.data.seo.description ?? "Educational projects by Robbe Wulgaert.",
-        locale: "en", canonicalPath: "/projects",
-        cards: projectEntries.map((entry) => ({
-          id: entry.data.slug,
-          title: entry.data.title,
-          description: entry.data.excerpt ?? "Educational technology project.",
-          href: entry.data.external_url,
-          meta: entry.data.project_family.replaceAll("_", " "),
-          external: true
-        })),
-        introEntry: pagesByPath.get("/projects")
-      }
-    }
   ];
 
   const taxonomyListings = canonicalTaxonomyRoutes(taxonomyRoutes).map((taxonomy) => ({

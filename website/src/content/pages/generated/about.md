@@ -43,6 +43,6 @@ The latter project was even picked up by the King Baudouin Foundation and the Na
 
 [Video on YouTube](https://www.youtube.com/watch?v=3M1x912uwec)
 
-<div class="content-button-row content-button-row--center"><a class="content-button content-button--primary content-button--medium" href="/onderwijs">More about education projects</a></div>
+<div class="content-button-row content-button-row--center"><a class="content-button content-button--primary content-button--medium" href="/projects">Explore the learning pathways</a></div>
 
 [Contact me about education and technology projects.](/contactinfo)

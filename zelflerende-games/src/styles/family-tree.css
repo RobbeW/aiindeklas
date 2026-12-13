@@ -1,0 +1,27 @@
+/* Shared by the game and the static platform landing pages. */
+.rw-tracks {
+  --rw-purple: var(--brand-purple, var(--brand, var(--delphi-purple, #5200ff)));
+  --rw-ink: var(--ink, var(--delphi-ink, #160033));
+  --rw-line: var(--border, var(--line, #e2ddea));
+  --rw-paper: var(--card, #fff);
+}
+.rw-tracks .rw-branches { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; position: relative; }
+.rw-tracks .rw-branches::before { content: ""; position: absolute; bottom: 100%; left: 50%; height: 24px; border-left: 2px solid var(--rw-line); }
+.rw-tracks .rw-branch { min-width: 0; display: grid; align-content: start; gap: .75rem; background: color-mix(in srgb,var(--rw-purple) 4%,var(--rw-paper)); padding: .9rem; border: 1px solid var(--rw-line); border-radius: 16px; }
+.rw-tracks .rw-title { color: var(--rw-ink); font-size: 1.08rem; line-height: 1.25; font-weight: 800; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--rw-purple); margin: .25rem 0 .45rem; }
+.rw-tracks .rw-branch > :is(.tree-node,.lp-tree-node) { min-width: 0; overflow-wrap: anywhere; position: relative; padding: 1rem; border-radius: 14px; line-height: 1.42; text-decoration: none; }
+.rw-tracks .rw-branch > .current[aria-current] { background: color-mix(in srgb,var(--rw-purple) 8%,var(--rw-paper)); border-color: var(--rw-purple); box-shadow: none; }
+.rw-tracks .rw-branch > .current::after { content: ""; position: absolute; inset: .85rem auto .85rem 0; width: 3px; background: var(--rw-purple); }
+.rw-tracks .rw-branch > .planned, .rw-tracks .rw-branch > .planned:hover { box-shadow: none; transform: none; border: 1px dashed var(--rw-line); }
+.rw-tracks a:focus-visible { outline: 3px solid var(--rw-ink); outline-offset: 3px; }
+@media (max-width: 62rem) {
+  .rw-tracks .rw-branches { grid-template-columns: minmax(0,1fr); }
+  .rw-tracks .rw-branches::before { display: none; }
+  .rw-tracks .rw-branch { padding: .7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rw-tracks a:is(:hover,:focus-visible) { transform: none; transition: none; }
+}
+.rw-tracks .rw-branch > .rw-topics:hover { transform: none; }
+.rw-tracks .rw-topics a { display: block; min-height: 2.75rem; padding-block: .65rem; line-height: 1.4; color: var(--rw-ink); text-decoration: underline; text-underline-offset: .2em; }
+.rw-tracks .rw-topics a:hover { text-decoration-color: var(--rw-purple); }

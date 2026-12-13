@@ -6,6 +6,8 @@ locales:
     items:
       - label: "Onderwijs"
         path: "/onderwijs"
+      - label: "Leerlijnen"
+        path: "/leerlijn"
       - label: "Nascholingen"
         path: "/onderwijs/workshops-en-nascholingen"
       - label: "Boek"
@@ -21,5 +23,5 @@ locales:
         path: "/contactinfo"
       - label: "Education"
         path: "/education"
-      - label: "Projects"
+      - label: "Pathways"
         path: "/projects"

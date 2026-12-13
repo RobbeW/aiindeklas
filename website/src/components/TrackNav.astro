@@ -1,0 +1,35 @@
+---
+import { catalogue, hubs, type Language } from "../data/tracks";
+import { withBase } from "../lib/routing";
+interface Props { lang: Language; active?: number; compact?: boolean }
+const { lang, active = -1, compact = false } = Astro.props;
+const en = lang === "en";
+---
+<nav class:list={["shell", "tracks", { compact }]} aria-label={en ? "Learning pathways" : "Leerlijnen"}>
+  {compact && <h2><a href={withBase(hubs[lang])}>{en ? "Explore the three pathways" : "Ontdek de drie leerlijnen"} <span aria-hidden="true">→</span></a></h2>}
+  <div class="grid">
+    {catalogue(lang).map((track, i) => (
+      <a class="track" href={withBase(track.path)} aria-current={i === active ? "page" : undefined}>
+        <span class="number" aria-hidden="true">0{i+1} {i !== active && "↗"}</span>
+        <strong>{track.title}</strong>
+        {active < 0 && <span>{track.intro}</span>}
+      </a>
+    ))}
+  </div>
+</nav>
+<style>
+  .tracks { margin-block: 2rem; }
+  .compact { margin-block: 0 var(--section-space); }
+  h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -.035em; margin: 0 0 1.25rem; }
+  h2 a { color: var(--color-brand-dark); text-decoration: none; }
+  h2 a:hover { text-decoration: underline; }
+  .grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+  .track { display: grid; align-content: start; gap: .55rem; padding: clamp(1rem, 2vw, 1.6rem); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); color: var(--ink); text-decoration: none; position: relative; }
+  .track:hover { border-color: var(--color-brand); }
+  .track[aria-current] { background: var(--color-brand-soft); }
+  .track[aria-current]::after { content: ""; position: absolute; inset: auto 1.5rem 0; height: 3px; background: var(--color-brand); }
+  .number { font-weight: 750; color: var(--color-brand); font-variant-numeric: tabular-nums; }
+  strong { font-size: clamp(1.15rem, 2vw, 1.5rem); letter-spacing: -.035em; line-height: 1.15; }
+  @media(max-width: 52rem) { .grid { grid-template-columns: 1fr; gap: .6rem; } .track { grid-template-columns: auto 1fr; align-items: center; gap: .5rem 1rem; } .track span:last-child { grid-column: 2; } }
+  @media(prefers-reduced-motion:no-preference) { .track { transition: transform var(--motion-fast) var(--ease-standard); } .track:hover { transform: translateY(-1px); } }
+</style>

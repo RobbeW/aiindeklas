@@ -36,6 +36,8 @@ export const localeForPath = (value: string): SiteLocale => {
   const pathname = normaliseLogicalPath(value).split(/[?#]/, 1)[0];
   return pathname === "/about" ||
     pathname === "/contactinfo" ||
+    ["/computational-thinking", "/steam-projects", "/ai-literacy"].includes(pathname) ||
+    pathname.startsWith("/ai-literacy/") ||
     pathname === "/projects" ||
     pathname === "/english" ||
     pathname === "/education" ||
