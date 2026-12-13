@@ -12,7 +12,9 @@ test("P24 homepage has one clear conversion hierarchy and no linked imagery", as
     read("src/components/HomePage.astro")
   ]);
   assert.equal((home.match(/class="content-button /g) ?? []).length, 3);
-  assert.equal((home.match(/class="content-button content-button--primary content-button--medium/g) ?? []).length, 3);
+  assert.equal((home.match(/class="content-button content-button--primary content-button--medium/g) ?? []).length, 2);
+  assert.match(home, /home-action--workshops"><a class="content-button content-button--secondary/);
+  assert.ok(home.indexOf("home-action--education") < home.indexOf("home-block--book"));
   assert.equal((home.match(/home-action--/g) ?? []).length, 3);
   assert.match(home, /Aanbod nascholingen/);
   assert.match(home, /Onderwijs en lesmateriaal/);
@@ -57,4 +59,14 @@ test("P24 book and shared content buttons preserve facts with distinct variants"
   assert.match(css, /\.content-button--primary\s*\{[^}]*background:\s*var\(--color-brand\)/);
   assert.match(css, /\.content-button--secondary\s*\{[^}]*border-color:\s*var\(--color-line\)/);
   assert.match(css, /\.content-button--text\s*\{[^}]*text-decoration:\s*underline/);
+});
+
+test("English home mirrors Dutch image and action placement", async () => {
+  const [nl, en] = await Promise.all(["home", "about"].map(name =>
+    read("src/content/pages/generated/" + name + ".md")
+  ));
+  const layout = page => page.match(/home-block--\w+|home-action--\w+|content-button--(?:primary|secondary)|migrated\/[^)]+/g);
+  assert.deepEqual(layout(en), layout(nl));
+  assert.match(en, /href="\/education">Teaching resources/);
+  assert.match(en, /\(\/contactinfo\)/);
 });

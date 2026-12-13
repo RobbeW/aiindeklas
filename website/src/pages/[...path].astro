@@ -2,6 +2,7 @@
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import type { ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
+import HomePage from "../components/HomePage.astro";
 import ContentPage from "../components/ContentPage.astro";
 import RouteListingPage, { type ListingCard } from "../components/RouteListingPage.astro";
 import WorkshopCollectionPage from "../components/WorkshopCollectionPage.astro";
@@ -185,7 +186,9 @@ const socialImage = view?.socialImage ? (await getImage({ src: view.socialImage 
 ---
 
 {route.kind === "content" && Content && view
-  ? <ContentPage view={view} socialImage={socialImage} alternatePath={route.alternatePath}><Content /></ContentPage>
+  ? view.canonicalPath === "/about"
+    ? <HomePage content={view} canonicalPath="/about"><Content /></HomePage>
+    : <ContentPage view={view} socialImage={socialImage} alternatePath={route.alternatePath}><Content /></ContentPage>
   : route.kind === "workshops"
     ? <WorkshopCollectionPage workshops={route.workshops.map(({ data, html }) => ({ ...data, sourceDetails: data.source_details, html }))} />
   : route.kind === "participant"

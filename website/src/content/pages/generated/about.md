@@ -25,24 +25,44 @@ navigation: []
 call_to_actions: []
 ---
 
-## Hi, I am Robbe.
+<section class="home-block home-block--hero">
 
-## Nice to meet you!
+<div class="home-copy">
 
-I am a programming, Artificial Intelligence and Design Thinking teacher in Ghent. You can usually find me in my classroom as a full-time teacher at Sint-Lievenscollege or as an external assistant at the University of Ghent. My work focuses on education, programming, artificial intelligence and Design Thinking.
+# Hi, I’m Robbe!
 
-![](../../../assets/migrated/27/27c4fdfa46aa4803d2a7dc377f991ddabbbe5b8a98f47767d681c24f57a29919-w1600.webp)
+I teach programming, artificial intelligence and Design Thinking in Ghent. Here you’ll find classroom resources and workshops for your teaching team.
 
-* * *
+<div class="home-actions">
+<div class="content-button-row content-button-row--center home-action home-action--education"><a class="content-button content-button--primary content-button--medium" href="/education">Teaching resources</a></div>
+<div class="content-button-row content-button-row--center home-action home-action--workshops"><a class="content-button content-button--secondary content-button--medium" href="/onderwijs/workshops-en-nascholingen">Workshops (in Dutch)</a></div>
+</div>
+</div>
 
-## Education
+![Robbe Wulgaert in a classroom, photo by Elka Pannier for De Standaard](../../../assets/migrated/32/3290f5e6aa83d70048bd23ab5b5c8eef400b4b963b0de7770cc6f23cb8b9bcfa-w1440.webp)
 
-Since 2016 I have been working as a programming teacher in Ghent. There I combine my knowledge and motivation to constantly develop new projects for my students. Online lesson packages JavaScript or Python? Check! Lessons about artificial intelligence (AI) in secondary school? Check! Latin lessons in Minecraft or product design in virtual reality? Check and double check!
+</section>
 
-The latter project was even picked up by the King Baudouin Foundation and the National Lottery. But judge for yourself!
+<section class="home-block home-block--book">
 
-[Video on YouTube](https://www.youtube.com/watch?v=3M1x912uwec)
+![Robbe Wulgaert holding AI in de klas](../../../assets/migrated/94/948800dfa795d005b45ec86d50b11d3c1d11c84a33985eeba7eb986d0a7f5ab0-w1600.webp)
 
-<div class="content-button-row content-button-row--center"><a class="content-button content-button--primary content-button--medium" href="/projects">Explore the learning pathways</a></div>
+<div class="home-copy">
+
+## AI in de klas
+
+My Dutch-language book *AI in de klas – Praktische gids voor onderwijsprofessionals* explores how teachers can use artificial intelligence in the classroom.
+
+<div class="content-button-row content-button-row--center home-action home-action--book"><a class="content-button content-button--primary content-button--medium" href="/boek">Explore the book (in Dutch)</a></div>
+</div>
+</section>
+
+<section class="home-block home-block--work">
+
+## Beyond the classroom
+
+I’ve taught programming in Ghent since 2016. At Sint-Lievenscollege, my students have explored Latin in Minecraft and product design in virtual reality. [Watch the project video on YouTube](https://www.youtube.com/watch?v=3M1x912uwec).
 
 [Contact me about education and technology projects.](/contactinfo)
+
+</section>
