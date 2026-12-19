@@ -1,6 +1,8 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import ClassicGames from "./ClassicGames.astro";
+import RotaBoard from "./RotaBoard.astro";
+import WordBoard from "./WordBoard.astro";
 import { classicGames, gamePath, type GameId } from "../data/classic-games";
 import { catalogue, hubs, type Language } from "../data/tracks";
 import { withBase } from "../lib/routing";
@@ -38,13 +40,13 @@ const schema = {
           <h1>{game.title}</h1>
           <p class="lead">{game.intro}</p>
           <div class="actions">
-            <a class="content-button content-button--primary" href={game.play} hreflang="nl">{en ? "Play now" : "Speel nu"} <span aria-hidden="true">↗</span></a>
-            <a class="content-button content-button--secondary" href="#rules">{en ? "How to play" : "Spelregels"} <span aria-hidden="true">↓</span></a>
+            <a class="content-button content-button--primary" href={game.play} hreflang="nl">{en ? "Play now" : "Speel nu"}</a>
+            <a class="content-button content-button--secondary" href="#rules">{en ? "How to play" : "Spelregels"}</a>
           </div>
           <small>{game.subject}{en && " · Game interface in Dutch"}</small>
         </div>
-        <div class:list={["board", {rota:id === "rota"}]}>
-          <img src={cover.src} alt={game.alt} width={cover.attributes.width} height={cover.attributes.height} fetchpriority="high" />
+        <div class="board">
+          {id === "rota" ? <RotaBoard lang={lang} /> : <WordBoard id={id} lang={lang} />}
         </div>
       </header>
       <section id="rules" tabindex="-1">
@@ -58,7 +60,7 @@ const schema = {
           <ol>
             {game.steps.map(([title,text],i) => <li><span aria-hidden="true">0{i+1}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}
           </ol>
-          <a class="source" href={repo}>{en ? "View the source on GitHub" : "Bekijk de broncode op GitHub"} ↗</a>
+          <a class="source" href={repo}>{en ? "View the source on GitHub" : "Bekijk de broncode op GitHub"}</a>
         </div>
       </section>
     </article>
@@ -82,9 +84,7 @@ const schema = {
   .content-button { border-radius: var(--radius-pill); min-height: 48px; gap: .7rem; }
   .content-button--secondary { color: var(--color-brand); border-color: currentColor; }
   small,.source { color: var(--muted); font-size: .94rem; }
-  .board { border-radius: var(--radius-card); background: var(--color-brand-soft); padding: 1.6rem; display: grid; place-items: center; }
-  .board.rota { background: #faf8f3; }
-  img { width: auto; height: auto; max-width: 100%; max-height: 23rem; border-radius: 12px; }
+  .board { border-radius: var(--radius-card); background: var(--color-brand-soft); padding: clamp(1.1rem,2.5vw,2rem) clamp(.75rem,2vw,1.6rem); display: grid; place-items: center; }
   #rules { align-items: start; grid-template-columns: minmax(0,.8fr) minmax(0,1.25fr); scroll-margin-top: 7rem; }
   aside { padding: clamp(1.4rem,3vw,2.4rem); background: var(--color-brand-soft); border-radius: var(--radius-card); }
   aside a { display: inline-block; margin-top: 1rem; }
@@ -93,6 +93,6 @@ const schema = {
   li span { color: var(--color-brand); font-size: 1.2rem; font-weight: 750; line-height: 1.2; }
   li+li,.classics { border-top: 1px solid var(--border); }
   .classics { padding-block: 1.6rem; gap: 1.25rem; }
-  @media(max-width: 52rem) { header,#rules { grid-template-columns: minmax(0,1fr); } img { max-height: 18rem; } }
+  @media(max-width: 52rem) { header,#rules { grid-template-columns: minmax(0,1fr); } }
   @media(max-width: 24rem) { .content-button { flex: 1 1 100%; } }
 </style>

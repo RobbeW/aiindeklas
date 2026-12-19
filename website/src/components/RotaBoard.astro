@@ -1,0 +1,199 @@
+---
+// A full game of Rota against the computer, with the rules of RobbeW/rota: place three pieces each, then slide.
+import type { Language } from "../data/tracks";
+interface Props { lang: Language }
+const t = (nl: string, en: string) => Astro.props.lang === "en" ? en : nl;
+const points = t(
+  "Bovenaan,Rechtsboven,Rechts,Rechtsonder,Onderaan,Linksonder,Links,Linksboven,Midden",
+  "Top,Top right,Right,Bottom right,Bottom,Bottom left,Left,Top left,Centre").split(",");
+const at = (point: number) => point === 8 ? [50, 50]
+  : [50 + 41 * Math.sin(point * Math.PI / 4), 50 - 41 * Math.cos(point * Math.PI / 4)].map(n => +n.toFixed(2));
+const place = ([x, y]: number[]) => `--x:${x};--y:${y}`;
+// Pieces wait in the corners beside the wheel until they are placed.
+const reserve = { them: [[16, 6], [9, 13], [4, 22]], you: [[16, 94], [9, 87], [4, 78]] };
+const text = {
+  owners: { you: t("jouw steen", "your piece"), them: t("steen van de computer", "the computer’s piece"), free: t("vrij", "empty") },
+  start: t("Jij bent bruin en mag beginnen. Leg een steen op een vrij punt.", "You’re brown and you go first. Place a piece on an empty spot."),
+  place: t("Leg je volgende steen.", "Place your next piece."),
+  first: t("Alle stenen liggen. Kies er een van jou en schuif ze naar een vrij punt ernaast.", "All pieces are down. Pick one of yours and slide it to an empty spot next to it."),
+  slide: t("Schuif een van je stenen.", "Slide one of your pieces."),
+  pick: t("En waar schuif je die steen naartoe?", "Where are you sliding it?"),
+  thinking: t("De computer is aan zet.", "The computer’s turn."),
+  block: t("De computer houdt je tegen.", "The computer blocks you."),
+  centre: t("De computer neemt het midden.", "The computer takes the centre."),
+  free: t("De computer heeft gespeeld.", "The computer has moved."),
+  skipThem: t("De computer kan niet schuiven.", "The computer can’t move."),
+  skipYou: t("Je kan geen enkele steen schuiven. De computer speelt nog eens.", "None of your pieces can move. The computer goes again."),
+  won: t("Vinco! Jij wint, recht door het midden.", "Vinco! You win, straight through the centre."),
+  lost: t("Vincis! De computer wint. Kijk de volgende keer ook een zet vooruit.", "Vincis! The computer wins. Try thinking one move ahead next time.")
+};
+---
+<div class="rota-board" data-text={JSON.stringify(text)} data-points={JSON.stringify(points)}
+  role="group" aria-label={t("Speel Rota tegen de computer", "Play Rota against the computer")}>
+  <div class="wheel">
+    <svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor">
+      <circle cx="50" cy="50" r="41" stroke-width="1.7" />
+      <path stroke-width="1.1" d="M50 9V91M9 50H91M21 21 79 79M79 21 21 79" />
+    </svg>
+    <span class="line" aria-hidden="true"></span>
+    {points.map((name, point) => <button type="button" data-point={point} style={place(at(point))} aria-label={`${name}, ${text.owners.free}`}></button>)}
+    {[0,1,2].flatMap(i => (["you", "them"] as const).map((side, s) =>
+      <span class:list={["piece", side]} data-piece={side + i} data-home={reserve[side][i].join()} style={`${place(reserve[side][i])};--i:${i * 2 + s}`} aria-hidden="true"><i></i></span>))}
+  </div>
+  <p class="status" role="status">{text.start}</p>
+  <button class="again" type="button" aria-label={t("Opnieuw", "Play again")} title={t("Opnieuw", "Play again")}>
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5M4.6 10A8 8 0 1 1 4 13.5"/></svg>
+  </button>
+  <p class="method">{t("De computer volgt drie regels: win als het kan, geef jou geen winnende zet en neem anders het midden of een vrij punt. Bijleren doet hij niet.",
+    "The computer follows three rules: win if you can, leave you no winning move, otherwise take the centre or an empty spot. It doesn’t learn.")}</p>
+</div>
+
+<script>
+  import { centre, choose, hasWon, isFree, moves, play, targets, type Move, type Position, type Side } from "../data/game-boards";
+
+  document.querySelectorAll<HTMLElement>(".rota-board").forEach(board => {
+    const text = JSON.parse(board.dataset.text!);
+    const names: string[] = JSON.parse(board.dataset.points!);
+    const status = board.querySelector<HTMLElement>(".status")!;
+    const buttons = [...board.querySelectorAll<HTMLButtonElement>("[data-point]")];
+    let position: Position;
+    let selected: number | undefined;
+    let turn: Side | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    /** `where` is for screen readers: sighted players see the piece move. */
+    const say = (message: string, where = "", next = "") => {
+      const spoken = document.createElement("span");
+      spoken.className = "visually-hidden";
+      spoken.textContent = where && ` ${where}.`;
+      status.replaceChildren(message, spoken, next && " " + next);
+    };
+    const draw = () => {
+      const placing = position.you.length < 3;
+      const open = turn === "you" && selected !== undefined ? targets(position, selected) : [];
+      buttons.forEach((button, point) => {
+        const side = position.you.includes(point) ? "you" : position.them.includes(point) ? "them" : "free";
+        button.ariaLabel = names[point] + ", " + text.owners[side];
+        button.ariaPressed = side === "you" && !placing ? String(point === selected) : null;
+        button.classList.toggle("open", open.includes(point));
+        button.classList.toggle("playable", turn === "you" && (placing ? side === "free" : side === "you"));
+      });
+      for (const side of ["you", "them"] as Side[]) for (let i = 0; i < 3; i++) {
+        const piece = board.querySelector<HTMLElement>(`[data-piece="${side + i}"]`)!;
+        const point = position[side][i];
+        const [x, y] = point === undefined ? piece.dataset.home!.split(",")
+          : ["--x", "--y"].map(name => buttons[point].style.getPropertyValue(name));
+        piece.style.setProperty("--x", x);
+        piece.style.setProperty("--y", y);
+        piece.classList.toggle("selected", side === "you" && point !== undefined && point === selected);
+      }
+    };
+    const finish = (winner: Side) => {
+      turn = undefined;
+      board.style.setProperty("--angle", position[winner].find(point => point !== centre)! * 45 + "deg");
+      board.dataset.winner = winner;
+      say(winner === "you" ? text.won : text.lost);
+      draw();
+    };
+    const computer = () => {
+      const answer = choose(position);
+      const first = position.them.length === 2;
+      if (answer) {
+        position = play(position, "them", answer.move);
+        if (hasWon(position.them)) return finish("them");
+      }
+      if (!moves(position, "you").length) {
+        say(text.skipYou);
+        draw();
+        timer = setTimeout(computer, 1400);
+        return;
+      }
+      turn = "you";
+      const next = position.you.length < 3 ? text.place : first ? text.first : text.slide;
+      say(answer ? text[answer.reason] : text.skipThem, answer && names[answer.move.to], next);
+      draw();
+    };
+    const commit = (move: Move) => {
+      position = play(position, "you", move);
+      selected = undefined;
+      board.classList.add("started");
+      if (hasWon(position.you)) return finish("you");
+      turn = "them";
+      say(text.thinking);
+      draw();
+      // Let your own piece arrive before the computer answers.
+      timer = setTimeout(computer, 750);
+    };
+    const reset = () => {
+      clearTimeout(timer);
+      position = { you: [], them: [] };
+      selected = undefined;
+      turn = "you";
+      delete board.dataset.winner;
+      board.classList.remove("started");
+      say(text.start);
+      draw();
+    };
+
+    board.querySelector(".wheel")!.addEventListener("click", event => {
+      const button = (event.target as Element).closest<HTMLButtonElement>("[data-point]");
+      if (!button || turn !== "you") return;
+      // Playing never waits for the opening animation.
+      board.getAnimations({ subtree: true }).forEach(animation => animation.finish());
+      const point = Number(button.dataset.point);
+      if (position.you.length < 3) {
+        if (isFree(position, point)) commit({ to: point });
+      } else if (position.you.includes(point)) {
+        selected = point === selected ? undefined : point;
+        say(selected === undefined ? text.slide : text.pick);
+        draw();
+      } else if (selected !== undefined && targets(position, selected).includes(point)) commit({ from: selected, to: point });
+    });
+    board.querySelector(".again")!.addEventListener("click", () => {
+      reset();
+      buttons[centre].focus({ preventScroll: true });
+    });
+    reset();
+    board.classList.add("ready");
+  });
+</script>
+
+<style>
+  .rota-board { --you: #9f664d; --them: #21201f; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: .8rem; width: 100%; }
+  .wheel { position: relative; width: min(100%, 21rem); aspect-ratio: 1; container-type: inline-size; border-radius: 50%; background: var(--card); }
+  .wheel svg { position: absolute; inset: 0; width: 100%; height: 100%; color: color-mix(in srgb, var(--ink) 42%, var(--card)); }
+  [data-point] { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: max(44px, 15cqw); aspect-ratio: 1; padding: 0; translate: -50% -50%; border: 0; border-radius: 50%; background: none; touch-action: manipulation; }
+  [data-point]::before { content: ""; position: absolute; inset: 0; margin: auto; width: 46%; aspect-ratio: 1; border-radius: 50%; background: var(--card); border: 2px solid color-mix(in srgb, var(--ink) 55%, var(--card)); }
+  .ready :is(.playable, .open) { cursor: pointer; }
+  .open::after { content: ""; position: absolute; inset: 12%; border-radius: 50%; border: 3px solid var(--brand-purple); animation: target-in 260ms var(--ease-out) both; }
+  .piece { position: absolute; left: 0; top: 0; width: 13cqw; aspect-ratio: 1; margin: -6.5cqw; pointer-events: none; transform: translate(calc(var(--x) * 1cqw), calc(var(--y) * 1cqw)); }
+  .piece i { position: absolute; inset: 0; border-radius: 50%; background: var(--them); animation: piece-in 380ms calc(150ms + var(--i) * 130ms) var(--ease-out) both; }
+  .you i { background: var(--you); }
+  .you i::after { content: ""; position: absolute; inset: 0; margin: auto; width: 26%; aspect-ratio: 1; border-radius: 50%; background: var(--card); }
+  .piece::before { content: ""; position: absolute; inset: -14%; border-radius: 50%; border: 3px solid var(--brand-purple); opacity: 0; }
+  .selected::before { opacity: 1; }
+  .line { position: absolute; left: 50%; top: 9%; width: 3.2cqw; height: 82%; margin-left: -1.6cqw; border-radius: 2cqw; background: var(--you); opacity: 0; transform: rotate(var(--angle, 0deg)) scaleY(0); }
+  [data-winner] .line { opacity: 1; transform: rotate(var(--angle)) scaleY(1); animation: line-in 420ms 260ms var(--ease-out) both; }
+  [data-winner="them"] .line { background: var(--them); }
+  .status { margin: 0; min-height: 3em; max-width: 34ch; display: grid; place-items: center; text-align: center; line-height: 1.5; font-weight: 650; text-wrap: balance; }
+  .again { position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; visibility: hidden; border: 1px solid var(--brand-purple); border-radius: 50%; background: var(--card); color: var(--brand-purple); cursor: pointer; }
+  .again svg { width: 1.35rem; }
+  .started .again { visibility: visible; }
+  .method { margin: 0; max-width: 46ch; color: var(--muted); font-size: .88rem; line-height: 1.5; text-align: center; text-wrap: pretty; }
+
+  :global(html:is(.site-launching, .site-launch-pending)) .rota-board * { animation-play-state: paused; }
+  @keyframes piece-in { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+  @keyframes target-in { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+  @keyframes line-in { from { opacity: 0; transform: rotate(var(--angle)) scaleY(0); } to { opacity: 1; transform: rotate(var(--angle)) scaleY(1); } }
+  @keyframes rota-fade { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .ready .piece { transition: transform 360ms var(--ease-standard); }
+    .again { transition: transform var(--motion-fast) var(--ease-standard); }
+    .again:hover { transform: translateY(-1px); }
+    [data-point]::before { transition: transform var(--motion-fast) var(--ease-standard); }
+    .playable:hover::before { transform: scale(1.25); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .piece i, .open::after, [data-winner] .line { animation-name: rota-fade; }
+  }
+</style>

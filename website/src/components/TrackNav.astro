@@ -6,11 +6,11 @@ const { lang, active = -1, compact = false } = Astro.props;
 const en = lang === "en";
 ---
 <nav class:list={["shell", "tracks", { compact }]} aria-label={en ? "Learning pathways" : "Leerlijnen"}>
-  {compact && <h2><a href={withBase(hubs[lang])}>{en ? "Explore the three pathways" : "Ontdek de drie leerlijnen"} <span aria-hidden="true">→</span></a></h2>}
+  {compact && <h2><a href={withBase(hubs[lang])}>{en ? "Explore the three pathways" : "Ontdek de drie leerlijnen"}</a></h2>}
   <div class="grid">
     {catalogue(lang).map((track, i) => (
       <a class="track" href={withBase(track.path)} aria-current={i === active ? "page" : undefined}>
-        <span class="number" aria-hidden="true">0{i+1} {i !== active && "↗"}</span>
+        <span class="number" aria-hidden="true">0{i+1}</span>
         <strong>{track.title}</strong>
         {active < 0 && <span>{track.intro}</span>}
       </a>

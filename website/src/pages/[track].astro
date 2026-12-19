@@ -59,7 +59,7 @@ const schema = {
           {track.items.map((item, i) => <>
             {item.group && item.group !== track.items[i-1]?.group && <h3>{item.group}</h3>}
             <div class="resource" id={item.id === "slimme_vuilnisbak" && track === tracks[2] ? "ai-bin" : resourceAnchor(item.id)}>
-              {item.href ? <a href={withBase(item.href)}>{item.title} <span aria-hidden="true">→</span></a> : <strong>{item.title}</strong>}
+              {item.href ? <a href={withBase(item.href)}>{item.title}</a> : <strong>{item.title}</strong>}
               <p>{item.detail}</p>
             </div>
           </>)}

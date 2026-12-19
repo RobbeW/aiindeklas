@@ -3,6 +3,7 @@ import ClassicGames from "../../components/ClassicGames.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getImage } from "astro:assets";
 import { lesson } from "../../data/lessons";
+import SentimentDemo from "../../components/SentimentDemo.astro";
 import ProjectFamily from "../../components/ProjectFamily.astro";
 import { aiTopics, aiPath, topicPath, catalogue, type Language, type AiTopic } from "../../data/tracks";
 import { withBase } from "../../lib/routing";
@@ -51,8 +52,8 @@ const schema = {
           <h1>{item.title}</h1>
           <p class="lead">{item.detail}</p>
           <div class="actions">
-            <a class="content-button content-button--primary" href="#notebook">
-              {en ? "Explore the lesson" : "Bekijk de les"} <span aria-hidden="true">↓</span>
+            <a class="content-button content-button--primary" href={id === "sentiment" ? "#demo" : "#notebook"}>
+              {id === "sentiment" ? (en ? "Try it yourself" : "Probeer het zelf") : (en ? "Explore the lesson" : "Bekijk de les")}
             </a>
             <a class="content-button content-button--secondary" href={withBase(article)} hreflang={en && id !== "sentiment" ? "en" : "nl-BE"}>
               {en ? (id === "sentiment" ? "Read the article (Dutch)" : "Read the article") : "Lees het artikel"}
@@ -61,6 +62,7 @@ const schema = {
         </div>
         <img src={image.src} width={image.attributes.width} height={image.attributes.height} alt={alt} fetchpriority="high" />
       </header>
+      {id === "sentiment" && <SentimentDemo lang={lang} />}
       <section id="notebook" tabindex="-1" aria-labelledby="lesson-title">
         <div class="summary">
           <div class="label">{id === "sentiment" ? "Google Colab · 3 notebooks" : "Google Colab"}</div>

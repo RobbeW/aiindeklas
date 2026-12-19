@@ -3,13 +3,13 @@
   "profile": "root",
   "site": "http://localhost:4321/",
   "base": "/",
-  "html_files": 368,
-  "internal_urls_checked": 11457,
+  "html_files": 392,
+  "internal_urls_checked": 12377,
   "indexable_pages": 0,
-  "noindex_pages": 368,
-  "declared_public_routes": 363,
+  "noindex_pages": 392,
+  "declared_public_routes": 387,
   "expected_indexable_pages": 0,
-  "expected_excluded_pages": 368,
+  "expected_excluded_pages": 392,
   "unknown_routes": [],
   "missing_routes": [],
   "duplicate_routes": [],
@@ -50,10 +50,6 @@
     {
       "path": "/over",
       "reason": "legacy home alias canonical /"
-    },
-    {
-      "path": "/participant",
-      "reason": "unlisted participant resources (all descendants are noindex)"
     },
     {
       "path": "/verkoopsvoorwaarden",

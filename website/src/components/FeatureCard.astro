@@ -17,7 +17,7 @@ const { number, title, text, href, linkLabel, hrefLang } = Astro.props;
   <span class="feature-number" aria-hidden="true">{number}</span>
   <h3>{title}</h3>
   <p>{text}</p>
-  <a href={withBase(href)} hreflang={hrefLang}>{linkLabel}<span aria-hidden="true"> →</span></a>
+  <a href={withBase(href)} hreflang={hrefLang}>{linkLabel}</a>
 </article>
 
 <style>

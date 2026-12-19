@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "profile": "production-project",
+  "profile": "github-pages-project-preview",
   "deployment_url": null,
   "base": "/aiindeklas/",
   "smoke_kind": "local_artifact",
@@ -78,8 +78,8 @@
     }
   ],
   "unresolved_case_collision_pairs": [],
-  "case_sensitive_route_verification": true,
-  "expected_index_state": "indexable",
+  "case_sensitive_route_verification": false,
+  "expected_index_state": "noindex",
   "status": "passed",
   "failures": []
 }

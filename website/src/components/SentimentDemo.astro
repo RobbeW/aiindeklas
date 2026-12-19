@@ -1,0 +1,213 @@
+---
+import { review, words, type Word } from "../data/sentiment-demo";
+import type { Language } from "../data/tracks";
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = (nl: string, en: string) => lang === "en" ? en : nl;
+// Keep a comma or full stop on the same line as its word.
+const punctuation = (i: number) => { const next = review[i]; return typeof next === "string" ? next.match(/^[.,]/)?.[0] ?? "" : ""; };
+const parts = review.map((part, i) => typeof part === "string" ? (i ? part.slice(punctuation(i).length) : part) : { word: part, after: punctuation(i + 1) });
+const verdicts = { positive: t("positief", "positive"), neutral: t("neutraal", "neutral"), negative: t("negatief", "negative") };
+const helper = t("Dit werkwoord staat wel in de lijst, maar alleen als zelfstandig werkwoord. Hier is het een hulpwerkwoord en telt het niet mee.",
+  "The list only has this as a main verb. Here it’s an auxiliary, so it doesn’t count.");
+const small = t("‘Een klein minpuntje’ is vriendelijk bedoeld. De computer telt klein en minpuntje op als twee minnen.",
+  "‘Een klein minpuntje’ (a small downside) is meant kindly. The computer counts two separate minuses.");
+const notes: Record<string, string> = {
+  wanen: t("‘Zich wanen’ doet denken aan inbeelding en staat op −2. Deze klant bedoelde het als compliment.", "‘Wanen’ suggests a delusion, so it’s listed at −2. This customer meant it as a compliment."),
+  verrassen: t("Verrast staat in de lijst als bijvoeglijk naamwoord. Hier is het een werkwoord en telt het niet mee.", "The list has ‘verrast’ as an adjective. Here it’s a verb, so it doesn’t count."),
+  moeten: helper, kunnen: helper, klein: small, minpuntje: small,
+  "niet-alcoholisch": t("Dit is waar de klant over struikelt. De computer merkt er niets van, want het woord staat niet in de lijst.", "This is the customer’s actual complaint. The computer misses it, because the word isn’t in the list.")
+};
+const note = (word: Word) => notes[word.lemma] ?? (word.score === null
+  ? t("Dit woord staat niet in de lijst en telt niet mee. Geef het gerust zelf een score.", "This word isn’t in the list, so it doesn’t count. Feel free to score it yourself.")
+  : t("Dit woord staat in de lijst.", "This word is in the list."));
+const text = {
+  verdicts,
+  result: t("De computer komt uit op {sum}. Dat is {computer}. Jij koos {you}.", "The computer makes it {sum}. That’s {computer}. You said {you}."),
+  changed: t("Met jouw woordenlijst wordt de score {sum}. Dat is {computer}.", "With your word list the score is {sum}. That’s {computer}."),
+  hint: t("Kijk eens naar ‘waande’. Klik op een woord om te zien waarom het die score krijgt en pas ze aan.", "Have a look at ‘waande’. Click a word to see why it gets that score, then change it."),
+  none: t("telt niet mee", "doesn’t count")
+};
+---
+<section class="demo" id="demo" tabindex="-1" aria-labelledby="demo-title" data-lang={lang} data-text={JSON.stringify(text)}>
+  <header>
+    <h2 id="demo-title">{t("Jij tegen de woordenlijst", "You versus the word list")}</h2>
+    <p>{t("Lees de recensie van TropicalTwist en vel eerst zelf een oordeel. Daarna telt de computer de scores van alle woorden op.",
+      "Read this Dutch review of TropicalTwist and give your own verdict first. Then the computer adds up the score of every word.")}</p>
+  </header>
+  <div class="panel">
+    <div class="reading">
+    <p class="review" lang="nl-BE">{parts.map(part => typeof part === "string" ? part : <span class="keep"><button type="button" class="word" disabled data-word={words.indexOf(part.word)} data-note={note(part.word)} data-lemma={part.word.lemma} data-gloss={part.word.gloss}>{part.word.text}<small></small></button>{part.after}</span>)}</p>
+    {lang === "en" && <p class="translation">TropicalTwist surprised me with their range of exotic drinks. With every sip I imagined myself in the Caribbean for a moment. One small downside, though: they should really consider offering non-alcoholic versions of their specialities too. That way everyone can enjoy their unique flavours, including the evening’s designated driver.</p>}
+    </div>
+    <div class="side">
+    <div class="ask" role="group" aria-labelledby="demo-ask">
+      <strong id="demo-ask">{t("Deze recensie is …", "This review is …")}</strong>
+      {Object.entries(verdicts).map(([id, label]) => <button type="button" class="choice" data-choice={id}>{label}</button>)}
+    </div>
+    <div class="outcome" hidden>
+      <div class="sum"><output class="total" aria-hidden="true">0</output><div class="scale" aria-hidden="true"><i></i></div></div>
+      <div class="message"><p class="result" role="status"></p><p class="hint"></p></div>
+      <div class="editor" hidden>
+        <p class="entry"><strong class="lemma" lang="nl-BE"></strong> <span class="gloss"></span></p>
+        <p class="note"></p>
+        <label for="demo-score">{t("Score in jouw woordenlijst", "Score in your word list")} <output class="value" for="demo-score"></output></label>
+        <input id="demo-score" type="range" min="-2" max="2" step="0.1" />
+      </div>
+      <button type="button" class="reset">{t("Begin opnieuw", "Start again")}</button>
+    </div>
+    </div>
+    <p class="method">{t("De scores komen uit het lexicon van de notebook. De woordsoorten zijn hier vooraf met de hand bepaald. In de notebook doet het taalmodel spaCy dat, dus daar kan de score wat afwijken. Je aanpassingen worden niet bewaard.",
+      "The scores come from the notebook’s lexicon. The word types were labelled by hand for this demo. In the notebook the language model spaCy does that, so the score may differ slightly. Your changes aren’t saved.")}</p>
+  </div>
+</section>
+
+<script>
+  import { signed, total, verdict, words } from "../data/sentiment-demo";
+  import type { Language } from "../data/tracks";
+
+  const demo = document.querySelector<HTMLElement>("#demo");
+  if (demo) {
+    const get = <T extends HTMLElement>(selector: string) => demo.querySelector<T>(selector)!;
+    const lang = demo.dataset.lang as Language;
+    const text = JSON.parse(demo.dataset.text!);
+    const buttons = [...demo.querySelectorAll<HTMLButtonElement>(".word")];
+    const choices = [...demo.querySelectorAll<HTMLButtonElement>(".choice")];
+    const range = get<HTMLInputElement>("input");
+    const step = 95;
+    let scores = words.map(word => word.score);
+    let you = "";
+    let read = 0;
+    let selected = -1;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const fill = (line: string, sum: number) => line.replace("{sum}", signed(sum, lang, 2))
+      .replace("{computer}", text.verdicts[verdict(sum)]).replace("{you}", text.verdicts[you]);
+    const draw = () => {
+      buttons.forEach((button, i) => {
+        const score = scores[i], seen = i < read;
+        button.dataset.state = !seen ? "" : score === null ? "none" : verdict(score);
+        button.querySelector("small")!.textContent = seen && score !== null ? signed(score, lang) : "";
+        button.disabled = read < words.length;
+        button.ariaPressed = String(i === selected);
+        button.ariaLabel = seen ? `${words[i].text}, ${score === null ? text.none : signed(score, lang)}` : null;
+      });
+      const sum = total(scores.slice(0, read));
+      get(".total").textContent = signed(sum, lang, 2);
+      get(".total").dataset.state = verdict(sum);
+      get(".scale i").style.transform = `translateX(${Math.max(-4, Math.min(4, sum)) / 4 * 50}cqw)`;
+      return sum;
+    };
+    const finish = () => {
+      clearTimeout(timer);
+      timer = undefined;
+      read = words.length;
+      get(".result").textContent = fill(text.result, draw());
+      get(".hint").textContent = text.hint;
+    };
+    const next = () => {
+      read++;
+      if (read >= words.length) return finish();
+      draw();
+      timer = setTimeout(next, step);
+    };
+    const reset = () => {
+      clearTimeout(timer);
+      timer = undefined;
+      scores = words.map(word => word.score);
+      read = 0; selected = -1; you = "";
+      get(".outcome").hidden = true;
+      get(".editor").hidden = true;
+      get(".result").textContent = get(".hint").textContent = "";
+      choices.forEach(choice => { choice.disabled = false; choice.ariaPressed = "false"; });
+      draw();
+    };
+
+    choices.forEach(choice => choice.addEventListener("click", () => {
+      if (you) return;
+      you = choice.dataset.choice!;
+      // The chosen button stays enabled, so keyboard focus is not lost.
+      choices.forEach(other => { other.ariaPressed = String(other === choice); other.disabled = other !== choice; });
+      get(".outcome").hidden = false;
+      timer = setTimeout(next, 260);
+    }));
+    // A press anywhere in the review skips the count.
+    get(".review").addEventListener("pointerdown", () => { if (timer) finish(); });
+    get(".review").addEventListener("click", event => {
+      const button = (event.target as Element).closest<HTMLButtonElement>(".word");
+      if (!button || button.disabled) return;
+      selected = Number(button.dataset.word);
+      const score = scores[selected];
+      get(".editor").hidden = false;
+      get(".lemma").textContent = button.dataset.lemma!;
+      get(".gloss").textContent = lang === "en" ? `· ${button.dataset.gloss}` : "";
+      get(".note").textContent = button.dataset.note!;
+      range.value = String(score ?? 0);
+      get(".value").textContent = score === null ? text.none : signed(score, lang);
+      draw();
+    });
+    range.addEventListener("input", () => {
+      if (selected < 0) return;
+      scores[selected] = Number(range.value);
+      get(".value").textContent = signed(Number(range.value), lang);
+      range.setAttribute("aria-valuetext", get(".value").textContent!);
+      get(".hint").textContent = "";
+      draw();
+    });
+    // Announce the new verdict once the slider rests, not on every step.
+    range.addEventListener("change", () => { get(".result").textContent = fill(text.changed, total(scores)); });
+    get(".reset").addEventListener("click", () => { reset(); choices[0].focus({ preventScroll: true }); });
+    reset();
+  }
+</script>
+
+<style>
+  .demo { --pos: #b8ffee; --neg: #ffc7d4; --neu: #e2ddea; margin-top: clamp(2.5rem, 6vw, 5rem); scroll-margin-top: 7rem; }
+  header { max-width: 60ch; margin-bottom: 1.5rem; }
+  h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: 1.12; letter-spacing: -.035em; color: var(--color-brand-dark); text-wrap: balance; }
+  p { margin: .6rem 0 0; line-height: 1.65; }
+  .panel { display: grid; gap: 1.6rem clamp(1.5rem, 4vw, 3.5rem); padding: clamp(1.1rem, 3vw, 2.4rem); border-radius: var(--radius-card); background: var(--color-brand-soft); }
+  .review { margin: 0; max-width: 46rem; font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 2.35; }
+  .translation { max-width: 46rem; color: var(--muted); }
+  .keep { white-space: nowrap; }
+  .word { position: relative; display: inline; min-height: 0; margin: 0 0 0 -.1em; padding: .12em .1em; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; line-height: 1.3; cursor: pointer; }
+  .word:disabled { cursor: inherit; color: inherit; opacity: 1; }
+  /* Above the word, so a score never pushes the text along. */
+  .word small { position: absolute; left: 0; right: 0; bottom: 100%; font-size: .6em; font-weight: 750; line-height: 1.25; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .word[data-state="positive"] { background: var(--pos); }
+  .word[data-state="negative"] { background: var(--neg); }
+  .word[data-state="neutral"] { background: var(--neu); }
+  .word[data-state="none"] { text-decoration: underline dashed 1px color-mix(in srgb, var(--ink) 55%, transparent); text-underline-offset: .3em; }
+  .word[data-state]:not([data-state=""]) { animation: site-fade 150ms var(--ease-out); }
+  .word[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--brand-purple); }
+  .ask { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+  .ask strong { flex-basis: 100%; font-size: 1.15rem; }
+  .choice, .reset { min-height: 48px; padding: 0 1.25rem; border: 1px solid var(--brand-purple); border-radius: var(--radius-pill); background: var(--card); color: var(--brand-purple); font: inherit; font-weight: 700; cursor: pointer; }
+  .choice[aria-pressed="true"] { background: var(--brand-purple); color: var(--card); }
+  .choice:disabled { border-color: var(--border); color: var(--muted); cursor: default; }
+  .outcome { display: grid; gap: 1.1rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .outcome[hidden], .editor[hidden] { display: none; }
+  .total { display: block; font-size: clamp(2.4rem, 5vw, 3.4rem); font-weight: 900; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .total[data-state="positive"] { color: #006b57; }
+  .total[data-state="negative"] { color: #b0103a; }
+  .scale { position: relative; container-type: inline-size; height: 12px; margin-top: 1rem; border-radius: 6px; background: linear-gradient(90deg, var(--neg) 50%, var(--pos) 50%); }
+  .scale i { position: absolute; left: calc(50% - 3px); top: -5px; width: 6px; height: 22px; border-radius: 3px; background: var(--ink); }
+  .message p:first-child { margin: 0; font-size: 1.15rem; font-weight: 700; }
+  .editor { padding: 1.1rem 1.2rem .7rem; border-radius: var(--radius-card); background: var(--card); animation: site-rise 260ms var(--ease-out); }
+  .entry { margin: 0; font-size: 1.15rem; }
+  .gloss, .method { color: var(--muted); }
+  label { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; font-weight: 700; }
+  input { display: block; width: 100%; height: 44px; margin: .5rem 0 0; accent-color: var(--brand-purple); cursor: pointer; }
+  .reset { justify-self: start; }
+  .method { max-width: 85ch; margin: 0; font-size: .9rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .scale i { transition: transform var(--motion-medium) var(--ease-out); }
+    .choice, .reset { transition: transform var(--motion-fast) var(--ease-standard); }
+    :is(.choice:enabled, .reset):hover { transform: translateY(-1px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .editor { animation-name: site-fade; } }
+  @media (min-width: 58rem) {
+    .panel { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+    .method { grid-column: 1 / -1; }
+  }
+</style>
