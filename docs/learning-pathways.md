@@ -27,7 +27,7 @@ Publish the main pages before publishing the links from other repositories. Unti
 
 ## AI literacy landing pages
 
-The five project pairs are rendered by `website/src/pages/[pathway]/[topic].astro`. The URLs are defined in `website/src/data/tracks.ts`. All five topics are awaiting notebook review. Keep the bilingual placeholders out of the sitemap and learning resource metadata until the classroom activities are verified against their respective notebooks. The original blog posts remain available separately.
+The five project pairs are rendered by `website/src/pages/[pathway]/[topic].astro`. The URLs are defined in `website/src/data/tracks.ts`. The five bilingual pages use `website/src/data/lessons.ts`. Check [the notebook references](ai-notebook-review.md) before changing any activities. The original blog posts remain available separately.
 
 | Project | Dutch route | English route |
 | --- | --- | --- |

@@ -22,7 +22,19 @@ export function catalogue(lang: Language) {
     return { id, title, detail, group, href: "https://robbew.github.io/" + path + "/" + (en ? "en.html" : "") };
   }
   function project(id: AiTopic, title: string, group: string): Resource {
-    return { id, title, detail: t("Wordt verwacht", "Coming soon"), group, pending: true, href: topicPath(lang, id) };
+    const descriptions = {
+      sentiment: t("Hoe beoordeelt een computer een tekst? Onderzoek hoe een woordenlijst de scores van recensies, motivatiebrieven en reacties op sociale media beïnvloedt.",
+        "How does a computer judge a text? Explore how a word list shapes sentiment scores for reviews, cover letters and social media comments."),
+      voice: t("Hoe klinkt je stem als AI de woorden uitspreekt? Luister naar de klemtonen en bouw een dialoog met twee stemmen.",
+        "What does your voice sound like when AI speaks for you? Listen for word stress and build a dialogue with two voices."),
+      aeneas: t("In een Latijnse inscriptie ontbreken letters. Onderzoek met Aeneas welke aanvullingen passen en waar en wanneer de tekst geschreven kan zijn.",
+        "Letters are missing from a Latin inscription. Use Aeneas to explore possible restorations and where and when the text may have been written."),
+      tacitus: t("Hoe breng je een personage uit het verhaal van Agrippina tot leven? Ontdek met Poppaea hoe AI beweging overbrengt op een portret.",
+        "How can you bring a character from Agrippina’s story to life? See how AI transfers motion to a portrait of Poppaea."),
+      emperors: t("Bekijk Heliogabalus in beweging en maak een eigen video waarin een keizerportret de mimiek uit een filmpje overneemt.",
+        "Watch Heliogabalus in motion and make a video in which an emperor’s portrait takes on the facial expressions from a clip.")
+    };
+    return { id, title, detail: descriptions[id], group, href: topicPath(lang, id) };
   }
   const bin = platform("slimme_vuilnisbak", t("Slimme Vuilnisbak", "Smart Bin"),
     t("Train een beeldherkenner met gelabelde foto’s en stuur een Arduino aan met supervised learning.",
@@ -53,8 +65,8 @@ export function catalogue(lang: Language) {
         platform("projectfijnstof", t("Project Fijnstof", "Particulate Matter Project"), t("Meet de luchtkwaliteit en presenteer je onderzoek op een poster.", "Measure air quality and present your research on a poster."))
       ] },
     { path: aiPath(lang), title: t("AI-geletterdheid", "AI literacy"),
-      intro: t("Vergelijk leren uit beloningen met leren uit voorbeelden.",
-        "Compare learning from rewards with learning from examples."),
+      intro: t("Onderzoek hoe AI leert, taal verwerkt en historische teksten en portretten tot leven brengt.",
+        "Explore how AI learns, processes language and brings historical texts and portraits to life."),
       items: [
         platform("games", t("Zelflerende Games", "Self-learning Games"), t("Ontdek reinforcement learning door een spel te spelen en het effect van beloningen te testen.", "Explore reinforcement learning by playing a game and testing how rewards influence behaviour."), "Machine learning"),
         { ...bin, group: "Machine learning" },

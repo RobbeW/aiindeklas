@@ -26,8 +26,8 @@ test("production route policy is exact and fail closed", () => {
   const contract = productionRouteContract();
   const sitemap = productionSitemapPaths();
   assert.equal(contract.length, 378);
-  assert.equal(sitemap.length, 363);
-  assert.equal(Object.keys(excludedRouteReasons).length, 20);
+  assert.equal(sitemap.length, 373);
+  assert.equal(Object.keys(excludedRouteReasons).length, 10);
   assert.equal(new Set(contract.map(routeKey)).size, 378);
   assert.equal(shouldIndexPath("/onderwijs/archief", true), true);
   assert.equal(shouldIndexPath("/boek", true), false);

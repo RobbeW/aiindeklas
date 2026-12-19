@@ -4,7 +4,7 @@
   "site": "https://robbew.github.io/",
   "base": "/aiindeklas/",
   "html_files": 384,
-  "internal_urls_checked": 12139,
+  "internal_urls_checked": 12185,
   "indexable_pages": 0,
   "noindex_pages": 384,
   "declared_public_routes": 379,
@@ -22,46 +22,6 @@
     {
       "path": "/admin",
       "reason": "internal admin"
-    },
-    {
-      "path": "/ai-geletterdheid/aeneas",
-      "reason": "awaiting notebook review"
-    },
-    {
-      "path": "/ai-geletterdheid/romeinse-keizers",
-      "reason": "awaiting notebook review"
-    },
-    {
-      "path": "/ai-geletterdheid/sentimentanalyse",
-      "reason": "awaiting notebook review"
-    },
-    {
-      "path": "/ai-geletterdheid/stemklonen",
-      "reason": "awaiting notebook review"
-    },
-    {
-      "path": "/ai-geletterdheid/tacitus",
-      "reason": "awaiting notebook review"
-    },
-    {
-      "path": "/ai-literacy/aeneas",
-      "reason": "awaiting notebook review"
-    },
-    {
-      "path": "/ai-literacy/roman-emperors",
-      "reason": "awaiting notebook review"
-    },
-    {
-      "path": "/ai-literacy/sentiment-analysis",
-      "reason": "awaiting notebook review"
-    },
-    {
-      "path": "/ai-literacy/tacitus",
-      "reason": "awaiting notebook review"
-    },
-    {
-      "path": "/ai-literacy/voice-cloning",
-      "reason": "awaiting notebook review"
     },
     {
       "path": "/boek",

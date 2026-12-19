@@ -1,14 +1,29 @@
 ---
+import LivingEmperor from "./LivingEmperor.astro";
+import type { AiTopic } from "../data/tracks";
+interface Props { lang: string; topic?: { id: AiTopic; title: string } }
+const { topic } = Astro.props;
+const marks: Record<Exclude<AiTopic, "emperors">, string[]> = {
+  sentiment: ["M16 14H80Q88 14 88 22V61Q88 69 80 69H43L24 83V69H16Q8 69 8 61V22Q8 14 16 14Z","M32 33h1","M63 33h1","M32 47Q48 62 64 47"],
+  voice: ["M12 41V55","M30 26V70","M48 10V86","M66 31V65","M84 42V54"],
+  aeneas: ["M18 82V25Q48 -4 78 25V82Z","M33 33H63","M33 48H43M59 48H63","M33 63H57","M51 48h.1"],
+  tacitus: ["M28 18H15V78H28M68 18H81V78H68","M36 37A12 12 0 1 0 60 37A12 12 0 1 0 36 37","M27 68Q48 44 69 68","M45 35L51 38L45 41Z"],
+};
 const english = Astro.props.lang === 'en';
 ---
 <template id="site-launch-template">
   <div class="site-launch" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="site-launch-title" aria-describedby="site-launch-skip">
-    <p class="site-launch__wordmark" aria-hidden="true">
+    {topic ? <div class="topic-launch" aria-hidden="true">
+      {topic.id === "emperors" ? <LivingEmperor /> : <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        {marks[topic.id].map((d, i) => <path d={d} style={{animationDelay: (i * 130) + "ms"}} />)}
+      </svg>}
+      <strong>{topic.title}</strong>
+    </div> : <p class="site-launch__wordmark" aria-hidden="true">
       <span class="site-launch__ai">AI</span>
       <span class="site-launch__in">in de</span>
       <span class="site-launch__klas">Klas<i></i></span>
-    </p>
-    <p class="visually-hidden" id="site-launch-title" lang="nl-BE">AI in de Klas</p>
+    </p>}
+    <p class="visually-hidden" id="site-launch-title" lang={topic ? Astro.props.lang : "nl-BE"}>{topic?.title ?? "AI in de Klas"}</p>
     <p class="visually-hidden" id="site-launch-skip">{english ? 'Press any key or tap to continue.' : 'Druk op een toets of tik om verder te gaan.'}</p>
   </div>
 </template>
@@ -41,7 +56,7 @@ const english = Astro.props.lang === 'en';
       root.classList.remove('site-launching', 'site-launch-pending');
       if (previous instanceof HTMLElement && frame.contains(previous)) previous.focus({ preventScroll: true });
     };
-    // The last piece (the aqua underline) lands at 790 ms; hold until 1.2 s, then fade out in 240 ms.
+    // Hold for 1.2 s, then fade out in 240 ms.
     const hold = setTimeout(() => {
       launch.classList.add('site-launch--leaving');
       leaving = setTimeout(dismiss, 240);
@@ -76,6 +91,14 @@ const english = Astro.props.lang === 'en';
 </script>
 
 <style>
+  .topic-launch { display: grid; justify-items: center; gap: 1.25rem; }
+  .topic-launch svg { width: min(8rem, 35vw, 32vh); }
+  .topic-launch path { transform-box: fill-box; transform-origin: center; animation: site-word-pop 400ms var(--ease-out) both; }
+  .topic-launch strong { font-size: clamp(1.6rem, 5vw, 2.8rem); line-height: 1.1; letter-spacing: -.04em; animation: topic-title 400ms 260ms var(--ease-out) both; }
+  @keyframes topic-title { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .topic-launch :is(strong,path) { animation-name: site-fade !important; animation-duration: 400ms !important; }
+  }
   :global(html.site-launching) { overflow: hidden; }
   .site-launch { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; overflow: auto; text-align: center; color: var(--color-on-brand); background: radial-gradient(ellipse at 50% 35%, var(--brand-purple), var(--brand-purple-dark) 84%); padding: 1.5rem; outline: none; }
   .site-launch--leaving { animation: site-fade-out 240ms var(--ease-out) both; }

@@ -3,8 +3,6 @@ import fs from "node:fs";
 import path from "node:path";
 
 export const excludedRouteReasons: Readonly<Record<string, string>> = Object.freeze({
-  ...Object.fromEntries((["nl", "en"] as const).flatMap(lang =>
-    aiTopics.map(id => [topicPath(lang, id), "awaiting notebook review"]))),
   "/404": "error fallback",
   "/admin": "internal admin",
   "/contact-english": "legacy redirect to /contactinfo",

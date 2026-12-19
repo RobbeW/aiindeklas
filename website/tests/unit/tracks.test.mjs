@@ -32,15 +32,15 @@ for (const lang of ["nl", "en"]) {
   });
 }
 
-test("unreleased AI pages remain linked but are not advertised as lessons", () => {
+test("verified AI lessons have descriptions and indexable bilingual routes", () => {
   const paths = new Set(productionSitemapPaths());
   for (const id of aiTopics) for (const lang of ["nl", "en"]) {
     const path = topicPath(lang, id);
     const resource = catalogue(lang)[2].items.find(item => item.id === id);
     assert.equal(resource.href, path);
-    assert.equal(resource.pending, true);
-    assert.equal(resource.detail, lang === "en" ? "Coming soon" : "Wordt verwacht");
-    assert.equal(paths.has(path), false);
+    assert.ok(!resource.pending);
+    assert.ok(resource.detail.length > 50);
+    assert.equal(paths.has(path), true);
     assert.equal(localeForPath(path), lang === "en" ? "en" : "nl-BE");
   }
 });

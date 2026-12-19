@@ -119,10 +119,9 @@
           },
           {
             "id": "sentiment",
-            "title": "Taaltechnologie · Wordt verwacht",
+            "title": "Taaltechnologie",
             "detail": "Sentimentanalyse · Stemklonen",
             "group": "Taaltechnologie",
-            "pending": true,
             "href": "https://robbew.github.io/aiindeklas/ai-geletterdheid#sentiment",
             "links": [
               {
@@ -137,10 +136,9 @@
           },
           {
             "id": "aeneas",
-            "title": "Klassieke talen · Wordt verwacht",
+            "title": "Klassieke talen",
             "detail": "Aeneas · Tacitus · Romeinse keizers",
             "group": "Klassieke talen",
-            "pending": true,
             "href": "https://robbew.github.io/aiindeklas/ai-geletterdheid#aeneas",
             "links": [
               {
@@ -283,10 +281,9 @@
           },
           {
             "id": "sentiment",
-            "title": "Language technology · Coming soon",
+            "title": "Language technology",
             "detail": "Sentiment analysis · Voice cloning",
             "group": "Language technology",
-            "pending": true,
             "href": "https://robbew.github.io/aiindeklas/ai-literacy#sentiment",
             "links": [
               {
@@ -301,10 +298,9 @@
           },
           {
             "id": "aeneas",
-            "title": "Classics · Coming soon",
+            "title": "Classics",
             "detail": "Aeneas · Tacitus · Roman emperors",
             "group": "Classics",
-            "pending": true,
             "href": "https://robbew.github.io/aiindeklas/ai-literacy#aeneas",
             "links": [
               {

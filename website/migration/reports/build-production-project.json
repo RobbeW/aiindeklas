@@ -4,12 +4,12 @@
   "site": "https://robbew.github.io/aiindeklas/",
   "base": "/aiindeklas/",
   "html_files": 384,
-  "internal_urls_checked": 12502,
-  "indexable_pages": 363,
-  "noindex_pages": 21,
+  "internal_urls_checked": 12558,
+  "indexable_pages": 373,
+  "noindex_pages": 11,
   "declared_public_routes": 379,
-  "expected_indexable_pages": 363,
-  "expected_excluded_pages": 21,
+  "expected_indexable_pages": 373,
+  "expected_excluded_pages": 11,
   "unknown_routes": [],
   "missing_routes": [],
   "duplicate_routes": [],
@@ -22,46 +22,6 @@
     {
       "path": "/admin",
       "reason": "internal admin"
-    },
-    {
-      "path": "/ai-geletterdheid/aeneas",
-      "reason": "awaiting notebook review"
-    },
-    {
-      "path": "/ai-geletterdheid/romeinse-keizers",
-      "reason": "awaiting notebook review"
-    },
-    {
-      "path": "/ai-geletterdheid/sentimentanalyse",
-      "reason": "awaiting notebook review"
-    },
-    {
-      "path": "/ai-geletterdheid/stemklonen",
-      "reason": "awaiting notebook review"
-    },
-    {
-      "path": "/ai-geletterdheid/tacitus",
-      "reason": "awaiting notebook review"
-    },
-    {
-      "path": "/ai-literacy/aeneas",
-      "reason": "awaiting notebook review"
-    },
-    {
-      "path": "/ai-literacy/roman-emperors",
-      "reason": "awaiting notebook review"
-    },
-    {
-      "path": "/ai-literacy/sentiment-analysis",
-      "reason": "awaiting notebook review"
-    },
-    {
-      "path": "/ai-literacy/tacitus",
-      "reason": "awaiting notebook review"
-    },
-    {
-      "path": "/ai-literacy/voice-cloning",
-      "reason": "awaiting notebook review"
     },
     {
       "path": "/boek",
@@ -98,7 +58,7 @@
   ],
   "canonical_violations": [],
   "prohibited_copy_findings": [],
-  "sitemap_url_count": 363,
+  "sitemap_url_count": 373,
   "sitemap_missing_urls": [],
   "sitemap_extra_urls": [],
   "generated_system_outputs": 2,

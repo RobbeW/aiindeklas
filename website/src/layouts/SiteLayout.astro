@@ -19,6 +19,7 @@ interface Props {
   publishedAt?: string | null;
   modifiedAt?: string | null;
   sourceHome?: boolean;
+  launchTopic?: { id: import("../data/tracks").AiTopic; title: string };
 }
 
 const {
@@ -33,13 +34,14 @@ const {
   ogType = "website",
   publishedAt = null,
   modifiedAt = null,
+  launchTopic,
   sourceHome = false
 } = Astro.props;
 
 const translationLinks = hasDirectTranslation && alternatePath
   ? [{ lang, path: canonicalPath ?? Astro.url.pathname }, { lang: lang === "en" ? "nl-BE" as const : "en" as const, path: alternatePath }]
   : [];
-const showLaunch = sourceHome || canonicalPath === '/about';
+const showLaunch = !!launchTopic || sourceHome || canonicalPath === '/about';
 ---
 
 <BaseLayout
@@ -79,5 +81,5 @@ const showLaunch = sourceHome || canonicalPath === '/about';
     <SiteFooter lang={lang} sourceHome={sourceHome} />
     <PrivacyNotice lang={lang} />
   </div>
-  {showLaunch && <SiteLaunch lang={lang} />}
+  {showLaunch && <SiteLaunch lang={lang} topic={launchTopic} />}
 </BaseLayout>

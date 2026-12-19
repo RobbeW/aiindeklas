@@ -1,6 +1,7 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import PageHero from "../../components/PageHero.astro";
+import { getImage } from "astro:assets";
+import { lesson } from "../../data/lessons";
 import ProjectFamily from "../../components/ProjectFamily.astro";
 import { aiTopics, aiPath, topicPath, catalogue, type Language, type AiTopic } from "../../data/tracks";
 import { withBase } from "../../lib/routing";
@@ -16,16 +17,105 @@ const { lang, id } = Astro.props;
 const en = lang === "en";
 const track = catalogue(lang).find(track => track.path === aiPath(lang))!;
 const item = track.items.find(item => item.id === id)!;
+const { cover, alt, article, heading, steps, note } = lesson(lang, id);
+const image = await getImage({ src: cover, width: Math.min(1200, cover.width), format: "webp" });
+const path = topicPath(lang, id);
+const locale = en ? "en" : "nl-BE";
+const absolute = (url: string) => new URL(withBase(url), Astro.site).href;
+const reading = id === "sentiment" ? [
+  "/onderwijs/recensiesenjongerentaal",
+  "/onderwijs/taalalgoritmes-op-de-werkvloer",
+  "/onderwijs/social-media"
+] : [];
+const schema = {
+  "@context": "https://schema.org", "@type": "LearningResource",
+  name: item.title, description: item.detail, url: absolute(path), inLanguage: locale,
+  image: absolute(image.src), author: { "@type": "Person", name: "Robbe Wulgaert" },
+  about: [track.title, item.group], learningResourceType: en ? "Lesson overview" : "Lesoverzicht",
+  relatedLink: [absolute(article), ...reading.map(absolute)], hasPart: steps.map(({ title, body }, i) => ({
+    "@type": "CreativeWork", position: i + 1, name: title, text: body
+  }))
+};
 ---
-<SiteLayout title={item.title + " — " + item.detail + " — Robbe Wulgaert"}
-  description={item.title + " · " + item.detail} canonicalPath={topicPath(lang, id)}
-  alternatePath={topicPath(en ? "nl" : "en", id)} hasDirectTranslation lang={en ? "en" : "nl-BE"} noindex>
+<SiteLayout title={item.title + " · " + track.title + " — Robbe Wulgaert"}
+  description={item.detail} canonicalPath={path} image={image.src}
+  alternatePath={topicPath(en ? "nl" : "en", id)} hasDirectTranslation lang={locale}
+  launchTopic={{ id, title: item.title }}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
   <main id="main-content" tabindex="-1">
-    <PageHero title={item.title} lead={item.detail} compact>
-      <a slot="actions" class="content-button content-button--primary" href={withBase(track.path)}>
-        {en ? "Back to AI literacy" : "Terug naar AI-geletterdheid"}
-      </a>
-    </PageHero>
+    <article class="shell">
+      <header class="hero">
+        <div>
+          <div class="trail"><a href={withBase(track.path)}>{track.title}</a><span aria-hidden="true"> / </span>{item.group}</div>
+          <h1>{item.title}</h1>
+          <p class="lead">{item.detail}</p>
+          <div class="actions">
+            <a class="content-button content-button--primary" href="#notebook">
+              {en ? "Explore the lesson" : "Bekijk de les"} <span aria-hidden="true">↓</span>
+            </a>
+            <a class="content-button content-button--secondary" href={withBase(article)} hreflang={en && id !== "sentiment" ? "en" : "nl-BE"}>
+              {en ? (id === "sentiment" ? "Read the article (Dutch)" : "Read the article") : "Lees het artikel"}
+            </a>
+          </div>
+        </div>
+        <img src={image.src} width={image.attributes.width} height={image.attributes.height} alt={alt} fetchpriority="high" />
+      </header>
+      <section id="notebook" tabindex="-1" aria-labelledby="lesson-title">
+        <div class="summary">
+          <div class="label">{id === "sentiment" ? "Google Colab · 3 notebooks" : "Google Colab"}</div>
+          <h2 id="lesson-title">{heading}</h2>
+          <p>{note}</p>
+          {en && id !== "aeneas" && <small>{id === "sentiment" ? "The notebooks are in Dutch." : "The notebook is in Dutch."}</small>}
+        </div>
+        <ol>
+          {steps.map(({title, body}, i) => <li>
+            <span class="number" aria-hidden="true">0{i + 1}</span>
+            <div>
+              <h3>{title}</h3>
+              <p>{body}</p>
+              {reading[i] && <a class="reading" href={withBase(reading[i])} hreflang="nl-BE">
+                {en ? "Read more about " + title.toLowerCase() + " (Dutch)" : "Lees meer over " + title.toLowerCase()}
+              </a>}
+            </div>
+          </li>)}
+        </ol>
+      </section>
+      <h2 class="related">{en ? "Explore the learning pathways" : "Ontdek de leerlijnen"}</h2>
+    </article>
     <ProjectFamily lang={lang} current={id} />
   </main>
 </SiteLayout>
+
+<style>
+  article { padding-top: clamp(2rem, 5vw, 4.5rem); }
+  .hero, #notebook { display: grid; align-items: center; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(2rem,5vw,5rem); }
+  .trail, .label, .number { color: var(--color-brand); font-weight: 750; }
+  .trail span { margin-inline: .35rem; }
+  h1, h2, h3 { margin: 0; line-height: 1.12; color: var(--color-brand-dark); letter-spacing: -.035em; text-wrap: balance; }
+  h1 { margin-top: .9rem; font-size: clamp(2rem, 4vw, 3.8rem); color: var(--color-brand); letter-spacing: -.05em; font-weight: 900; }
+  h2 { font-size: clamp(1.7rem, 3vw, 2.45rem); }
+  h3 { font-size: clamp(1.2rem, 1.65vw, 1.45rem); }
+  p { line-height: 1.65; margin: .6rem 0 0; }
+  .lead { font-size: clamp(1.1rem, 1.5vw, 1.28rem); max-width: 46ch; margin-top: 1rem; }
+  img { width: 100%; height: auto; display: block; border-radius: var(--radius-card); }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.65rem; }
+  .content-button { border-radius: var(--radius-pill); min-height: 48px; gap: .7rem; }
+  .content-button--secondary { border-color: currentColor; color: var(--color-brand); }
+  #notebook { align-items: start; grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr); margin-block: clamp(2.5rem,6vw,5rem); scroll-margin-top: 7rem; }
+  .summary { border-radius: var(--radius-card); padding: clamp(1.4rem,3vw,2.4rem); background: var(--color-brand-soft); }
+  .label { margin-bottom: .85rem; }
+  small { display: block; margin-top: 1rem; }
+  ol { margin: 0; padding: 0; list-style: none; }
+  li { display: grid; grid-template-columns: auto 1fr; gap: 1.15rem; padding-block: 1.4rem; }
+  li:first-child { padding-top: .4rem; }
+  li + li { border-top: 1px solid var(--border); }
+  .reading { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
+  .number { font-size: 1.25rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .related { text-align: center; }
+  @media(max-width: 55rem) {
+    .hero, #notebook { grid-template-columns: minmax(0,1fr); }
+    h1 { font-size: clamp(1.65rem, 8.5vw, 3.5rem); }
+    img { max-width: 38rem; justify-self: center; }
+  }
+  @media(max-width: 30rem) { .content-button { width: 100%; } }
+</style>
