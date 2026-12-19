@@ -23,16 +23,16 @@ export function catalogue(lang: Language) {
   }
   function project(id: AiTopic, title: string, group: string): Resource {
     const descriptions = {
-      sentiment: t("Hoe beoordeelt een computer een tekst? Onderzoek hoe een woordenlijst de scores van recensies, motivatiebrieven en reacties op sociale media beïnvloedt.",
-        "How does a computer judge a text? Explore how a word list shapes sentiment scores for reviews, cover letters and social media comments."),
-      voice: t("Hoe klinkt je stem als AI de woorden uitspreekt? Luister naar de klemtonen en bouw een dialoog met twee stemmen.",
-        "What does your voice sound like when AI speaks for you? Listen for word stress and build a dialogue with two voices."),
-      aeneas: t("In een Latijnse inscriptie ontbreken letters. Onderzoek met Aeneas welke aanvullingen passen en waar en wanneer de tekst geschreven kan zijn.",
-        "Letters are missing from a Latin inscription. Use Aeneas to explore possible restorations and where and when the text may have been written."),
-      tacitus: t("Hoe breng je een personage uit het verhaal van Agrippina tot leven? Ontdek met Poppaea hoe AI beweging overbrengt op een portret.",
-        "How can you bring a character from Agrippina’s story to life? See how AI transfers motion to a portrait of Poppaea."),
-      emperors: t("Bekijk Heliogabalus in beweging en maak een eigen video waarin een keizerportret de mimiek uit een filmpje overneemt.",
-        "Watch Heliogabalus in motion and make a video in which an emperor’s portrait takes on the facial expressions from a clip.")
+      sentiment: t("Lekkere drankjes, maar niets voor de chauffeur. Is de klant nu tevreden of niet? In drie notebooks laten we de computer recensies, motivatiebrieven en reacties op sociale media beoordelen.",
+        "Lovely drinks, but nothing for the designated driver. Would you call that a positive review? In three notebooks we let a computer try its hand at rating reviews, cover letters and comments on social media."),
+      voice: t("Hoe lang zou je mij moeten laten voorlezen om mijn stem te klonen? Een hoofdstuk uit mijn boek? Een bladzijde? Voor de uitspraakopdracht in deze notebook volstaan een vijftiental seconden.",
+        "How much of my book would I have to read aloud for you to clone my voice? A chapter? A page? For the reading exercise in this notebook, about fifteen seconds will do."),
+      aeneas: t("‘Kan dat ook in het Latijn?’ Die vraag kreeg ik tijdens mijn nascholingen over Ithaca, ons AI-model voor Griekse inscripties. Intussen kan ik daar volmondig ‘ja’ op antwoorden. Maak kennis met Aeneas!",
+        "‘Can we do this in Latin too?’ Teachers kept asking me that during workshops on Ithaca, our AI model for Greek inscriptions. I can finally give them a very definite yes. Meet Aeneas!"),
+      tacitus: t("De moord op Agrippina kennen we uit de Annalen van Tacitus. Maar wat zou haar zoon Nero daar zelf over vertellen? En zou Seneca hetzelfde verhaal brengen? In dit lesproject laten we de personages zelf aan het woord.",
+        "Tacitus tells us about Agrippina’s murder in his Annals. What would her son Nero have to say about it? And would Seneca tell the same story? This time we’ll let the characters do the talking."),
+      emperors: t("Je zet de webcam aan, trekt je wenkbrauwen op en … de Romeinse keizer op je scherm doet net hetzelfde. Hoe krijg je dat voor mekaar met één stilstaand portret?",
+        "You switch on your webcam, raise an eyebrow and … the Roman emperor on screen does the same. How do you get him to do that with just one still portrait?")
     };
     return { id, title, detail: descriptions[id], group, href: topicPath(lang, id) };
   }

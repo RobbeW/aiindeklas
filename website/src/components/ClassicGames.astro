@@ -1,0 +1,39 @@
+---
+import { classicGames, gamePath, type GameId } from "../data/classic-games";
+import type { Language } from "../data/tracks";
+import { withBase } from "../lib/routing";
+import { Image } from "astro:assets";
+import rota from "../assets/classic-games/rota-board.png";
+import latin from "../assets/classic-games/latin-board.png";
+import greek from "../assets/classic-games/greek-board.png";
+interface Props { lang: Language; current?: GameId }
+const { lang, current } = Astro.props;
+const en = lang === "en";
+const covers = { rota, latin, greek };
+---
+<section class="shell games" id="games" aria-labelledby="games-title">
+  <h2 id="games-title">{current ? (en ? "More classics games" : "Meer spellen voor klassieke talen") : (en ? "Games and classics" : "Games en klassieke talen")}</h2>
+  <div class="cards">
+    {classicGames(lang).filter(game => game.id !== current).map(game =>
+      <a href={withBase(gamePath(lang, game.id))}>
+        <Image src={covers[game.id]} alt="" width={180} />
+        <div>
+          <small>{game.subject}</small>
+          <strong>{game.title} <span aria-hidden="true">→</span></strong>
+        </div>
+      </a>
+    )}
+  </div>
+</section>
+<style>
+  .games { margin-block: clamp(2.5rem,5vw,4rem); scroll-margin-top: 7rem; }
+  h2 { margin: 0 0 1.3rem; font-size: clamp(1.65rem,3vw,2.4rem); letter-spacing: -.04em; color: var(--color-brand-dark); }
+  .cards { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: 1rem; }
+  a { display: flex; align-items: center; gap: 1.15rem; background: var(--card); padding: 1.2rem; border: 1px solid var(--border); border-radius: var(--radius-card); text-decoration: none; }
+  a:hover { border-color: var(--color-brand); }
+  img { width: clamp(4rem,6vw,5.5rem); height: auto; }
+  small { color: var(--muted); font-weight: 600; }
+  strong { display: block; margin-top: .35rem; font-size: 1.18rem; line-height: 1.25; color: var(--color-brand); }
+  @media(max-width: 62rem) { .cards { grid-auto-flow: row; } }
+  @media(prefers-reduced-motion:no-preference) { a { transition: transform var(--motion-fast) var(--ease-standard); } a:hover { transform: translateY(-1px); } }
+</style>

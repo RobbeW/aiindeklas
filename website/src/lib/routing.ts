@@ -37,6 +37,7 @@ export const localeForPath = (value: string): SiteLocale => {
   return pathname === "/about" ||
     pathname === "/contactinfo" ||
     ["/computational-thinking", "/steam-projects", "/ai-literacy"].includes(pathname) ||
+    pathname.startsWith("/classics/") ||
     pathname.startsWith("/ai-literacy/") ||
     pathname === "/projects" ||
     pathname === "/english" ||

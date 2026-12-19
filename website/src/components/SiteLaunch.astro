@@ -1,8 +1,9 @@
 ---
+import ClassicGameMark from "./ClassicGameMark.astro";
 import LivingEmperor from "./LivingEmperor.astro";
 import type { AiTopic } from "../data/tracks";
-interface Props { lang: string; topic?: { id: AiTopic; title: string } }
-const { topic } = Astro.props;
+interface Props { lang: string; sessionKey: string; game?: { id: import("../data/classic-games").GameId; title: string }; topic?: { id: AiTopic; title: string } }
+const { topic, game, sessionKey } = Astro.props;
 const marks: Record<Exclude<AiTopic, "emperors">, string[]> = {
   sentiment: ["M16 14H80Q88 14 88 22V61Q88 69 80 69H43L24 83V69H16Q8 69 8 61V22Q8 14 16 14Z","M32 33h1","M63 33h1","M32 47Q48 62 64 47"],
   voice: ["M12 41V55","M30 26V70","M48 10V86","M66 31V65","M84 42V54"],
@@ -11,9 +12,9 @@ const marks: Record<Exclude<AiTopic, "emperors">, string[]> = {
 };
 const english = Astro.props.lang === 'en';
 ---
-<template id="site-launch-template">
-  <div class="site-launch" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="site-launch-title" aria-describedby="site-launch-skip">
-    {topic ? <div class="topic-launch" aria-hidden="true">
+<template id="site-launch-template" data-session={sessionKey} data-hold={game ? 1100 : 1200}>
+  <div class="site-launch" data-game={game?.id} tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="site-launch-title" aria-describedby="site-launch-skip">
+    {game ? <ClassicGameMark {...game} /> : topic ? <div class="topic-launch" aria-hidden="true">
       {topic.id === "emperors" ? <LivingEmperor /> : <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
         {marks[topic.id].map((d, i) => <path d={d} style={{animationDelay: (i * 130) + "ms"}} />)}
       </svg>}
@@ -23,7 +24,7 @@ const english = Astro.props.lang === 'en';
       <span class="site-launch__in">in de</span>
       <span class="site-launch__klas">Klas<i></i></span>
     </p>}
-    <p class="visually-hidden" id="site-launch-title" lang={topic ? Astro.props.lang : "nl-BE"}>{topic?.title ?? "AI in de Klas"}</p>
+    <p class="visually-hidden" id="site-launch-title" lang={game || topic ? Astro.props.lang : "nl-BE"}>{game?.title ?? topic?.title ?? "AI in de Klas"}</p>
     <p class="visually-hidden" id="site-launch-skip">{english ? 'Press any key or tap to continue.' : 'Druk op een toets of tik om verder te gaan.'}</p>
   </div>
 </template>
@@ -35,8 +36,8 @@ const english = Astro.props.lang === 'en';
   const template = document.querySelector<HTMLTemplateElement>('#site-launch-template');
   const frame = document.querySelector<HTMLElement>('.site-frame');
   const firstVisit = () => {
-    if (!root.classList.contains('site-launch-pending') || document.hidden) return false;
-    try { sessionStorage.setItem('rw-site-launched', '1'); } catch { /* Blocked storage: the launch may show again. */ }
+    if (!template?.dataset.session || !root.classList.contains('site-launch-pending') || document.hidden) return false;
+    try { sessionStorage.setItem(template.dataset.session, '1'); } catch { /* Blocked storage: the launch may show again. */ }
     return true;
   };
 
@@ -56,11 +57,11 @@ const english = Astro.props.lang === 'en';
       root.classList.remove('site-launching', 'site-launch-pending');
       if (previous instanceof HTMLElement && frame.contains(previous)) previous.focus({ preventScroll: true });
     };
-    // Hold for 1.2 s, then fade out in 240 ms.
+    // Hold for the original launch duration, then fade out in 240 ms.
     const hold = setTimeout(() => {
       launch.classList.add('site-launch--leaving');
       leaving = setTimeout(dismiss, 240);
-    }, 1200);
+    }, Number(template.dataset.hold));
     document.addEventListener('keydown', event => {
       // Tab moves focus into the page as soon as the panel is gone; other keys only skip the launch.
       if (event.key !== 'Tab') event.stopImmediatePropagation();
@@ -101,6 +102,8 @@ const english = Astro.props.lang === 'en';
   }
   :global(html.site-launching) { overflow: hidden; }
   .site-launch { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; overflow: auto; text-align: center; color: var(--color-on-brand); background: radial-gradient(ellipse at 50% 35%, var(--brand-purple), var(--brand-purple-dark) 84%); padding: 1.5rem; outline: none; }
+  .site-launch[data-game] { background: var(--brand-purple); }
+  .site-launch[data-game="rota"] { background: #faf8f3; color: #21201f; }
   .site-launch--leaving { animation: site-fade-out 240ms var(--ease-out) both; }
   .site-launch__wordmark { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .16em .3em; margin: 0; font-size: clamp(2.5rem, 8vw, 4.75rem); font-weight: 850; line-height: 1.1; letter-spacing: -0.02em; }
   .site-launch__wordmark > span { display: inline-block; animation: site-word-in 400ms var(--delay, 0ms) var(--ease-out) both; }

@@ -1,3 +1,4 @@
+import { gameIds, gamePath } from "../data/classic-games.ts";
 import { aiTopics, topicPath, catalogue, hubs } from "../data/tracks.ts";
 import fs from "node:fs";
 import path from "node:path";
@@ -67,7 +68,7 @@ export const productionRouteContract = () => {
   }
   paths.set(routeKey("/onderwijs/archief"), "/onderwijs/archief");
   for (const lang of ["nl", "en"] as const) {
-    for (const route of [hubs[lang], ...aiTopics.map(id => topicPath(lang, id)), ...catalogue(lang).map(track => track.path)]) paths.set(routeKey(route), route);
+    for (const route of [hubs[lang], ...gameIds.map(id => gamePath(lang, id)), ...aiTopics.map(id => topicPath(lang, id)), ...catalogue(lang).map(track => track.path)]) paths.set(routeKey(route), route);
   }
   contractCache = [...paths.values()].sort((a, b) => a.localeCompare(b, "en"));
   return [...contractCache];

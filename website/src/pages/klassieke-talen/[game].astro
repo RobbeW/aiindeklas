@@ -1,0 +1,8 @@
+---
+import ClassicGamePage from "../../components/ClassicGamePage.astro";
+import { gameIds, gamePath } from "../../data/classic-games";
+export function getStaticPaths() {
+  return gameIds.map(id => ({ params: { game: gamePath("nl",id).split("/")[2] }, props: { id } }));
+}
+---
+<ClassicGamePage lang="nl" id={Astro.props.id} />

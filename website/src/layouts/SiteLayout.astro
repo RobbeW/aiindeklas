@@ -19,6 +19,7 @@ interface Props {
   publishedAt?: string | null;
   modifiedAt?: string | null;
   sourceHome?: boolean;
+  launchGame?: { id: import("../data/classic-games").GameId; title: string };
   launchTopic?: { id: import("../data/tracks").AiTopic; title: string };
 }
 
@@ -34,6 +35,7 @@ const {
   ogType = "website",
   publishedAt = null,
   modifiedAt = null,
+  launchGame,
   launchTopic,
   sourceHome = false
 } = Astro.props;
@@ -41,7 +43,8 @@ const {
 const translationLinks = hasDirectTranslation && alternatePath
   ? [{ lang, path: canonicalPath ?? Astro.url.pathname }, { lang: lang === "en" ? "nl-BE" as const : "en" as const, path: alternatePath }]
   : [];
-const showLaunch = !!launchTopic || sourceHome || canonicalPath === '/about';
+const sessionKey = launchGame ? "rw-game-" + launchGame.id : "rw-site-launched";
+const showLaunch = !!launchGame || !!launchTopic || sourceHome || canonicalPath === '/about';
 ---
 
 <BaseLayout
@@ -66,8 +69,8 @@ const showLaunch = !!launchTopic || sourceHome || canonicalPath === '/about';
     <Fragment slot="head">
       <!-- Before the first paint: hide the page behind the launch background when the launch will show.
            SiteLaunch clears the class once the panel mounts; it clears itself after 4 s if scripts never run. -->
-      <style is:inline>html.site-launch-pending{background:var(--brand-purple-dark,#3700b3)}html.site-launch-pending .site-frame{visibility:hidden}</style>
-      <script is:inline>(function(){var d=document.documentElement;try{var n=performance.getEntriesByType('navigation')[0];if(document.hidden||location.hash||(n&&n.type==='back_forward')||sessionStorage.getItem('rw-site-launched'))return;d.classList.add('site-launch-pending');setTimeout(function(){d.classList.remove('site-launch-pending')},4000)}catch(e){d.classList.remove('site-launch-pending')}})();</script>
+      <style is:inline>html.site-launch-pending{background:var(--brand-purple-dark,#3700b3)}html.site-launch-pending:has(script[data-session="rw-game-rota"]){background:#faf8f3}html.site-launch-pending .site-frame{visibility:hidden}</style>
+      <script is:inline data-session={sessionKey}>(function(){var d=document.documentElement;try{var n=performance.getEntriesByType('navigation')[0];if(document.hidden||location.hash||(n&&n.type==='back_forward')||sessionStorage.getItem(document.currentScript.dataset.session))return;d.classList.add('site-launch-pending');setTimeout(function(){d.classList.remove('site-launch-pending')},4000)}catch(e){d.classList.remove('site-launch-pending')}})();</script>
     </Fragment>
   )}
   <div class="site-frame">
@@ -81,5 +84,5 @@ const showLaunch = !!launchTopic || sourceHome || canonicalPath === '/about';
     <SiteFooter lang={lang} sourceHome={sourceHome} />
     <PrivacyNotice lang={lang} />
   </div>
-  {showLaunch && <SiteLaunch lang={lang} topic={launchTopic} />}
+  {showLaunch && <SiteLaunch lang={lang} topic={launchTopic} game={launchGame} sessionKey={sessionKey} />}
 </BaseLayout>

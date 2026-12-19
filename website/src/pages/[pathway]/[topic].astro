@@ -1,4 +1,5 @@
 ---
+import ClassicGames from "../../components/ClassicGames.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getImage } from "astro:assets";
 import { lesson } from "../../data/lessons";
@@ -80,8 +81,9 @@ const schema = {
           </li>)}
         </ol>
       </section>
-      <h2 class="related">{en ? "Explore the learning pathways" : "Ontdek de leerlijnen"}</h2>
     </article>
+    {["aeneas","tacitus","emperors"].includes(id) && <ClassicGames lang={lang} />}
+    <h2 class="related shell">{en ? "Explore the learning pathways" : "Ontdek de leerlijnen"}</h2>
     <ProjectFamily lang={lang} current={id} />
   </main>
 </SiteLayout>

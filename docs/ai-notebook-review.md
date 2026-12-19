@@ -1,6 +1,6 @@
 # AI-geletterdheid · controle van vijf projectpagina’s
 
-19 december 2026 · Redactioneel voorstel voor de Nederlandse en Engelse pagina’s. De teksten hieronder zijn nieuw geschreven op basis van de notebooks. De beeldsuggesties zijn voorstellen voor de website.
+19 december 2026 · Redactioneel voorstel voor de Nederlandse en Engelse pagina’s. De teksten hieronder zijn de eerste inhoudelijke samenvattingen. De actuele webteksten staan in `website/src/data/tracks.ts` en `website/src/data/lessons.ts`. De beeldsuggesties zijn voorstellen voor de website.
 
 De bronmap is `IW J1/Notebooks`. Celnummers tellen vanaf 1, inclusief tekstcellen. De controle betreft de instructies en code van de klasversies, zonder uitvoering in Colab. De mappen `_origineel` zijn buiten beschouwing gelaten. Een ontwikkelversie is geen bevestigde publieke download.
 
@@ -14,7 +14,7 @@ De bronmap is `IW J1/Notebooks`. Celnummers tellen vanaf 1, inclusief tekstcelle
 
 | Bron in Sentimentsanalyse (DEV CHANNEL) | Cellen | Wat leerlingen doen |
 |---|---|---|
-| Recensies, deel 1 | 4, 6 | Een voorbeeld en eigen recensie bekijken, jongerentaal testen en het lexicon bewerken. |
+| Recensies, deel 1 | 4, 6 | De voorbeeldrecensie van TropicalTwist en een eigen recensie bekijken, jongerentaal testen en het lexicon bewerken. |
 | Arbeidsmarkt, deel 2 | 6, 8, 10 | Een voorbeeldbrief, eigen brief en GPT-brieven vergelijken, scores visualiseren en risico’s van automatische beoordeling bespreken. |
 | Social media, deel 3 | 6, 8 | Een lexicon maken, drie reacties analyseren, met AI woorden toevoegen en eigen beoordelingen vergelijken met AI. |
 
@@ -36,13 +36,11 @@ De bronmap is `IW J1/Notebooks`. Celnummers tellen vanaf 1, inclusief tekstcelle
 
 **Bron** Aeneas/Robbe Colab Files, Epigrafie en AI met Aeneas en Epigraphy and AI with Aeneas. Cellen 8–10 beschrijven de invoer. In de NL-ontwikkelversie staat één `?` voor één ontbrekend teken en `#` voor een lacune van onbekende lengte. Cellen 13, 16, 19 en 22 behandelen respectievelijk plaats, tijd, herstelhypothesen en parallellen.
 
-**Pagina** Toon een uitsnede van de invoer en één herstelvoorstel met de onzekerheid zichtbaar. Vermijd een vaststaand antwoord. Controleer de Engelse bronlink vóór publicatie. Cel 24 van de gewone ENG-versie bevat nog Nederlandse afsluitinstructies.
+**Pagina** Toon een uitsnede van de invoer en één herstelvoorstel met de onzekerheid zichtbaar. Vermijd een vaststaand antwoord. De inleiding verwijst naar de vraag over Ithaca uit het artikel Voorspel het verleden. Cel 10 van de Engelse versies bevat een Grieks voorbeeld, terwijl de instructies in cel 8 over Latijn gaan. Cel 24 van de gewone ENG-versie bevat nog Nederlandse afsluitinstructies.
 
 ## Tacitus
 
-**NL** Hoe krijgt een portret uit het verhaal over Agrippina beweging? Bekijk Poppaea, kies een personage en vergelijk de stuurvideo, het portret en de AI-animatie naast elkaar. Maak daarna je eigen eindvideo.
-
-**EN** How can a portrait of a character from Agrippina’s story move? Watch the Poppaea example, choose a character and compare the driving video, the portrait and the AI animation side by side. Then make your final video.
+**Klascontext** Het [lesartikel over Tacitus](https://robbew.github.io/aiindeklas/onderwijs/ai-en-latijn-breng-tacitus-tot-leven) beschrijft de lectuur van Annalen XIV, 1–9, de omzetting naar directe rede, de uitspraakopdracht en de mogelijke montage van de klasvideo’s in chronologische volgorde. Dit is de voorbereiding en verwerking in de klas. De notebook ondersteunt de animatie.
 
 **Bron** Deepfake en KT, Breng Tacitus tot leven (2026–2027), cellen 3, 7–9, 11 en 13. De notebook biedt tien personages, een keuze uit voorbeeldvideo, upload of webcam en een eindversie met achtergrond.
 

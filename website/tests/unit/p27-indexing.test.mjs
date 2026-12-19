@@ -25,10 +25,10 @@ test("CSV parsing preserves quoted commas, quotes and line breaks", () => {
 test("production route policy is exact and fail closed", () => {
   const contract = productionRouteContract();
   const sitemap = productionSitemapPaths();
-  assert.equal(contract.length, 378);
-  assert.equal(sitemap.length, 373);
+  assert.equal(contract.length, 384);
+  assert.equal(sitemap.length, 379);
   assert.equal(Object.keys(excludedRouteReasons).length, 10);
-  assert.equal(new Set(contract.map(routeKey)).size, 378);
+  assert.equal(new Set(contract.map(routeKey)).size, 384);
   assert.equal(shouldIndexPath("/onderwijs/archief", true), true);
   assert.equal(shouldIndexPath("/boek", true), false);
   assert.equal(shouldIndexPath("/unknown-output", true), false);

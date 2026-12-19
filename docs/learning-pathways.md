@@ -36,3 +36,15 @@ The five project pairs are rendered by `website/src/pages/[pathway]/[topic].astr
 | Roman emperors | /ai-geletterdheid/romeinse-keizers | /ai-literacy/roman-emperors |
 | Sentiment analysis | /ai-geletterdheid/sentimentanalyse | /ai-literacy/sentiment-analysis |
 | Voice cloning | /ai-geletterdheid/stemklonen | /ai-literacy/voice-cloning |
+
+## Games en klassieke talen
+
+The games are linked from the three classics lessons and the pathway overviews. They are separate from AI lessons in `resources.json`. The two English word-game pages explain the Dutch controls. The boards in `website/src/assets/classic-games` are screenshots of sample rounds played in a temporary browser. Keep the example text and alt text in sync with those positions.
+
+| Game | Source of launch motion and rules | Play |
+| --- | --- | --- |
+| Rota | [RobbeW/rota](https://github.com/RobbeW/rota/blob/main/index.html) | [GitHub Pages](https://robbew.github.io/rota/) |
+| Latijnse VVordle | [RobbeW/latijn_wordle](https://github.com/RobbeW/latijn_wordle/tree/main/src) | [Netlify](https://latijnwordle.netlify.app/) |
+| Griekse Wordle | [RobbeW/grieks_wordle](https://github.com/RobbeW/grieks_wordle/tree/main/src) | [Netlify](https://griekswordle.netlify.app/) |
+
+The [Dutch classroom article](https://www.robbewulgaert.be/onderwijs/latijnse-wordle) describes shared puzzles and looking up the answer in Perseus. The splash marks follow each game’s original timing. Rota omits its motto on the site to keep the launch title-only.

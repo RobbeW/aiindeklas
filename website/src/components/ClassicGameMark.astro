@@ -1,0 +1,40 @@
+---
+import type { GameId } from "../data/classic-games";
+interface Props { id: GameId; title: string }
+const { id, title } = Astro.props;
+const latin = id === "latin";
+---
+<!-- Adapted from RobbeW/rota index.html and RobbeW/{latijn,grieks}_wordle src/App.vue and src/game.css. -->
+<div class:list={["game-mark", { wheel: id === "rota" }]} aria-hidden="true">
+  {id === "rota" ? (
+    <svg viewBox="0 0 104 104">
+      <circle class="outline" cx="52" cy="52" r="43" fill="none" stroke="currentColor" stroke-width="3" />
+      <path class="outline" d="M22 82L82 22" stroke="currentColor" stroke-width="3" />
+      {[22,52,82].map((x,i) => <circle class="piece" cx={x} cy={104-x} r="8" style={{animationDelay:(260+130*i)+"ms"}} />)}
+    </svg>
+  ) : (
+    <div class="tiles" lang={latin ? "la" : "grc"}>
+      {Array.from(latin ? "VERBA" : "ΛΟΓΟΣ").map((letter,i) =>
+        <span style={`--i:${i}`}><b>{letter}</b></span>)}
+    </div>
+  )}
+  <p>{title}</p>
+</div>
+<style>
+  .game-mark { display: grid; justify-items: center; }
+  svg { width: 104px; height: 104px; margin-bottom: 12px; }
+  .outline { animation: game-fade 380ms both; }
+  path.outline { animation-delay: 130ms; }
+  .piece { fill: #9f664d; transform-box: fill-box; transform-origin: center; animation: assemble 380ms cubic-bezier(.22,1,.36,1) both; }
+  .tiles { display: flex; gap: .16em; font-size: clamp(24px, 8vw, 46px); margin-bottom: .35em; }
+  .tiles span { width: 1.65em; aspect-ratio: 1; display: grid; place-items: center; border: 2px solid white; border-radius: .31em; animation: game-rise 380ms calc(var(--i) * 110ms) var(--ease-out) both; }
+  b { font: bold 1em Georgia, serif; animation: game-rise 300ms calc(170ms + var(--i) * 100ms) var(--ease-out) both; }
+  p { color: inherit; margin: 0; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: clamp(14px, 4vw, 21px); animation: game-rise 300ms 650ms var(--ease-out) both; }
+  .wheel p { font-size: clamp(2rem,6vw,2.6rem); font-weight: 750; text-transform: none; letter-spacing: normal; animation: game-rise 380ms 260ms both; }
+  @keyframes assemble { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+  @keyframes game-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes game-fade { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .game-mark :is(.piece,span,b,p) { animation-name: game-fade !important; }
+  }
+</style>

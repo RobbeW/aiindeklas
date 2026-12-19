@@ -1,0 +1,98 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import ClassicGames from "./ClassicGames.astro";
+import { classicGames, gamePath, type GameId } from "../data/classic-games";
+import { catalogue, hubs, type Language } from "../data/tracks";
+import { withBase } from "../lib/routing";
+import { getImage } from "astro:assets";
+import rota from "../assets/classic-games/rota-board.png";
+import latin from "../assets/classic-games/latin-board.png";
+import greek from "../assets/classic-games/greek-board.png";
+
+interface Props { lang: Language; id: GameId }
+const { lang, id } = Astro.props;
+const en = lang === "en";
+const game = classicGames(lang).find(g => g.id === id)!;
+const canonical = gamePath(lang,id);
+const locale = en ? "en" : "nl-BE";
+const cover = await getImage({src: {rota,latin,greek}[id], format: "webp", quality: 95});
+const repo = "https://github.com/RobbeW/" + game.repo;
+const classics = catalogue(lang)[2].items.filter(item => ["aeneas","tacitus","emperors"].includes(item.id));
+const schema = {
+  "@context": "https://schema.org", "@type": "WebPage", name: game.title,
+  description: game.intro, inLanguage: locale, url: new URL(withBase(canonical), Astro.site),
+  image: new URL(withBase(cover.src), Astro.site),
+  mainEntity: { "@type": "VideoGame", name: game.title, url: game.play, inLanguage: "nl",
+    gamePlatform: "Web browser", sameAs: repo, author: { "@type": "Person", name: "Robbe Wulgaert" } }
+};
+---
+<SiteLayout title={game.title + (en ? " · Games and classics" : " · Games en klassieke talen") + " — Robbe Wulgaert"}
+  description={game.intro} image={cover.src} lang={locale} canonicalPath={canonical}
+  alternatePath={gamePath(en ? "nl" : "en",id)} hasDirectTranslation launchGame={{id,title:game.title}}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <main id="main-content" tabindex="-1">
+    <article class="shell">
+      <header>
+        <div>
+          <a class="trail" href={withBase(hubs[lang]) + "#games"}>{en ? "Games and classics" : "Games en klassieke talen"}</a>
+          <h1>{game.title}</h1>
+          <p class="lead">{game.intro}</p>
+          <div class="actions">
+            <a class="content-button content-button--primary" href={game.play} hreflang="nl">{en ? "Play now" : "Speel nu"} <span aria-hidden="true">↗</span></a>
+            <a class="content-button content-button--secondary" href="#rules">{en ? "How to play" : "Spelregels"} <span aria-hidden="true">↓</span></a>
+          </div>
+          <small>{game.subject}{en && " · Game interface in Dutch"}</small>
+        </div>
+        <div class:list={["board", {rota:id === "rota"}]}>
+          <img src={cover.src} alt={game.alt} width={cover.attributes.width} height={cover.attributes.height} fetchpriority="high" />
+        </div>
+      </header>
+      <section id="rules" tabindex="-1">
+        <aside>
+          <h2>{game.heading}</h2>
+          <p>{game.example}</p>
+          {id !== "rota" && <a href={withBase("/onderwijs/latijnse-wordle")} hreflang="nl-BE">{en ? "Read about Wordle in class (Dutch)" : "Lees over Wordle in de klas"}</a>}
+        </aside>
+        <div>
+          <h2>{en ? "How to play" : "Zo speel je"}</h2>
+          <ol>
+            {game.steps.map(([title,text],i) => <li><span aria-hidden="true">0{i+1}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}
+          </ol>
+          <a class="source" href={repo}>{en ? "View the source on GitHub" : "Bekijk de broncode op GitHub"} ↗</a>
+        </div>
+      </section>
+    </article>
+    <ClassicGames lang={lang} current={id} />
+    <nav class="shell classics" aria-label={en ? "Classics lessons" : "Lessen klassieke talen"}>
+      <strong>{en ? "AI and classics" : "AI en klassieke talen"}</strong>
+      {classics.map(item => <a href={withBase(item.href)}>{item.title}</a>)}
+    </nav>
+  </main>
+</SiteLayout>
+<style>
+  header, #rules { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: clamp(2rem,5vw,5rem); margin-block: clamp(2rem,5vw,4.5rem); }
+  h1,h2,h3 { color: var(--color-brand-dark); line-height: 1.1; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(2.25rem,4.45vw,4.2rem); color: var(--color-brand); font-weight: 900; letter-spacing: -.05em; margin: .9rem 0 1.15rem; }
+  h2 { font-size: clamp(1.7rem,2.5vw,2.25rem); }
+  h3 { font-size: 1.3rem; }
+  p { line-height: 1.65; margin: .65rem 0 0; }
+  .lead { font-size: clamp(1.1rem,1.5vw,1.28rem); max-width: 44ch; }
+  a { font-weight: 700; }
+  .actions,.classics { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin-block: 1.6rem 1rem; }
+  .content-button { border-radius: var(--radius-pill); min-height: 48px; gap: .7rem; }
+  .content-button--secondary { color: var(--color-brand); border-color: currentColor; }
+  small,.source { color: var(--muted); font-size: .94rem; }
+  .board { border-radius: var(--radius-card); background: var(--color-brand-soft); padding: 1.6rem; display: grid; place-items: center; }
+  .board.rota { background: #faf8f3; }
+  img { width: auto; height: auto; max-width: 100%; max-height: 23rem; border-radius: 12px; }
+  #rules { align-items: start; grid-template-columns: minmax(0,.8fr) minmax(0,1.25fr); scroll-margin-top: 7rem; }
+  aside { padding: clamp(1.4rem,3vw,2.4rem); background: var(--color-brand-soft); border-radius: var(--radius-card); }
+  aside a { display: inline-block; margin-top: 1rem; }
+  ol { margin: 0; padding: 0; list-style: none; }
+  li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; padding: 1.4rem 0; }
+  li span { color: var(--color-brand); font-size: 1.2rem; font-weight: 750; line-height: 1.2; }
+  li+li,.classics { border-top: 1px solid var(--border); }
+  .classics { padding-block: 1.6rem; gap: 1.25rem; }
+  @media(max-width: 52rem) { header,#rules { grid-template-columns: minmax(0,1fr); } img { max-height: 18rem; } }
+  @media(max-width: 24rem) { .content-button { flex: 1 1 100%; } }
+</style>
