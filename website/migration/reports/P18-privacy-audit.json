@@ -1,10 +1,10 @@
 {
   "schema": "website-migration.p18-privacy-audit/v2",
   "artifact": "../_site",
-  "html_pages": 388,
-  "pages_with_privacy_information": 380,
-  "pages_with_consent_controls": 380,
-  "pages_with_privacy_preference_storage": 380,
+  "html_pages": 394,
+  "pages_with_privacy_information": 386,
+  "pages_with_consent_controls": 386,
+  "pages_with_privacy_preference_storage": 386,
   "automatic_external_resources": 0,
   "passed": true,
   "problems": []
