@@ -4,7 +4,7 @@ const schema = fs.readFileSync(new URL("../src/content.config.ts", import.meta.u
 const renderer = fs.readFileSync(new URL("../src/components/ParticipantPage.astro", import.meta.url), "utf8");
 const route = fs.readFileSync(new URL("../src/pages/[...path].astro", import.meta.url), "utf8");
 assert.match(schema, /route_path/); assert.match(schema, /participantBlock/); assert.match(route, /Duplicate participant/);
-assert.match(renderer, /noindex/); assert.match(renderer, /sessionStorage/); assert.match(renderer, /createMarkdownProcessor/); assert.match(renderer, /withBase/);
+assert.match(renderer, /noindex/); assert.match(renderer, /SessionGate/); assert.match(renderer, /createMarkdownProcessor/); assert.match(renderer, /withBase/);
 assert.match(route, /participantEntries/); assert.match(route, /collides with emitted route/);
 assert.doesNotMatch(fs.readFileSync(new URL("../src/pages/sitemap.xml.ts", import.meta.url), "utf8"), /participantPages/);
 assert.doesNotMatch(fs.readFileSync(new URL("../src/pages/admin/content.json.ts", import.meta.url), "utf8"), /participantPages/);

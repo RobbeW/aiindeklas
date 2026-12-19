@@ -1,0 +1,48 @@
+---
+import { withBase } from "../../lib/routing";
+interface Props { slug: string; en: boolean }
+const {slug,en} = Astro.props;
+const packages = import.meta.glob<string>("../../participant-packages/*.bin", {query:"?url&no-inline",import:"default",eager:true});
+const url = packages["../../participant-packages/" + slug + ".bin"];
+if (!url) throw new Error("Missing encrypted package for " + slug);
+---
+<div data-session-gate data-slug={slug} data-url={withBase(url)} data-base={withBase("/")}>
+  <section class="access" data-courtesy-shell>
+    <p>{en ? "Enter the code you received during the session." : "Vul de toegangscode in die je tijdens de nascholing kreeg."}</p>
+    <form data-courtesy-form autocomplete="off">
+      <label for="courtesy-code">{en ? "Access code" : "Toegangscode"}</label>
+      <input id="courtesy-code" type="password" required autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="session-error" />
+      <button class="content-button content-button--primary" disabled type="submit">{en ? "Open materials" : "Toon het lesmateriaal"}</button>
+      <p role="alert" id="session-error" data-courtesy-error hidden></p>
+      <noscript>{en ? "Enable JavaScript to open the materials." : "Schakel JavaScript in om het materiaal te openen."}</noscript>
+    </form>
+  </section>
+  <div data-unlocked hidden>
+    <button class="content-button content-button--secondary" type="button" data-lock>{en ? "Lock this page" : "Pagina vergrendelen"}</button>
+    <div data-participant-content hidden class="prose"></div>
+  </div>
+</div>
+<script>
+  import { setupSession } from "./session";
+  const gate = document.querySelector<HTMLElement>("[data-session-gate]");
+  if (gate) setupSession(gate);
+</script>
+<style>
+  .access { margin-top: 1.65rem; max-width: 34rem; padding: clamp(1.25rem,4vw,2.25rem); background: var(--color-brand-soft); border-radius: var(--radius-card); }
+  .access p { margin: 0; line-height: 1.6; }
+  form { display: grid; gap: .75rem; margin-top: 1.4rem; }
+  label { font-weight: 700; }
+  input { min-width: 0; width: 100%; font: inherit; background: white; color: var(--ink); padding: .8rem 1rem; border: 1px solid var(--muted); border-radius: var(--radius-sm); }
+  button { border-radius: var(--radius-pill); }
+  [role="alert"] { color: #8f183b; }
+  [data-lock] { margin-block: 1rem; }
+  .prose { overflow-wrap: anywhere; }
+  .prose :global(summary) { cursor: pointer; color: var(--color-brand); font-weight: 700; padding-block: 1rem; }
+  .prose :global(details) { border-bottom: 1px solid var(--border); }
+  .prose :global(img) { max-width: 100%; max-height: 32rem; object-fit: contain; }
+  .prose :global(a.content-button) { white-space: normal; text-align: center; }
+  .prose :global(pre) { white-space: pre-wrap; }
+  @media(prefers-reduced-motion:no-preference) {
+    .prose :global(details[open] > :not(summary)) { animation: site-fade 150ms var(--ease-out); }
+  }
+</style>

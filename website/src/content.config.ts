@@ -335,9 +335,11 @@ const participantPages = defineCollection({
     ]);
     return z.object({
     id: z.string().min(1), slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), route_path: z.string().regex(/^\/[a-z0-9]+(?:[\/_-][a-z0-9]+)*$/), title: z.string().min(1),
-    intro: z.string().min(1), locale, blocks: z.array(participantBlock).min(1),
-    courtesy_code_digest: sha256.nullable().default(null), courtesy_code_salt: z.string().min(16).nullable().default(null)
-    }).strict().superRefine((value, ctx) => { if ((value.courtesy_code_digest === null) !== (value.courtesy_code_salt === null)) ctx.addIssue({ code: "custom", path: ["courtesy_code_digest"], message: "courtesy code digest and salt must be supplied together" }); if (value.route_path === "/" || value.route_path.startsWith("/admin") || value.route_path === "/404") ctx.addIssue({ code: "custom", path: ["route_path"], message: "participant route collides with reserved site route" }); });
+    intro: z.string().min(1), locale, sealed: z.boolean().default(false),
+    blocks: z.array(participantBlock).default([])
+    }).strict().superRefine((value, ctx) => {
+      if (value.sealed === Boolean(value.blocks.length)) ctx.addIssue({ code: "custom", message: "Sealed pages require an encrypted package and no public blocks. Open pages require blocks." });
+      if (value.route_path === "/" || value.route_path.startsWith("/admin") || value.route_path === "/404") ctx.addIssue({ code: "custom", path: ["route_path"], message: "participant route collides with reserved site route" }); });
   }
 });
 

@@ -1,18 +1,34 @@
-# Participant-page authoring
+# Workshop pages
 
-Participant resources are static, unlisted pages. Copy `docs/templates/participant-page.template.md` to `src/content/participant-pages/<slug>.md`, use a unique lowercase `slug`, and set `route_path` to the intended URL. Put media in `src/assets/participant-pages/<slug>/` and reference it relatively. The existing renderer handles the route; do not edit routing or components. Every page is always `noindex, nofollow`, excluded from navigation, listings, RSS, sitemap and admin content.
+A workshop page such as `/geschenk` shows only a neutral title and a code field. The real title, text, links and images are encrypted in `src/participant-packages/<slug>.bin` and open in the participant's browser with the access code. Pages are never indexed and are left out of navigation, listings, RSS, the sitemap and the admin content.
 
-The template demonstrates rich text (headings, paragraphs and lists), internal/external actions, image/caption, and multiple accordion groups. Make an explicit alt decision for every image: useful description, or `alt: ""` only when genuinely decorative. Verify every destination and record removal/expiry owner and date.
+## Publish or update a page
 
-Run `pnpm p44:validate` before building. It checks duplicate routes, malformed slugs, missing local assets, missing alt decisions, unsafe action URLs and the discovery boundary. Then run `pnpm build:root`, `pnpm build:project`, and `pnpm build:production-project`; remove temporary fixtures before the final production build.
+1. Write the handout as Markdown with one `# Title`. Put images next to it and give each one alt text. HTML works too: use `<details><summary>…</summary>…</details>` for a foldout and `<a class="action" href="…">` for a button.
+2. Run `pnpm participant publish <slug> <path to handout>` in `website/` and type the access code. Add `en` at the end for an English page.
+3. Run `pnpm participant:validate`, build, and open the page with the code.
 
-Courtesy codes are optional convenience gates. In a local PowerShell session,
-set `PARTICIPANT_CODE` temporarily, run `pnpm participant:digest`, paste only the
-two emitted YAML lines into frontmatter, and then remove the environment
-variable. The helper creates a random salt and prints only the salt and digest;
-it never prints or writes the plaintext code. Never place the command containing
-the code in documentation or a committed script. This is not authentication:
-static HTML and assets are inspectable. Never place secrets, personal data or
-confidential material here.
+Keep the handout itself **outside the repository**, or in `website/participant-drafts/`, which Git ignores.
 
-Release checklist: unique slug/route; slug-specific assets; alt decisions; verified internal/external destinations; captions and accordion headings reviewed; removal/expiry owner/date; no plaintext code; validator and builds pass; `/geschenk`, `/404`, `/verkoopsvoorwaarden` smoke-checked; participant route absent from sitemap/RSS/navigation/listings/admin.
+To edit an existing page without its original handout, run `pnpm participant unpack <slug>`. This writes a readable copy to `website/participant-drafts/`. Edit it and publish it again.
+
+## Change the code
+
+Run `pnpm participant recode <slug>`. Type the current code, then the new one. The old code stops working once the site is deployed.
+
+## What the code protects
+
+- The encrypted file is public, so anyone can try codes on their own computer for as long as they like. New codes need at least 12 characters. Three unrelated words work well in a classroom.
+- Everyone who has the code can share it. Do not publish personal data, pupil work or confidential documents this way.
+- Encryption does not reach back into Git history. Anything committed in readable form earlier stays readable there.
+- A page stays open in the same browser tab until the participant locks it or closes the tab.
+
+The code is never stored in the repository. The tool reads it from the terminal without showing it. For automation you can set `PARTICIPANT_CODE` (and `PARTICIPANT_NEW_CODE` for `recode`) for that process only.
+
+## Open pages
+
+A page without a code uses `docs/templates/participant-page.template.md`, with its blocks in the frontmatter and images in `src/assets/participant-pages/<slug>/`. All of it is readable by anyone with the link.
+
+## Before release
+
+`pnpm participant:validate dist` checks the built pages: not indexed, no readable material, the right encrypted file, and no links from the homepage, feeds, sitemap or admin content.

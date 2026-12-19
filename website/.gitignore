@@ -14,3 +14,4 @@ migration/raw-html/*
 !migration/raw-html/.gitkeep
 migration/raw-assets/original/*
 !migration/raw-assets/original/.gitkeep
+/participant-drafts/

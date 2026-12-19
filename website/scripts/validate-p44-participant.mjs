@@ -1,4 +1,6 @@
+// Checks the source of every participant page and, given an output folder, the built result.
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
 import YAML from "yaml";
@@ -6,62 +8,78 @@ import { load } from "cheerio";
 
 const root = resolve(import.meta.dirname, "..");
 const dir = join(root, "src/content/participant-pages");
-const files = (await readdir(dir)).filter((name) => name.endsWith(".md"));
-const routes = new Map();
-const slugs = new Map();
-const findings = [];
+const packages = join(root, "src/participant-packages");
+const files = (await readdir(dir)).filter(name => name.endsWith(".md"));
+const pages = [], findings = [], warnings = [];
+const seen = new Map();
+const unique = (value, file) => {
+  if (seen.has(value)) findings.push(`${file} and ${seen.get(value)} share ${value}`);
+  seen.set(value, file);
+};
+// Everything a sealed page may say in public. The real title and contents live in the package.
+const publicText = {
+  "nl-BE": ["Materiaal voor deelnemers", "Vul de toegangscode in die je tijdens de sessie kreeg."],
+  en: ["Session materials", "Enter the code you received during the session."]
+};
+
 for (const file of files) {
-  const source = await readFile(join(dir, file), "utf8");
-  const match = source.match(/^---\n([\s\S]*?)\n---/);
+  const source = (await readFile(join(dir, file), "utf8")).replaceAll("\r\n", "\n");
+  const match = source.match(/^---\n([\s\S]*?)\n---([\s\S]*)$/);
   assert(match, `${file}: missing frontmatter`);
   const data = YAML.parse(match[1]);
-  assert.match(data.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, `${file}: invalid slug`);
-  if (slugs.has(data.slug)) findings.push(`duplicate slug ${data.slug}: ${file} and ${slugs.get(data.slug)}`);
-  slugs.set(data.slug, file);
-  const route = String(data.route_path ?? "").replace(/\/+$/, "") || "/";
-  if (routes.has(route.toLowerCase())) findings.push(`duplicate route ${route}: ${file} and ${routes.get(route.toLowerCase())}`);
-  routes.set(route.toLowerCase(), file);
-  for (const image of source.matchAll(/src:\s*["']?([^\s"']+)["']?/g)) {
-    if (image[1].startsWith("http")) continue;
-    const asset = resolve(join(dir, image[1]));
-    try { await readFile(asset); } catch { findings.push(`${file}: missing asset ${image[1]}`); }
+  assert.match(data.slug ?? "", /^[a-z0-9]+(?:-[a-z0-9]+)*$/, `${file}: invalid slug`);
+  const route = String(data.route_path ?? "").replace(/\/+$/, "").toLowerCase() || "/";
+  unique("slug " + data.slug, file);
+  unique("route " + route, file);
+  pages.push({ slug: data.slug, route, sealed: data.sealed === true });
+
+  if (data.sealed === true) {
+    const extra = Object.keys(data).filter(key => !["id", "slug", "route_path", "title", "intro", "locale", "sealed"].includes(key));
+    if (extra.length || match[2].trim()) findings.push(`${file}: a sealed page must not contain readable material (${extra.join(", ") || "body text"})`);
+    const [title, intro] = publicText[data.locale] ?? [];
+    if (data.title !== title || data.intro !== intro) findings.push(`${file}: a sealed page shows the neutral title and intro only`);
+    const bytes = await readFile(join(packages, data.slug + ".bin")).catch(() => null);
+    if (!bytes) findings.push(`${file}: missing encrypted package`);
+    else if (bytes.length < 49 || bytes.subarray(0, 4).toString() !== "AIP1") findings.push(`${file}: invalid encrypted package`);
+    if (existsSync(join(root, "src/assets/participant-pages", data.slug))) warnings.push(`${data.slug}: unencrypted images remain in src/assets/participant-pages/${data.slug}`);
+    continue;
   }
-  const walk = (value) => {
-    if (!value || typeof value !== "object") return;
-    if (value.type === "image" && (!value.image || typeof value.image.alt !== "string")) findings.push(`${file}: missing alt decision`);
-    if (Array.isArray(value)) value.forEach(walk); else Object.values(value).forEach(walk);
-  };
-  walk(data.blocks);
-  for (const block of data.blocks ?? []) if (block.type === "actions") for (const action of block.items ?? []) {
-    assert.equal(typeof action.href, "string", `${file}: action URL is missing`);
-    if (action.href.startsWith("/") && !action.href.startsWith("//")) continue;
-    assert.match(action.href, /^https:\/\//, `${file}: external action must use https URL`);
+  if (!data.blocks?.length) findings.push(`${file}: an open page needs blocks`);
+  for (const block of data.blocks ?? []) {
+    if (block.type === "image") {
+      if (typeof block.image?.alt !== "string") findings.push(`${file}: missing alt decision`);
+      if (!block.image?.src || !existsSync(resolve(dir, block.image.src))) findings.push(`${file}: missing asset ${block.image?.src}`);
+    }
+    if (block.type === "actions") for (const action of block.items ?? [])
+      if (!/^(?:https:\/\/|\/(?!\/))/.test(action.href ?? "")) findings.push(`${file}: use a site path or HTTPS for "${action.label}"`);
   }
-  if (source.includes("href: javascript:") || source.includes("href: '#'") || source.includes("href: \"#\"")) findings.push(`${file}: invalid action URL`);
 }
+for (const name of existsSync(packages) ? await readdir(packages) : [])
+  if (!pages.some(page => page.sealed && page.slug + ".bin" === name)) findings.push(`${name}: encrypted package without a page`);
 assert.equal(findings.length, 0, findings.join("\n"));
+
 if (process.argv[2]) {
-  const { readFile: readBuilt } = await import("node:fs/promises");
   const output = resolve(process.argv[2]);
-  const htmlDiscoveryFiles = ["index.html"];
-  for (const name of htmlDiscoveryFiles) {
-    const body = await readBuilt(join(output, name), "utf8");
-    const $ = load(body);
-    for (const route of routes.keys()) {
-      const leaked = $("a[href]").toArray().some((element) => {
-        const pathname = new URL($(element).attr("href"), "https://example.invalid").pathname.replace(/\/+$/, "") || "/";
-        return pathname === route || pathname.endsWith(route);
-      });
-      assert.ok(!leaked, `${name}: exposes participant route ${route}`);
+  const exposes = (href, route) => {
+    const path = new URL(href, "https://example.invalid").pathname.replace(/\/+$/, "").toLowerCase();
+    return path === route || path.endsWith(route);
+  };
+  for (const { slug, route, sealed } of pages) {
+    const $ = load(await readFile(join(output, route.slice(1) + ".html"), "utf8"));
+    assert.equal($("meta[name=robots]").attr("content"), "noindex, nofollow", `${route}: must not be indexed`);
+    if (sealed) {
+      assert.equal($("[data-participant-content]").html()?.trim(), "", `${route}: readable material in the page`);
+      const url = $("[data-session-gate]").attr("data-url") ?? "";
+      const built = await readFile(join(output, url.slice(url.indexOf("_astro/"))));
+      assert.ok(built.equals(await readFile(join(packages, slug + ".bin"))), `${route}: built package differs`);
+    }
+    const home = load(await readFile(join(output, "index.html"), "utf8"));
+    assert.ok(!home("a[href]").toArray().some(a => exposes(home(a).attr("href"), route)), `index.html exposes ${route}`);
+    for (const name of ["sitemap.xml", "onderwijs/rss.xml", "education/rss.xml"]) {
+      const feed = load(await readFile(join(output, name), "utf8"), { xmlMode: true });
+      assert.ok(!feed("loc, link").toArray().map(node => feed(node).text().trim()).filter(Boolean).some(url => exposes(url, route)), `${name} exposes ${route}`);
     }
   }
-  for (const name of ["sitemap.xml", "onderwijs/rss.xml", "education/rss.xml"]) {
-    const body = await readBuilt(join(output, name), "utf8");
-    const $ = load(body, { xmlMode: true });
-    const urls = $("loc, link").toArray().map((element) => $(element).text().trim()).filter(Boolean);
-    for (const route of routes.keys()) assert.ok(!urls.some((url) => new URL(url, "https://example.invalid").pathname.replace(/\/+$/, "").endsWith(route)), `${name}: exposes participant route ${route}`);
-  }
-  const admin = await readBuilt(join(output, "admin/content.json"), "utf8");
-  assert.ok(!admin.includes('"collection":"participantPages"'), "admin/content.json exposes participant collection");
+  assert.ok(!(await readFile(join(output, "admin/content.json"), "utf8")).includes('"collection":"participantPages"'), "admin/content.json exposes the participant collection");
 }
-console.log(JSON.stringify({ files: files.length, slugs: [...slugs.keys()], routes: [...routes.keys()], discovery: "unlisted/noindex and excluded by route policy", status: "passed" }, null, 2));
+console.log(JSON.stringify({ pages, warnings, built: Boolean(process.argv[2]), status: "passed" }, null, 2));

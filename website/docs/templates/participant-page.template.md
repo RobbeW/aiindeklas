@@ -31,8 +31,6 @@ blocks:
     items:
       - title: Where next?
         body: "Verified destination."
-courtesy_code_digest: null
-courtesy_code_salt: null
 ---
 
 Optional body Markdown goes here.
