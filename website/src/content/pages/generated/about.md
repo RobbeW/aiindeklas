@@ -12,11 +12,11 @@ created_at: null
 updated_at: null
 published_at: null
 author: "robbe-wulgaert"
-excerpt: "Teacher, author and researcher working on programming, artificial intelligence, Design Thinking and AI literacy in education."
+excerpt: "Teacher, author and researcher working on programming, artificial intelligence and AI literacy in education."
 hero: null
 seo:
   title: "Hi, I am Robbe."
-  description: "Teacher, author and researcher working on programming, artificial intelligence, Design Thinking and AI literacy in education."
+  description: "Teacher, author and researcher working on programming, artificial intelligence and AI literacy in education."
   canonical_path: "/about"
   image: "media-850e86a1c9c267d1"
   noindex: true
@@ -31,7 +31,7 @@ call_to_actions: []
 
 # Hi, I’m Robbe!
 
-I teach programming, artificial intelligence and Design Thinking in Ghent. Here you’ll find classroom resources and workshops for your teaching team.
+I teach programming and artificial intelligence in Ghent. Here you’ll find classroom resources and workshops for your teaching team.
 
 <div class="home-actions">
 <div class="content-button-row content-button-row--center home-action home-action--education"><a class="content-button content-button--primary content-button--medium" href="/education">Teaching resources</a></div>

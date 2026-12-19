@@ -12,11 +12,11 @@ created_at: null
 updated_at: null
 published_at: null
 author: "robbe-wulgaert"
-excerpt: "Leraar, auteur en onderzoeker rond programmeren, artificiële intelligentie, Design Thinking en AI-geletterdheid in het onderwijs."
+excerpt: "Leraar, auteur en onderzoeker rond programmeren, artificiële intelligentie en AI-geletterdheid in het onderwijs."
 hero: null
 seo:
   title: "Hoi, ik ben Robbe!"
-  description: "Leraar, auteur en onderzoeker rond programmeren, artificiële intelligentie, Design Thinking en AI-geletterdheid in het onderwijs."
+  description: "Leraar, auteur en onderzoeker rond programmeren, artificiële intelligentie en AI-geletterdheid in het onderwijs."
   canonical_path: "/"
   image: "media-90d193a3090dd881"
   noindex: true
@@ -31,7 +31,7 @@ call_to_actions: []
 
 # Hoi, ik ben Robbe!
 
-Ik ben leraar programmeren, artificiële intelligentie en Design Thinking in Gent. Hier vind je lesmateriaal voor je klas en nascholingen voor je schoolteam.
+Ik ben leraar programmeren en artificiële intelligentie in Gent. Hier vind je lesmateriaal voor je klas en nascholingen voor je schoolteam.
 
 <div class="home-actions">
 <div class="content-button-row content-button-row--center home-action home-action--education"><a class="content-button content-button--primary content-button--medium" href="/onderwijs">Onderwijs en lesmateriaal</a></div>

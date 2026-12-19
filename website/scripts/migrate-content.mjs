@@ -603,7 +603,7 @@ for (const [pathname, template] of pageDefinitions) {
   let body = toMarkdown($, scope, { contentId: id, source, outputFile });
   if (!body) body = description || title;
   if (pathname === "/") {
-    description = "Leraar, auteur en onderzoeker rond programmeren, artificiële intelligentie, Design Thinking en AI-geletterdheid in het onderwijs.";
+    description = "Leraar, auteur en onderzoeker rond programmeren, artificiële intelligentie en AI-geletterdheid in het onderwijs.";
     body = body
       .replace(/^##\s+Hoi, ik ben Robbe!/m, "# Hoi, ik ben Robbe!")
       .replace("Copyright: Elka Pannier (De Standaard)", "Robbe Wulgaert in een klaslokaal, foto Elka Pannier voor De Standaard")
@@ -618,10 +618,10 @@ for (const [pathname, template] of pageDefinitions) {
   }
   if (pathname === "/boek") body = body.replace(/Bestel(?: \/ reserveer hier!| of reserveer het boek)?/, "Bestel het boek").replace(/AI-comptenties/g, "AI-competenties");
   if (pathname === "/about") {
-    description = "Teacher, author and researcher working on programming, artificial intelligence, Design Thinking and AI literacy in education.";
+    description = "Teacher, author and researcher working on programming, artificial intelligence and AI literacy in education.";
     body = body
       .replace(/In my spare time I am endlessly fascinated by education, photography and \(anamorphic\) videography\.[\s\S]*?Who knows\?/i,
-        "My work focuses on education, programming, artificial intelligence and Design Thinking.")
+        "My work focuses on education, programming and artificial intelligence.")
       .replace(/\n\* \* \*\n\n## Videography[\s\S]*$/i, "")
       .trim();
     body += "\n\n[Contact me about education and technology projects.](/contactinfo)";
