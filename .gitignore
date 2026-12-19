@@ -14,5 +14,23 @@
 /.claude/agents/explorer.md
 /.claude/agents/builder.md
 /.claude/agents/reviewer.md
+/.codex/agents/grading-grader-low.toml
+/.codex/agents/grading-grader-medium.toml
+/.codex/agents/grading-grader-high.toml
+/.codex/agents/grading-director.toml
+/.codex/agents/grading-codirector.toml
+/.claude/agents/grading-grader-low.md
+/.claude/agents/grading-grader-medium.md
+/.claude/agents/grading-grader-high.md
+/.claude/agents/grading-director.md
+/.claude/agents/grading-codirector.md
+/.claude/skills/grading-feedback/
+/.agents/skills/grading-feedback/
+/.claude/skills/bordboek/
+/.agents/skills/bordboek/
+/.claude/skills/harness-handoff/
+/.agents/skills/harness-handoff/
+/.claude/skills/harness-pickup/
+/.agents/skills/harness-pickup/
 /.venv/
 # END AI IN DE KLAS LOCAL HARNESS
