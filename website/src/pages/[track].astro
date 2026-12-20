@@ -3,7 +3,7 @@ import ClassicGames from "../components/ClassicGames.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import LearningMap from "../components/LearningMap.astro";
-import { catalogue, hubs, resourceAnchor, type Language } from "../data/tracks";
+import { catalogue, hubs, type Language } from "../data/tracks";
 import { withBase } from "../lib/routing";
 
 export function getStaticPaths() {
@@ -51,26 +51,10 @@ const schema = {
       {selected && <a slot="actions" href={withBase(hubs[lang])}>{en ? "All pathways" : "Alle leerlijnen"}</a>}
     </PageHero>
     <div class="shell"><LearningMap lang={lang} active={active} /></div>
-    {selected && <section class="shell resources">
-      <h2>{en ? "All stops on this line" : "Alle haltes op deze lijn"}</h2>
-      {selected.items.map((item, i) => <>
-        {item.group && item.group !== selected.items[i-1]?.group && <h3>{item.group}</h3>}
-        <div class="resource" id={item.id === "slimme_vuilnisbak" && active === 2 ? "ai-bin" : resourceAnchor(item.id)}>
-          {item.href ? <a href={withBase(item.href)}>{item.title}</a> : <strong>{item.title}</strong>}
-          <p>{item.detail}</p>
-        </div>
-      </>)}
-    </section>}
     {(active === -1 || active === 2) && <ClassicGames lang={lang} />}
   </main>
 </SiteLayout>
 <style>
-  .resources { padding-bottom: var(--section-space); }
-  h2 { font-size: clamp(1.6rem, 3vw, 2.35rem); letter-spacing: -.04em; margin-bottom: 1rem; }
-  h3 { margin: 1.7rem 0 .6rem; font-size: 1.18rem; }
-  .resource { scroll-margin-top: 9rem; display: grid; grid-template-columns: 30% 1fr; gap: 1rem; padding: 1.15rem 0; border-top: 1px solid var(--border); }
   a { color: var(--color-brand-dark); font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: .2em; }
   a:hover { color: var(--color-brand); }
-  p { margin: 0; max-width: 65ch; }
-  @media(max-width: 42rem) { .resource { grid-template-columns: 1fr; gap: .3rem; } }
 </style>

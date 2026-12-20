@@ -8,7 +8,7 @@ const { lang, active = -1 } = Astro.props;
 const t = (nl: string, en: string) => lang === "en" ? en : nl;
 const lines = learningMap(lang);
 const [width, height] = size;
-// On the overview each stop owns its fragment link; a pathway page has a list below with the same ids.
+// Other sites link to a stop by its fragment, for example /ai-geletterdheid#sentiment.
 const anchor = (id: string, line: number) => id === "slimme_vuilnisbak" && line === 2 ? "ai-bin" : resourceAnchor(id);
 const groups = lines[2].stops.map(stop => stop.group).filter((group, i, all) => group && all.indexOf(group) === i);
 const middle = (group: string) => {
@@ -31,7 +31,7 @@ const middle = (group: string) => {
           {line.stops.map((stop, n) => <li class:list={[{ planned: !stop.href, transfer: stop.also.length, twin: stop.also.length && i === 2 }]} data-x={stop.at[0]} data-y={stop.at[1]}
             style={`--x:${stop.at[0] / width * 100};--y:${stop.at[1] / width * 100};--n:${n}`}>
             <button type="button" class:list={["stop", stop.label]} aria-pressed="false"><i></i><span>{stop.title}</span></button>
-            <article id={active < 0 ? anchor(stop.id, i) : undefined} data-anchor={anchor(stop.id, i)} tabindex="-1">
+            <article id={anchor(stop.id, i)} tabindex="-1">
               <p class="where">{line.title}{stop.group && ` · ${stop.group}`} · {t("halte", "stop")} {n + 1} {t("van", "of")} {line.stops.length}</p>
               <h4>{stop.title}</h4>
               <p>{stop.detail}</p>
@@ -94,8 +94,8 @@ const middle = (group: string) => {
     };
     const go = (stop?: Stop) => { current = stop; draw(); };
     const fromHash = () => {
-      const stop = location.hash && stops.find(({ article }) => article.dataset.anchor === decodeURIComponent(location.hash.slice(1)));
-      if (!stop || !stop.article.id) return false;
+      const stop = location.hash && stops.find(({ article }) => article.id === decodeURIComponent(location.hash.slice(1)));
+      if (!stop) return false;
       go(stop);
       (wide.matches ? stop.article : stop.item).scrollIntoView({ block: "start" });
       return true;
@@ -143,7 +143,7 @@ const middle = (group: string) => {
   dt { color: var(--muted); font-size: .9rem; }
   dd { margin: .15rem 0 0; font-weight: 650; line-height: 1.45; }
   article .content-button { margin-top: 1.2rem; min-height: 48px; border-radius: var(--radius-pill); }
-  li > article { margin-bottom: .8rem; }
+  li > article { margin-bottom: .8rem; scroll-margin-top: 9.5rem; }
   .ready li:not(.current) > article { display: none; }
 
   @media (max-width: 61.99rem) {
