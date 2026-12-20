@@ -9,6 +9,11 @@ export const aiSlugs = {
   sentiment: { nl: "sentimentanalyse", en: "sentiment-analysis" },
   voice: { nl: "stemklonen", en: "voice-cloning" }
 } as const;
+// Existing /projects fragment links keep working after the catalogue migration.
+const anchors: Record<string, string> = { Blockly: "blockly", jsindeklas: "javascript-in-de-klas",
+  htmlindeklas: "html-in-de-klas", slimme_vuilnisbak: "slimme-vuilnisbak", games: "zelflerende-games" };
+export const resourceAnchor = (id: string) => anchors[id] ?? id;
+
 export type AiTopic = keyof typeof aiSlugs;
 export const aiTopics = Object.keys(aiSlugs) as AiTopic[];
 export const aiPath = (lang: Language) => lang === "en" ? "/ai-literacy" : "/ai-geletterdheid";
@@ -70,7 +75,6 @@ export function catalogue(lang: Language) {
       items: [
         platform("games", t("Zelflerende Games", "Self-learning Games"), t("Ontdek reinforcement learning door een spel te spelen en het effect van beloningen te testen.", "Explore reinforcement learning by playing a game and testing how rewards influence behaviour."), "Machine learning"),
         { ...bin, group: "Machine learning" },
-        { id: "generative", title: "ChatGPT", detail: t("Test hoe je vraag het antwoord beïnvloedt.", "Test how changing a prompt affects the answer."), group: t("Generatieve AI", "Generative AI"), href: t("/onderwijs/chatgpt-in-de-klas", "/education/chatgpt-in-the-classroom") },
         project("sentiment", t("Sentimentanalyse", "Sentiment analysis"), language),
         project("voice", t("Stemklonen", "Voice cloning"), language),
         project("aeneas", "Aeneas", classics),

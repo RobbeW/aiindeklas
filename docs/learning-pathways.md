@@ -10,6 +10,10 @@ The Dutch overview lives at `/leerlijn`. The English overview keeps the existing
 
 Edit the bilingual copy, order and links in [tracks.ts](../website/src/data/tracks.ts). The Astro pages, homepage links, education links, sitemap policy and public `/resources.json` catalogue all use this source. Keep a single ID and destination for resources appearing in two tracks. Leave the URL empty for planned resources. They stay visible with a development label and are omitted from the list of available learning resources in JSON-LD.
 
+## The map
+
+The overview and the three pathway pages show the pathways as a transit map (`website/src/components/LearningMap.astro`). [learning-map.ts](../website/src/data/learning-map.ts) adds the position of each stop, the materials a class needs and the skills pupils practise. A resource in two tracks becomes a transfer station. When you add a resource to `tracks.ts`, also give it a stop there; the build and `learning-map.test.mjs` fail otherwise. Take materials and skills from the project's own page. Without JavaScript the map is a plain list with all details and links.
+
 ## Refreshing the landing pages
 
 Run these commands from the aiindeklas repository using Node 24. With Node 22.13, add `--experimental-strip-types` immediately after `node`.

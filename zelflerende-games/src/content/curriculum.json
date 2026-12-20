@@ -110,14 +110,6 @@
             "href": "https://robbew.github.io/slimme_vuilnisbak/"
           },
           {
-            "id": "generative",
-            "title": "Generatieve AI",
-            "detail": "ChatGPT",
-            "group": "Generatieve AI",
-            "href": "https://robbew.github.io/aiindeklas/ai-geletterdheid#generative",
-            "links": []
-          },
-          {
             "id": "sentiment",
             "title": "Taaltechnologie",
             "detail": "Sentimentanalyse · Stemklonen",
@@ -270,14 +262,6 @@
             "detail": "Use supervised learning to classify labelled photos and control an Arduino.",
             "group": "Machine learning",
             "href": "https://robbew.github.io/slimme_vuilnisbak/en.html"
-          },
-          {
-            "id": "generative",
-            "title": "Generative AI",
-            "detail": "ChatGPT",
-            "group": "Generative AI",
-            "href": "https://robbew.github.io/aiindeklas/ai-literacy#generative",
-            "links": []
           },
           {
             "id": "sentiment",

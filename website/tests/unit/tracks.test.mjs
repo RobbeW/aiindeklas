@@ -13,7 +13,7 @@ for (const lang of ["nl", "en"]) {
     assert.deepEqual(ids(coding), ["Blockly", "arduino", "jsindeklas", "delphi", "dodona", "htmlindeklas"]);
     assert.equal(coding.items[1].href, "");
     assert.deepEqual(ids(steam), ["smartplants", "robothand", "projectwind", "slimme_vuilnisbak", "projectfijnstof"]);
-    assert.deepEqual(ids(ai), ["games", "slimme_vuilnisbak", "generative", "sentiment", "voice", "aeneas", "tacitus", "emperors"]);
+    assert.deepEqual(ids(ai), ["games", "slimme_vuilnisbak", "sentiment", "voice", "aeneas", "tacitus", "emperors"]);
     assert.match(ai.items[0].detail, /reinforcement learning/i);
     assert.match(ai.items[1].detail, /supervised learning/i);
     assert.equal(ai.items[1].href, steam.items[3].href);
