@@ -25,7 +25,7 @@ export const stops: Record<string, Stop> = {
   games: { at: [330, 332], needs: browser, skills: ["Beloningen instellen en het effect testen", "Setting rewards and testing their effect"] },
   sentiment: { at: [655, 332], needs: colab, skills: ["Woorden scoren en een woordenlijst aanpassen", "Scoring words and editing a word list"] },
   voice: { at: [797, 332], needs: ["Google Colab en een microfoon", "Google Colab and a microphone"], skills: ["Een stemkloon maken en kritisch beluisteren", "Making a voice clone and listening critically"] },
-  emperors: { at: [928, 332], needs: webcam, skills: ["Eigen mimiek overzetten op een portret", "Transferring your expressions to a portrait"] },
+  emperors: { at: [928, 332], needs: webcam, skills: ["Een keizerlijk citaat onderzoeken en in het Latijn uitspreken", "Researching an emperor’s quote and speaking it in Latin"] },
   tacitus: { at: [1034, 332], needs: webcam, skills: ["Tacitus lezen en navertellen in de directe rede", "Reading Tacitus and retelling it in direct speech"] },
   aeneas: { at: [1108, 332], needs: colab, skills: ["Een inscriptie aanvullen, dateren en situeren", "Restoring, dating and placing an inscription"] }
 };

@@ -1,6 +1,6 @@
 import tablets from "../assets/migrated/0b/0bd594993c3283101df138cf02b90fd5479748311c7ff44c6657eba61fb10dd7-w1600.webp";
 import cast from "../assets/migrated/e4/e4e7353afa3a53de1243503e11dabf75228074aa522ea6857a5f0b3ea26acf71-w1417.webp";
-import faces from "../assets/migrated/01/01c72af4a46fc9bd6fb187e47da0b329473578156f43dce5eb1a3230b025b018-w1600.webp";
+import emperor from "../assets/lessons/marcus-aurelius.webp";
 import opinion from "../assets/migrated/73/7388023221688a618642e1576147b1c1d81afebca889ab4ea1cd6442b2956b71-w1600.webp";
 import mic from "../assets/migrated/b5/b5c9a04928ce98e4700511977d59fe4ea9155f31c28dfdabf6567f1b198564ec-w1600.webp";
 import type { AiTopic, Language } from "./tracks";
@@ -93,36 +93,35 @@ export function lesson(lang: Language, id: AiTopic) {
             "What would you say?"),
           t("Vat je fragmenten samen in de directe rede. Jij bent nu even Nero, Poppaea of Seneca. Verwerk Latijnse woorden in je tekst en neem je vertolking op met de webcam. Verzorg je uitspraak, ook die van het Latijn!",
             "Retell your passages in direct speech. For now, you’re Nero, Poppaea or Seneca. Work Latin words into your script and record yourself on the webcam. Mind your pronunciation, Latin included!")),
-        step(t("En nu de deepfake",
-            "And now for the deepfake"),
-          t("In de notebook kies je het portret dat bij je personage hoort. Naast je eigen opname en het portret verschijnt het resultaat. Daarin zie je hoe LivePortrait jouw mimiek op het gezicht van je personage overbrengt.",
-            "Choose your character’s portrait in the notebook. Alongside your recording and the portrait you’ll see the result. LivePortrait has given your character your very own facial expressions."))
+        step(t("Tien personages, één verhaal",
+            "Ten characters, one story"),
+          t("In de notebook kies je het portret van je personage. AI zorgt ervoor dat Nero, Poppaea of Seneca jouw tekst brengt, met jouw stem. Elk personage vertelt het verhaal vanuit het eigen perspectief. Voor wie krijg je sympathie? En wie geloof je voor geen haar?",
+            "Choose your character’s portrait in the notebook. AI lets Nero, Poppaea or Seneca deliver your text, in your voice. Each of them tells the story from their own point of view. Who wins your sympathy? And who don’t you believe for a second?"))
       ],
       note: t("Welke fragmenten je leest, hangt af van het personage dat je kiest. Zet je de filmpjes van je leerlingen achteraf in de juiste volgorde, dan vertellen ze samen het verhaal van de moord op Agrippina.",
         "There are ten characters to choose from, each with a selection of passages. Put the clips in chronological order afterwards and you get to hear your pupils tell the story, one character at a time.")
     },
     emperors: {
-      cover: faces,
-      alt: t("Digitale keizerportretten naast de persoon die de mimiek voordoet.", "Digital imperial portraits alongside the person performing the expressions."),
+      cover: emperor,
+      alt: t("Marmeren beeld van keizer Marcus Aurelius tegen een donkere achtergrond.", "Marble statue of the emperor Marcus Aurelius against a dark background."),
       article: t("/onderwijs/ai-klassieke-talen-breng-de-romeinse-keizers-tot-leven", "/education/ai-klassieke-talen-breng-de-romeinse-keizers-tot-leven-xyfsa"),
-      heading: t("Even keizer van Rome",
-        "A brief reign as emperor"),
+      heading: "Oderint, dum metuant",
       steps: [
-        step(t("Van wie is die glimlach?",
-            "Whose smile is it?"),
-          t("In de notebook vind je een filmpje van Heliogabalus. Kijk even naar de mond en de ogen van de persoon in de stuurvideo. Herken je die bewegingen bij de keizer?",
-            "There’s a clip of Heliogabalus in the notebook. Watch the eyes and mouth of the person in the original recording. Can you spot the same movements on the emperor’s face?")),
-        step(t("Zelf voor de webcam",
-            "Your turn in front of the webcam"),
-          t("Neem een filmpje op en kies een keizer uit de lijst. Hou je gezicht goed in beeld. Liever eerst even uitproberen? Er staat ook een voorbeeldvideo klaar. Je kan ook een eigen filmpje en portret opladen.",
-            "Record a clip and choose an emperor from the list. Keep your face clearly in view. Want to try it out first? There’s a sample video in the notebook. You can also upload your own clip and portrait.")),
-        step(t("Wat krijg je te zien?",
-            "What do you see on screen?"),
-          t("Links zie je je opname, in het midden het portret en rechts het resultaat. Tevreden met je keizerlijke optreden? Kies dan nog een achtergrond en download je filmpje.",
-            "Your recording is on the left, the portrait is in the middle and the animation is on the right. Happy with your imperial performance? Choose a background and download your clip."))
+        step(t("Kies een keizer en zijn citaat",
+            "Choose an emperor and his words"),
+          t("Augustus, Nero of toch Caligula? Kies een keizer en ga op zoek naar iets wat hij gezegd zou hebben. Wat betekent het citaat? In welke situatie sprak hij die woorden? En van welke auteur weten we dat eigenlijk?",
+            "Augustus, Nero or perhaps Caligula? Choose an emperor and look for something he is supposed to have said. What does the quote mean? What was going on at the time? And which author do we have to thank for it?")),
+        step(t("Verzorg je Latijn",
+            "Work on your Latin"),
+          t("Lees het citaat luidop tot het vlot klinkt. Let op je uitspraak en denk ook na over de toon. Een keizer die dreigt, klinkt nu eenmaal anders dan een keizer die grapt. Klaar? Dan neem je jezelf op met de webcam.",
+            "Read the quote aloud until it flows. Mind your pronunciation and think about the tone as well. An emperor making a threat doesn’t sound like an emperor making a joke. Ready? Record yourself on the webcam.")),
+        step(t("De keizer heeft het woord",
+            "The emperor has the floor"),
+          t("In de notebook kies je het portret van je keizer. Met wat hulp van AI spreekt hij jouw Latijn uit. Praat er daarna samen over in de klas. Als je een keizer zo makkelijk woorden in de mond legt, hoe zit dat dan met de filmpjes op je sociale media?",
+            "Choose your emperor’s portrait in the notebook. With a little help from AI, he speaks your Latin. Then talk about it in class. If it’s that easy to put words in an emperor’s mouth, what about the videos in your social media feed?"))
       ],
-      note: t("Of Heliogabalus ook zo met zijn ogen knipperde? Geen idee. Wat je in het filmpje ziet, is de mimiek van de persoon voor de webcam. Het AI-model LivePortrait neemt die over en past ze toe op het portret.",
-        "Did Heliogabalus really blink like that? I haven’t a clue. The expressions belong to the person in the recording. LivePortrait picks up those movements and applies them to the portrait.")
+      note: t("‘Laat ze me haten, als ze me maar vrezen.’ Volgens Suetonius nam Caligula die woorden graag in de mond. Hij had ze niet eens zelf bedacht, want ze komen uit een oude tragedie. Zo schuilt er achter een kort citaat al snel een heel verhaal.",
+        "‘Let them hate me, so long as they fear me.’ According to Suetonius, Caligula was fond of saying so. The line wasn’t even his own. It comes from an old tragedy. Even a short quote can have quite a story behind it.")
     }
   };
   return lessons[id];

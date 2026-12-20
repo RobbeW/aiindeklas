@@ -65,8 +65,8 @@ const schema = {
       {id === "sentiment" && <SentimentDemo lang={lang} />}
       <section id="notebook" tabindex="-1" aria-labelledby="lesson-title">
         <div class="summary">
-          <div class="label">{id === "sentiment" ? "Google Colab · 3 notebooks" : "Google Colab"}</div>
-          <h2 id="lesson-title">{heading}</h2>
+          <div class="label">{id === "emperors" ? (en ? "Caligula, according to Suetonius" : "Caligula, volgens Suetonius") : id === "sentiment" ? "Google Colab · 3 notebooks" : "Google Colab"}</div>
+          <h2 id="lesson-title" lang={id === "emperors" ? "la" : undefined}>{heading}</h2>
           <p>{note}</p>
           {en && id !== "aeneas" && <small>{id === "sentiment" ? "The notebooks are in Dutch." : "The notebook is in Dutch."}</small>}
         </div>

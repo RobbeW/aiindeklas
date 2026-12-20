@@ -44,17 +44,15 @@ De bronmap is `IW J1/Notebooks`. Celnummers tellen vanaf 1, inclusief tekstcelle
 
 **Bron** Deepfake en KT, Breng Tacitus tot leven (2026–2027), cellen 3, 7–9, 11 en 13. De notebook biedt tien personages, een keuze uit voorbeeldvideo, upload of webcam en een eindversie met achtergrond.
 
-**Pagina** Gebruik de drie panelen uit het Poppaea-voorbeeld. Benoem de animatie als AI-resultaat. Stel een vertaalopdracht of verplichte Latijnse voordracht alleen voor als daarvoor een aparte lesbron beschikbaar is.
+**Pagina** Laat elk personage vanuit het eigen perspectief vertellen. Vermeld dat AI het portret laat spreken, maar beschrijf de techniek niet. Stel een vertaalopdracht of verplichte Latijnse voordracht alleen voor als daarvoor een aparte lesbron beschikbaar is.
 
 ## Romeinse keizers · Roman emperors
 
-**NL** Bekijk hoe Heliogabalus in beweging komt. Kies een keizerportret en een stuurvideo. Vergelijk de bewegingen in de video met die in het geanimeerde portret en plaats het resultaat op een achtergrond.
+**Klascontext** Leerlingen kiezen een keizer, onderzoeken een citaat van hem en verzorgen de Latijnse uitspraak. Het [lesartikel](https://www.robbewulgaert.be/onderwijs/ai-klassieke-talen-breng-de-romeinse-keizers-tot-leven) noemt uitspraak en geschiedkundige achtergrond als klasopdracht, naast een inleiding in AI en een deel over mediawijsheid en deepfakes. De notebook is alleen het sluitstuk waarin de keizer de ingesproken tekst brengt.
 
-**EN** Watch Heliogabalus come to life. Choose an emperor’s portrait and a driving video. Compare the movements in the video with those in the animated portrait, then place the result on a background.
+**Bron** Deepfake en KT, Romeinse Keizers (2025–2026), cellen 1, 3, 7–8, 10 en 12. Het voorbeeldcitaat ‘Oderint, dum metuant’ komt uit Suetonius, Caligula 30. Het stamt uit een tragedie van Accius en staat niet in de notebook.
 
-**Bron** Deepfake en KT, Romeinse Keizers (2025–2026), cellen 1, 3, 7–8, 10 en 12. De openingsillustratie toont Marcus Aurelius. Het bewegende voorbeeld is Heliogabalus. Cel 10 laat leerlingen een keizer kiezen of zelf een afbeelding uploaden.
-
-**Pagina** Kies het voorbeeld van Heliogabalus als herkenbaar verschil met Tacitus. De notebook onderbouwt geen opdracht met een munt, geen verplichte keuze voor Caligula en geen verplichte Latijnse toespraak.
+**Pagina** Vertrek van de keizer en zijn woorden. Beschrijf de techniek niet en vermijd termen als mimiek, stuurvideo en LivePortrait. Toon Marcus Aurelius uit de openingsillustratie.
 
 ## Publicatie en broncontrole
 

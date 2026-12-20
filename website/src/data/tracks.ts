@@ -36,8 +36,8 @@ export function catalogue(lang: Language) {
         "‘Can we do this in Latin too?’ Teachers kept asking me that during workshops on Ithaca, our AI model for Greek inscriptions. I can finally give them a very definite yes. Meet Aeneas!"),
       tacitus: t("De moord op Agrippina kennen we uit de Annalen van Tacitus. Maar wat zou haar zoon Nero daar zelf over vertellen? En zou Seneca hetzelfde verhaal brengen? In dit lesproject laten we de personages zelf aan het woord.",
         "Tacitus tells us about Agrippina’s murder in his Annals. What would her son Nero have to say about it? And would Seneca tell the same story? This time we’ll let the characters do the talking."),
-      emperors: t("Je zet de webcam aan, trekt je wenkbrauwen op en … de Romeinse keizer op je scherm doet net hetzelfde. Hoe krijg je dat voor mekaar met één stilstaand portret?",
-        "You switch on your webcam, raise an eyebrow and … the Roman emperor on screen does the same. How do you get him to do that with just one still portrait?")
+      emperors: t("Stel dat Caligula vandaag je klas binnenstapt. Wat zou hij zeggen? Je leerlingen zoeken een citaat van een Romeinse keizer op, oefenen het in het Latijn en geven daarna de keizer zelf het woord.",
+        "Imagine Caligula walking into your classroom today. What would he say? Your pupils look up a quote from a Roman emperor, practise it in Latin and then let the emperor speak for himself.")
     };
     return { id, title, detail: descriptions[id], group, href: topicPath(lang, id) };
   }
