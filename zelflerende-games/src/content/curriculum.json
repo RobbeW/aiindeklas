@@ -127,23 +127,23 @@
             ]
           },
           {
-            "id": "aeneas",
+            "id": "emperors",
             "title": "Klassieke talen",
-            "detail": "Aeneas · Tacitus · Romeinse keizers",
+            "detail": "Romeinse keizers · Tacitus · Aeneas",
             "group": "Klassieke talen",
-            "href": "https://robbew.github.io/aiindeklas/ai-geletterdheid#aeneas",
+            "href": "https://robbew.github.io/aiindeklas/ai-geletterdheid#emperors",
             "links": [
               {
-                "title": "Aeneas",
-                "href": "https://robbew.github.io/aiindeklas/ai-geletterdheid/aeneas"
+                "title": "Romeinse keizers",
+                "href": "https://robbew.github.io/aiindeklas/ai-geletterdheid/romeinse-keizers"
               },
               {
                 "title": "Tacitus",
                 "href": "https://robbew.github.io/aiindeklas/ai-geletterdheid/tacitus"
               },
               {
-                "title": "Romeinse keizers",
-                "href": "https://robbew.github.io/aiindeklas/ai-geletterdheid/romeinse-keizers"
+                "title": "Aeneas",
+                "href": "https://robbew.github.io/aiindeklas/ai-geletterdheid/aeneas"
               }
             ]
           }
@@ -281,23 +281,23 @@
             ]
           },
           {
-            "id": "aeneas",
+            "id": "emperors",
             "title": "Classics",
-            "detail": "Aeneas · Tacitus · Roman emperors",
+            "detail": "Roman emperors · Tacitus · Aeneas",
             "group": "Classics",
-            "href": "https://robbew.github.io/aiindeklas/ai-literacy#aeneas",
+            "href": "https://robbew.github.io/aiindeklas/ai-literacy#emperors",
             "links": [
               {
-                "title": "Aeneas",
-                "href": "https://robbew.github.io/aiindeklas/ai-literacy/aeneas"
+                "title": "Roman emperors",
+                "href": "https://robbew.github.io/aiindeklas/ai-literacy/roman-emperors"
               },
               {
                 "title": "Tacitus",
                 "href": "https://robbew.github.io/aiindeklas/ai-literacy/tacitus"
               },
               {
-                "title": "Roman emperors",
-                "href": "https://robbew.github.io/aiindeklas/ai-literacy/roman-emperors"
+                "title": "Aeneas",
+                "href": "https://robbew.github.io/aiindeklas/ai-literacy/aeneas"
               }
             ]
           }

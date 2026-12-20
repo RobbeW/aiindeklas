@@ -23,17 +23,17 @@ export const stops: Record<string, Stop> = {
   slimme_vuilnisbak: { at: [560, 212], label: "above", needs: ["Een camera en een Arduino of micro:bit", "A camera and an Arduino or micro:bit"], skills: ["Data labelen en een model testen", "Labelling data and testing a model"] },
   projectfijnstof: { at: [770, 212], needs: ["Arduino en een fijnstofsensor", "Arduino and a particulate matter sensor"], skills: ["Meetreeksen vergelijken en onderzoek presenteren", "Comparing measurements and presenting research"] },
   games: { at: [330, 332], needs: browser, skills: ["Beloningen instellen en het effect testen", "Setting rewards and testing their effect"] },
-  sentiment: { at: [680, 332], needs: colab, skills: ["Woorden scoren en een woordenlijst aanpassen", "Scoring words and editing a word list"] },
-  voice: { at: [805, 332], needs: ["Google Colab en een microfoon", "Google Colab and a microphone"], skills: ["Een stemkloon maken en kritisch beluisteren", "Making a voice clone and listening critically"] },
-  aeneas: { at: [905, 332], needs: colab, skills: ["Een inscriptie aanvullen, dateren en situeren", "Restoring, dating and placing an inscription"] },
-  tacitus: { at: [995, 332], needs: webcam, skills: ["Tacitus lezen en navertellen in de directe rede", "Reading Tacitus and retelling it in direct speech"] },
-  emperors: { at: [1105, 332], needs: webcam, skills: ["Eigen mimiek overzetten op een portret", "Transferring your expressions to a portrait"] }
+  sentiment: { at: [655, 332], needs: colab, skills: ["Woorden scoren en een woordenlijst aanpassen", "Scoring words and editing a word list"] },
+  voice: { at: [797, 332], needs: ["Google Colab en een microfoon", "Google Colab and a microphone"], skills: ["Een stemkloon maken en kritisch beluisteren", "Making a voice clone and listening critically"] },
+  emperors: { at: [928, 332], needs: webcam, skills: ["Eigen mimiek overzetten op een portret", "Transferring your expressions to a portrait"] },
+  tacitus: { at: [1034, 332], needs: webcam, skills: ["Tacitus lezen en navertellen in de directe rede", "Reading Tacitus and retelling it in direct speech"] },
+  aeneas: { at: [1108, 332], needs: colab, skills: ["Een inscriptie aanvullen, dateren en situeren", "Restoring, dating and placing an inscription"] }
 };
 export const size = [1180, 392] as const;
 export const routes = [
   ["M70 92H910", "M470 92L524 34H690"],
   ["M70 212H770"],
-  ["M330 332H474L560 212L646 332H1105"]
+  ["M330 332H474L560 212L646 332H1108"]
 ];
 
 export type MapStop = Resource & Omit<Stop, "needs" | "skills"> & { needs?: string; skills?: string; also: string[] };

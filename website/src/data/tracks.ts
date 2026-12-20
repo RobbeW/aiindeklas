@@ -77,9 +77,9 @@ export function catalogue(lang: Language) {
         { ...bin, group: "Machine learning" },
         project("sentiment", t("Sentimentanalyse", "Sentiment analysis"), language),
         project("voice", t("Stemklonen", "Voice cloning"), language),
-        project("aeneas", "Aeneas", classics),
+        project("emperors", t("Romeinse keizers", "Roman emperors"), classics),
         project("tacitus", "Tacitus", classics),
-        project("emperors", t("Romeinse keizers", "Roman emperors"), classics)
+        project("aeneas", "Aeneas", classics)
       ] }
   ];
 }

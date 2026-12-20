@@ -22,7 +22,7 @@ function tree(lang) {
   const tracks = catalogue(lang).map(track => {
     const items = track.items.map(item => ({ ...item, href: urls(item.href) }));
     if (track.path === "/ai-literacy" || track.path === "/ai-geletterdheid") {
-      items.splice(2, items.length - 2, ...["sentiment", "aeneas"].map(id => {
+      items.splice(2, items.length - 2, ...["sentiment", "emperors"].map(id => {
         const first = items.find(item => item.id === id);
         const topics = items.filter(item => item.group === first.group);
         return { ...first, title: first.pending ? first.group + " · " + first.detail : first.group, href: urls(track.path) + "#" + id,
