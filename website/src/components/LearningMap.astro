@@ -17,7 +17,7 @@ const middle = (group: string) => {
 };
 ---
 <section class="learning-map" id="map" data-active={active} aria-labelledby="map-title">
-  <h2 id="map-title">{t("Waar stap je op?", "Where will you get on?")}</h2>
+  <h2 id="map-title">{t("Kies een project", "Pick a project")}</h2>
   <div class="board">
     <div class="map">
       <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true" fill="none">
@@ -32,10 +32,10 @@ const middle = (group: string) => {
             style={`--x:${stop.at[0] / width * 100};--y:${stop.at[1] / width * 100};--n:${n}`}>
             <button type="button" class:list={["stop", stop.label]} aria-pressed="false"><i></i><span>{stop.title}</span></button>
             <article id={anchor(stop.id, i)} tabindex="-1">
-              <p class="where">{line.title}{stop.group && ` · ${stop.group}`} · {t("halte", "stop")} {n + 1} {t("van", "of")} {line.stops.length}</p>
+              <p class="where">{line.title}{stop.group && ` · ${stop.group}`} · {n + 1} {t("van", "of")} {line.stops.length}</p>
               <h4>{stop.title}</h4>
               <p>{stop.detail}</p>
-              {stop.also.length > 0 && <p class="change">{t("Overstappen kan hier op", "Change here for")} {stop.also.join(", ")}.</p>}
+              {stop.also.length > 0 && <p class="change">{t("Dit project hoort ook bij", "This project is also part of")} {stop.also.join(", ")}.</p>}
               {(stop.skills || stop.needs) && <dl>
                 {stop.skills && <div><dt>{t("Dit oefenen je leerlingen", "What your pupils practise")}</dt><dd>{stop.skills}</dd></div>}
                 {stop.needs && <div><dt>{t("Dit heb je nodig", "What you need")}</dt><dd>{stop.needs}</dd></div>}
@@ -50,8 +50,8 @@ const middle = (group: string) => {
     <div class="panel">
       <div class="card" aria-live="polite"></div>
       <div class="ride">
-        <button type="button" data-step="-1">{t("Vorige halte", "Previous stop")}</button>
-        <button type="button" data-step="1">{t("Volgende halte", "Next stop")}</button>
+        <button type="button" data-step="-1">{t("Vorig project", "Previous project")}</button>
+        <button type="button" data-step="1">{t("Volgend project", "Next project")}</button>
       </div>
     </div>
   </div>
@@ -175,7 +175,7 @@ const middle = (group: string) => {
     .riding .train { opacity: 1; }
     .zone { position: absolute; left: calc(var(--x) * 1cqw); top: calc(28.14cqw + 22px + max(1rem, 1.6cqw)); translate: -50% 0; line-height: 1.2; color: var(--color-on-dark-muted); font-size: max(.75rem, 1.1cqw); }
     .panel { margin-top: 1.2rem; padding: clamp(1.1rem, 1.9vw, 1.6rem) clamp(1.2rem, 2.2vw, 1.9rem); border-radius: var(--radius-card); background: var(--card); color: var(--ink); }
-    .card { min-height: 13rem; }
+    .card { min-height: 15.75rem; }
     .card article { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 4rem); align-content: start; padding: 0; scroll-margin-top: calc(12rem + 36vw); animation: site-rise 260ms var(--ease-out); }
     .card article > * { grid-column: 1; justify-self: start; }
     .card article > dl { grid-column: 2; grid-row: 1 / span 6; align-content: start; margin: 0; padding-left: clamp(1.2rem, 2.5vw, 2rem); border-left: 1px solid var(--border); }

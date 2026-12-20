@@ -42,8 +42,8 @@ export function catalogue(lang: Language) {
     return { id, title, detail: descriptions[id], group, href: topicPath(lang, id) };
   }
   const bin = platform("slimme_vuilnisbak", t("Slimme Vuilnisbak", "Smart Bin"),
-    t("Train een beeldherkenner met gelabelde foto’s en stuur een Arduino aan met supervised learning.",
-      "Use supervised learning to classify labelled photos and control an Arduino."));
+    t("Plastic of papier? Leer een vuilnisbak afval herkennen aan de hand van foto’s. Zo ontdek je meteen hoe supervised learning werkt.",
+      "Plastic or paper? Teach a bin to recognise rubbish from photos. It’s a good way to find out how supervised learning works."));
   const language = t("Taaltechnologie", "Language technology");
   const classics = t("Klassieke talen", "Classics");
   return [
@@ -52,28 +52,28 @@ export function catalogue(lang: Language) {
       intro: t("Begin met blokken, stuur elektronica aan en schrijf je eerste programma’s in JavaScript en Python.",
         "Start with blocks, control electronics and write your first programs in JavaScript and Python."),
       items: [
-        platform("Blockly", "Blockly", t("Los doolhoven op met stappen, keuzes en herhalingen.", "Solve mazes with sequences, decisions and loops.")),
-        { id: "arduino", title: "Arduino in de Klas", group: "", href: "", detail: t("In ontwikkeling · Leer elektronische schakelingen programmeren.", "In development · Learn to program electronic circuits.") },
-        platform("jsindeklas", "JavaScript", t("Zet de logica van je blokken om in code en test de uitvoer.", "Turn block logic into code and test the output.")),
-        platform("delphi", "Project Delphi", t("Oefen Python stap voor stap in je browser.", "Practise Python step by step in your browser.")),
-        { id: "dodona", title: en ? "Dodona (NL)" : "Dodona", group: "", href: "https://dodona.be/nl/courses/2641/", detail: t("Werk aan Python-oefeningen met opvolging.", "Work through Python exercises with progress tracking.") },
-        platform("htmlindeklas", "HTML", t("Zijtraject · Geef een webpagina structuur met HTML.", "Optional path · Structure a web page with HTML."))
+        platform("Blockly", "Blockly", t("Raakt je figuurtje uit het doolhof? Klik de blokken in elkaar en je ziet meteen waar je redenering spaak loopt.", "Can you get your character out of the maze? Snap the blocks together and you’ll soon see where your reasoning goes off track.")),
+        { id: "arduino", title: "Arduino in de Klas", group: "", href: "", detail: t("In ontwikkeling · Nog even geduld! Straks programmeer je hier je eerste elektronische schakelingen.", "In development · Bear with me! Soon you’ll be programming your first electronic circuits here.") },
+        platform("jsindeklas", "JavaScript", t("Dezelfde logica als bij je blokken, maar nu typ je alles zelf. Haakje vergeten? De foutmelding zet je weer op weg.", "The same logic as your blocks, only now you type everything yourself. Forgot a bracket? The error message gets you back on track.")),
+        platform("delphi", "Project Delphi", t("Python leer je door het te doen. Hier wachten meer dan 200 oefeningen die je meteen laten weten of je code klopt.", "You learn Python by doing it. More than 200 exercises are waiting here, and each one tells you straight away whether your code works.")),
+        { id: "dodona", title: en ? "Dodona (NL)" : "Dodona", group: "", href: "https://dodona.be/nl/courses/2641/", detail: t("Klaar voor het echte werk? Op Dodona los je Python-oefeningen op, terwijl je leerkracht over je schouder meekijkt.", "Ready for the real thing? Solve Python exercises on Dodona while your teacher looks over your shoulder.") },
+        platform("htmlindeklas", "HTML", t("Zijtraject · Bouw je eerste webpagina en zie ze verschijnen terwijl je typt.", "Optional path · Build your first web page and watch it appear as you type."))
       ] },
     { path: t("/steam-projecten", "/steam-projects"), title: t("STEaM-projecten", "STEaM projects"),
       intro: t("Bouw een prototype, leg metingen vast en verdedig je conclusies met gegevens uit je eigen experiment.",
         "Build a prototype, record measurements and support your conclusions with evidence from your own experiment."),
       items: [
-        platform("smartplants", "Smart Plants", t("Kalibreer een bodemvochtsensor met Arduino.", "Calibrate a soil moisture sensor with Arduino.")),
-        platform("robothand", t("Robothand", "Robotic Hand"), t("Laat servomotoren de beweging van je vingers volgen.", "Make servo motors follow your finger movements.")),
-        platform("projectwind", t("Project Wind", "Wind Project"), t("Bouw een windmolen en meet spanning en stroom met een micro:bit.", "Build a turbine and measure voltage and current with a micro:bit.")),
+        platform("smartplants", "Smart Plants", t("Hoe weet je of een plant dorst heeft? Meten is weten! Steek een sensor in de potgrond en bouw je eigen plantmeter met Arduino.", "How do you know when a plant is thirsty? You measure it! Stick a sensor in the soil and build your own plant meter with Arduino.")),
+        platform("robothand", t("Robothand", "Robotic Hand"), t("Buig je vinger en de robothand buigt mee. Daarvoor bouw je eerst zelf een handschoen vol sensoren.", "Bend your finger and the robotic hand bends along. But first you’ll have to build a glove full of sensors.")),
+        platform("projectwind", t("Project Wind", "Wind Project"), t("Welke windmolen wekt de meeste energie op? Bouw er zelf een, zet hem in de wind en reken het na met een micro:bit.", "Which wind turbine generates the most energy? Build one yourself, put it in the wind and work it out with a micro:bit.")),
         bin,
-        platform("projectfijnstof", t("Project Fijnstof", "Particulate Matter Project"), t("Meet de luchtkwaliteit en presenteer je onderzoek op een poster.", "Measure air quality and present your research on a poster."))
+        platform("projectfijnstof", t("Project Fijnstof", "Particulate Matter Project"), t("Hoe gezond is de lucht aan de schoolpoort? Ga zelf op onderzoek met een fijnstofsensor en verdedig je resultaten met een poster.", "How clean is the air at the school gate? Find out for yourself with a particulate matter sensor and defend your results with a poster."))
       ] },
     { path: aiPath(lang), title: t("AI-geletterdheid", "AI literacy"),
       intro: t("Onderzoek hoe AI leert, taal verwerkt en historische teksten en portretten tot leven brengt.",
         "Explore how AI learns, processes language and brings historical texts and portraits to life."),
       items: [
-        platform("games", t("Zelflerende Games", "Self-learning Games"), t("Ontdek reinforcement learning door een spel te spelen en het effect van beloningen te testen.", "Explore reinforcement learning by playing a game and testing how rewards influence behaviour."), "Machine learning"),
+        platform("games", t("Zelflerende Games", "Self-learning Games"), t("Kan jij een computer Flappy Bird leren spelen? Doe het eerst zelf voor. Daarna oefent hij verder met beloningen en straffen. Dat heet reinforcement learning.", "Can you teach a computer to play Flappy Bird? Show it how it’s done first. Then it practises on its own with rewards and penalties. That’s called reinforcement learning."), "Machine learning"),
         { ...bin, group: "Machine learning" },
         project("sentiment", t("Sentimentanalyse", "Sentiment analysis"), language),
         project("voice", t("Stemklonen", "Voice cloning"), language),

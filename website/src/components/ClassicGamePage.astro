@@ -4,7 +4,7 @@ import ClassicGames from "./ClassicGames.astro";
 import RotaBoard from "./RotaBoard.astro";
 import WordBoard from "./WordBoard.astro";
 import { classicGames, gamePath, type GameId } from "../data/classic-games";
-import { catalogue, hubs, type Language } from "../data/tracks";
+import { aiPath, catalogue, type Language } from "../data/tracks";
 import { withBase } from "../lib/routing";
 import { getImage } from "astro:assets";
 import rota from "../assets/classic-games/rota-board.png";
@@ -36,7 +36,7 @@ const schema = {
     <article class="shell">
       <header>
         <div>
-          <a class="trail" href={withBase(hubs[lang]) + "#games"}>{en ? "Games and classics" : "Games en klassieke talen"}</a>
+          <a class="trail" href={withBase(aiPath(lang)) + "#emperors"}>{en ? "Classics" : "Klassieke talen"}</a>
           <h1>{game.title}</h1>
           <p class="lead">{game.intro}</p>
           <div class="actions">

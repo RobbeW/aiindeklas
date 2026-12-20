@@ -9,7 +9,7 @@
           {
             "id": "Blockly",
             "title": "Blockly",
-            "detail": "Los doolhoven op met stappen, keuzes en herhalingen.",
+            "detail": "Raakt je figuurtje uit het doolhof? Klik de blokken in elkaar en je ziet meteen waar je redenering spaak loopt.",
             "group": "",
             "href": "https://robbew.github.io/Blockly/"
           },
@@ -18,19 +18,19 @@
             "title": "Arduino in de Klas",
             "group": "",
             "href": "",
-            "detail": "In ontwikkeling · Leer elektronische schakelingen programmeren."
+            "detail": "In ontwikkeling · Nog even geduld! Straks programmeer je hier je eerste elektronische schakelingen."
           },
           {
             "id": "jsindeklas",
             "title": "JavaScript",
-            "detail": "Zet de logica van je blokken om in code en test de uitvoer.",
+            "detail": "Dezelfde logica als bij je blokken, maar nu typ je alles zelf. Haakje vergeten? De foutmelding zet je weer op weg.",
             "group": "",
             "href": "https://robbew.github.io/jsindeklas/"
           },
           {
             "id": "delphi",
             "title": "Project Delphi",
-            "detail": "Oefen Python stap voor stap in je browser.",
+            "detail": "Python leer je door het te doen. Hier wachten meer dan 200 oefeningen die je meteen laten weten of je code klopt.",
             "group": "",
             "href": "https://robbew.github.io/delphi/"
           },
@@ -39,12 +39,12 @@
             "title": "Dodona",
             "group": "",
             "href": "https://dodona.be/nl/courses/2641/",
-            "detail": "Werk aan Python-oefeningen met opvolging."
+            "detail": "Klaar voor het echte werk? Op Dodona los je Python-oefeningen op, terwijl je leerkracht over je schouder meekijkt."
           },
           {
             "id": "htmlindeklas",
             "title": "HTML",
-            "detail": "Zijtraject · Geef een webpagina structuur met HTML.",
+            "detail": "Zijtraject · Bouw je eerste webpagina en zie ze verschijnen terwijl je typt.",
             "group": "",
             "href": "https://robbew.github.io/htmlindeklas/"
           }
@@ -57,35 +57,35 @@
           {
             "id": "smartplants",
             "title": "Smart Plants",
-            "detail": "Kalibreer een bodemvochtsensor met Arduino.",
+            "detail": "Hoe weet je of een plant dorst heeft? Meten is weten! Steek een sensor in de potgrond en bouw je eigen plantmeter met Arduino.",
             "group": "",
             "href": "https://robbew.github.io/smartplants/"
           },
           {
             "id": "robothand",
             "title": "Robothand",
-            "detail": "Laat servomotoren de beweging van je vingers volgen.",
+            "detail": "Buig je vinger en de robothand buigt mee. Daarvoor bouw je eerst zelf een handschoen vol sensoren.",
             "group": "",
             "href": "https://robbew.github.io/robothand/"
           },
           {
             "id": "projectwind",
             "title": "Project Wind",
-            "detail": "Bouw een windmolen en meet spanning en stroom met een micro:bit.",
+            "detail": "Welke windmolen wekt de meeste energie op? Bouw er zelf een, zet hem in de wind en reken het na met een micro:bit.",
             "group": "",
             "href": "https://robbew.github.io/projectwind/"
           },
           {
             "id": "slimme_vuilnisbak",
             "title": "Slimme Vuilnisbak",
-            "detail": "Train een beeldherkenner met gelabelde foto’s en stuur een Arduino aan met supervised learning.",
+            "detail": "Plastic of papier? Leer een vuilnisbak afval herkennen aan de hand van foto’s. Zo ontdek je meteen hoe supervised learning werkt.",
             "group": "",
             "href": "https://robbew.github.io/slimme_vuilnisbak/"
           },
           {
             "id": "projectfijnstof",
             "title": "Project Fijnstof",
-            "detail": "Meet de luchtkwaliteit en presenteer je onderzoek op een poster.",
+            "detail": "Hoe gezond is de lucht aan de schoolpoort? Ga zelf op onderzoek met een fijnstofsensor en verdedig je resultaten met een poster.",
             "group": "",
             "href": "https://robbew.github.io/projectfijnstof/"
           }
@@ -98,14 +98,14 @@
           {
             "id": "games",
             "title": "Zelflerende Games",
-            "detail": "Ontdek reinforcement learning door een spel te spelen en het effect van beloningen te testen.",
+            "detail": "Kan jij een computer Flappy Bird leren spelen? Doe het eerst zelf voor. Daarna oefent hij verder met beloningen en straffen. Dat heet reinforcement learning.",
             "group": "Machine learning",
             "href": "https://robbew.github.io/aiindeklas/zelflerende-games/"
           },
           {
             "id": "slimme_vuilnisbak",
             "title": "Slimme Vuilnisbak",
-            "detail": "Train een beeldherkenner met gelabelde foto’s en stuur een Arduino aan met supervised learning.",
+            "detail": "Plastic of papier? Leer een vuilnisbak afval herkennen aan de hand van foto’s. Zo ontdek je meteen hoe supervised learning werkt.",
             "group": "Machine learning",
             "href": "https://robbew.github.io/slimme_vuilnisbak/"
           },
@@ -163,7 +163,7 @@
           {
             "id": "Blockly",
             "title": "Blockly",
-            "detail": "Solve mazes with sequences, decisions and loops.",
+            "detail": "Can you get your character out of the maze? Snap the blocks together and you’ll soon see where your reasoning goes off track.",
             "group": "",
             "href": "https://robbew.github.io/Blockly/en.html"
           },
@@ -172,19 +172,19 @@
             "title": "Arduino in de Klas",
             "group": "",
             "href": "",
-            "detail": "In development · Learn to program electronic circuits."
+            "detail": "In development · Bear with me! Soon you’ll be programming your first electronic circuits here."
           },
           {
             "id": "jsindeklas",
             "title": "JavaScript",
-            "detail": "Turn block logic into code and test the output.",
+            "detail": "The same logic as your blocks, only now you type everything yourself. Forgot a bracket? The error message gets you back on track.",
             "group": "",
             "href": "https://robbew.github.io/jsindeklas/en.html"
           },
           {
             "id": "delphi",
             "title": "Project Delphi",
-            "detail": "Practise Python step by step in your browser.",
+            "detail": "You learn Python by doing it. More than 200 exercises are waiting here, and each one tells you straight away whether your code works.",
             "group": "",
             "href": "https://robbew.github.io/delphi/en.html"
           },
@@ -193,12 +193,12 @@
             "title": "Dodona (NL)",
             "group": "",
             "href": "https://dodona.be/nl/courses/2641/",
-            "detail": "Work through Python exercises with progress tracking."
+            "detail": "Ready for the real thing? Solve Python exercises on Dodona while your teacher looks over your shoulder."
           },
           {
             "id": "htmlindeklas",
             "title": "HTML",
-            "detail": "Optional path · Structure a web page with HTML.",
+            "detail": "Optional path · Build your first web page and watch it appear as you type.",
             "group": "",
             "href": "https://robbew.github.io/htmlindeklas/en.html"
           }
@@ -211,35 +211,35 @@
           {
             "id": "smartplants",
             "title": "Smart Plants",
-            "detail": "Calibrate a soil moisture sensor with Arduino.",
+            "detail": "How do you know when a plant is thirsty? You measure it! Stick a sensor in the soil and build your own plant meter with Arduino.",
             "group": "",
             "href": "https://robbew.github.io/smartplants/en.html"
           },
           {
             "id": "robothand",
             "title": "Robotic Hand",
-            "detail": "Make servo motors follow your finger movements.",
+            "detail": "Bend your finger and the robotic hand bends along. But first you’ll have to build a glove full of sensors.",
             "group": "",
             "href": "https://robbew.github.io/robothand/en.html"
           },
           {
             "id": "projectwind",
             "title": "Wind Project",
-            "detail": "Build a turbine and measure voltage and current with a micro:bit.",
+            "detail": "Which wind turbine generates the most energy? Build one yourself, put it in the wind and work it out with a micro:bit.",
             "group": "",
             "href": "https://robbew.github.io/projectwind/en.html"
           },
           {
             "id": "slimme_vuilnisbak",
             "title": "Smart Bin",
-            "detail": "Use supervised learning to classify labelled photos and control an Arduino.",
+            "detail": "Plastic or paper? Teach a bin to recognise rubbish from photos. It’s a good way to find out how supervised learning works.",
             "group": "",
             "href": "https://robbew.github.io/slimme_vuilnisbak/en.html"
           },
           {
             "id": "projectfijnstof",
             "title": "Particulate Matter Project",
-            "detail": "Measure air quality and present your research on a poster.",
+            "detail": "How clean is the air at the school gate? Find out for yourself with a particulate matter sensor and defend your results with a poster.",
             "group": "",
             "href": "https://robbew.github.io/projectfijnstof/en.html"
           }
@@ -252,14 +252,14 @@
           {
             "id": "games",
             "title": "Self-learning Games",
-            "detail": "Explore reinforcement learning by playing a game and testing how rewards influence behaviour.",
+            "detail": "Can you teach a computer to play Flappy Bird? Show it how it’s done first. Then it practises on its own with rewards and penalties. That’s called reinforcement learning.",
             "group": "Machine learning",
             "href": "https://robbew.github.io/aiindeklas/zelflerende-games/en.html"
           },
           {
             "id": "slimme_vuilnisbak",
             "title": "Smart Bin",
-            "detail": "Use supervised learning to classify labelled photos and control an Arduino.",
+            "detail": "Plastic or paper? Teach a bin to recognise rubbish from photos. It’s a good way to find out how supervised learning works.",
             "group": "Machine learning",
             "href": "https://robbew.github.io/slimme_vuilnisbak/en.html"
           },

@@ -1,5 +1,4 @@
 ---
-import ClassicGames from "../components/ClassicGames.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import LearningMap from "../components/LearningMap.astro";
@@ -24,8 +23,8 @@ const description = selected?.intro ?? (en
   ? "Find classroom activities for secondary education in computational thinking, STEaM and AI literacy."
   : "Kies lesmateriaal voor het secundair onderwijs rond computationeel denken, STEaM-projecten en AI-geletterdheid.");
 const lead = en
-  ? "Three lines, one map. Pick a stop to see what your pupils do there and what you need in class."
-  : "Drie lijnen op één kaart. Kies een halte en bekijk wat je leerlingen er doen en wat je ervoor nodig hebt.";
+  ? "From a first maze made of blocks to a chat with Nero. These are the lessons I’ve developed for secondary schools. Take whatever you can use!"
+  : "Van een eerste doolhof in blokken tot een gesprek met Nero. Dit is het lesmateriaal dat ik uitwerkte voor het secundair onderwijs. Neem mee wat je kan gebruiken!";
 const absolute = (href: string) => new URL(withBase(href), Astro.site).href;
 const sections = selected ? [selected] : tracks;
 const schema = {
@@ -51,7 +50,6 @@ const schema = {
       {selected && <a slot="actions" href={withBase(hubs[lang])}>{en ? "All pathways" : "Alle leerlijnen"}</a>}
     </PageHero>
     <div class="shell"><LearningMap lang={lang} active={active} /></div>
-    {(active === -1 || active === 2) && <ClassicGames lang={lang} />}
   </main>
 </SiteLayout>
 <style>

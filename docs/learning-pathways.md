@@ -43,7 +43,7 @@ The five project pairs are rendered by `website/src/pages/[pathway]/[topic].astr
 
 ## Games en klassieke talen
 
-The games are linked from the three classics lessons and the pathway overviews. They are separate from AI lessons in `resources.json`. The two English word-game pages explain the Dutch controls. The boards in `website/src/assets/classic-games` are screenshots of sample rounds played in a temporary browser. Keep the example text and alt text in sync with those positions.
+The games are linked from the three classics lessons and from each other, not from the pathway overviews. They are separate from AI lessons in `resources.json`. The two English word-game pages explain the Dutch controls. The boards in `website/src/assets/classic-games` are screenshots of sample rounds played in a temporary browser. Keep the example text and alt text in sync with those positions.
 
 | Game | Source of launch motion and rules | Play |
 | --- | --- | --- |
