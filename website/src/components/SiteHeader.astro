@@ -156,6 +156,8 @@ const languageShortLabel = otherLocale === "en" ? "EN" : "NL";
   .brand {
     display: inline-flex;
     min-width: 0;
+    min-height: 44px;
+    align-items: center;
     color: var(--color-brand);
     font-weight: 900;
     letter-spacing: -0.02em;
@@ -264,10 +266,12 @@ const languageShortLabel = otherLocale === "en" ? "EN" : "NL";
     text-decoration: none;
   }
 
-  .navigation-list a:hover,
   .navigation-list a[aria-current="page"] {
     color: var(--color-brand-dark);
     background: var(--color-brand-soft);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .navigation-list a:hover { color: var(--color-brand-dark); background: var(--color-brand-soft); }
   }
 
   .language-link {

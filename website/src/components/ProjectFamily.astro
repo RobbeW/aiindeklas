@@ -15,7 +15,7 @@ const tracks = catalogue(lang);
   <div class="branches">
     {tracks.map(track => (
       <section>
-        <h3><a href={withBase(track.path)}>{track.title}</a></h3>
+        <h3><a class="touch-link" href={withBase(track.path)}>{track.title}</a></h3>
         <ul>
           {track.items.map(item => (
             <li>{item.href
@@ -31,7 +31,6 @@ const tracks = catalogue(lang);
 <style>
   .family { padding-block: var(--section-space); }
   .root { display: grid; width: min(100%, 30rem); margin: 0 auto; border-radius: var(--radius-card); background: var(--brand-purple); color: var(--card); padding: 1rem; text-decoration: none; text-align: center; }
-  .root:hover { background: var(--brand-purple-dark); }
   .branches { position: relative; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; margin-top: 1.6rem; }
   .branches::before { content: ""; position: absolute; bottom: 100%; left: 50%; height: 1.6rem; border-left: 2px solid var(--border); }
   section { border: 1px solid var(--border); background: var(--color-brand-soft); border-radius: var(--radius-panel); padding: 1rem; }
@@ -39,12 +38,13 @@ const tracks = catalogue(lang);
   ul { display: grid; list-style: none; gap: .55rem; padding: 0; margin: 0; }
   li > * { position: relative; display: block; padding: .7rem .95rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--card); font-weight: 720; text-decoration: none; }
   li span { color: var(--muted); font-weight: 500; border-style: dashed; }
-  li a:hover, li a[aria-current] { border-color: var(--brand-purple); }
+  li a[aria-current] { border-color: var(--brand-purple); }
   li a[aria-current] { background: var(--color-brand-soft); }
   li a[aria-current]::before { content: ""; position: absolute; inset: .6rem auto .6rem 0; width: 3px; background: var(--brand-purple); }
   @media (prefers-reduced-motion:no-preference) {
-    li a { transition: transform var(--motion-fast) var(--ease-standard); }
-    li a:hover { transform: translateY(-1px); }
+    li a { transition: var(--transition-press); }
   }
+  @media (hover: hover) and (pointer: fine) { .root:hover { background: var(--brand-purple-dark); } li a:hover { border-color: var(--brand-purple); } }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { li a:hover { transform: translateY(-1px); } }
   @media (max-width: 56rem) { .branches { grid-template-columns: 1fr; } }
 </style>

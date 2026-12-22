@@ -162,7 +162,7 @@ const text = {
 </script>
 
 <style>
-  .demo { --pos: #b8ffee; --neg: #ffc7d4; --neu: #e2ddea; margin-top: clamp(2.5rem, 6vw, 5rem); scroll-margin-top: 7rem; }
+  .demo { --pos: #b8ffee; --neg: #ffc7d4; --neu: #e2ddea; margin-top: clamp(2.5rem, 6vw, 5rem); scroll-margin-top: 1.5rem; }
   header { max-width: 60ch; margin-bottom: 1.5rem; }
   h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: 1.12; letter-spacing: -.035em; color: var(--color-brand-dark); text-wrap: balance; }
   p { margin: .6rem 0 0; line-height: 1.65; }
@@ -171,6 +171,8 @@ const text = {
   .translation { max-width: 46rem; color: var(--muted); }
   .keep { white-space: nowrap; }
   .word { position: relative; display: inline; min-height: 0; margin: 0 0 0 -.1em; padding: .12em .1em; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; line-height: 1.3; cursor: pointer; }
+  /* The target fills the line; the text does not move. */
+  .word::after { content: ""; position: absolute; inset: -.5em 0; }
   .word:disabled { cursor: inherit; color: inherit; opacity: 1; }
   /* Above the word, so a score never pushes the text along. */
   .word small { position: absolute; left: 0; right: 0; bottom: 100%; font-size: .6em; font-weight: 750; line-height: 1.25; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -202,9 +204,9 @@ const text = {
   .method { max-width: 85ch; margin: 0; font-size: .9rem; }
   @media (prefers-reduced-motion: no-preference) {
     .scale i { transition: transform var(--motion-medium) var(--ease-out); }
-    .choice, .reset { transition: transform var(--motion-fast) var(--ease-standard); }
-    :is(.choice:enabled, .reset):hover { transform: translateY(-1px); }
+    .choice, .reset { transition: var(--transition-press); }
   }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { :is(.choice:enabled, .reset):hover { transform: translateY(-1px); } }
   @media (prefers-reduced-motion: reduce) { .editor { animation-name: site-fade; } }
   @media (min-width: 58rem) {
     .panel { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }

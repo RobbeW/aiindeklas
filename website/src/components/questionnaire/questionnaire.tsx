@@ -46,7 +46,7 @@ export interface QuestionnaireChoiceProps extends Omit<React.InputHTMLAttributes
   onSelect: (value: string) => void;
 }
 export function QuestionnaireChoice({ value, label, description, selected, onSelect, className, ...props }: QuestionnaireChoiceProps) {
-  return <label className={cn("questionnaire-choice", className)}><input {...props} type="radio" value={value} checked={selected} onChange={() => onSelect(value)} /><span className="questionnaire-choice__body"><strong>{label}</strong><span>{description}</span><span className="questionnaire-choice__check" aria-hidden="true">✓</span></span></label>;
+  return <label className={cn("questionnaire-choice", className)}><input {...props} type="radio" value={value} checked={selected} onChange={() => undefined} onClick={() => onSelect(value)} /><span className="questionnaire-choice__body"><strong>{label}</strong><span>{description}</span><span className="questionnaire-choice__check" aria-hidden="true">✓</span></span></label>;
 }
 
 export function QuestionnaireProgress({ step, total, className }: { step: number; total: number; className?: string }) {

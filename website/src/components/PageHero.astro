@@ -12,12 +12,15 @@ import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 const { title, lead, tone = "light", compact = false, image = null, titleBreakAfter } = Astro.props;
 const breakIndex = titleBreakAfter ? title.indexOf(titleBreakAfter) + titleBreakAfter.length : -1;
+// The longest word sets the largest size that still fits the line on a phone ("Verkoopsvoorwaarden").
+const words = breakIndex > 0 ? `${title.slice(0, breakIndex)} ${title.slice(breakIndex)}` : title;
+const longest = Math.max(...words.split(/[\s-]+/).map((word) => word.length));
 ---
 
 <section class:list={["page-hero", `page-hero--${tone}`, { "page-hero--compact": compact }]} aria-labelledby="page-title">
   <div class="shell page-hero-grid">
     <div>
-      <h1 id="page-title">{breakIndex > 0 ? <>{title.slice(0, breakIndex)}<wbr />{title.slice(breakIndex)}</> : title}</h1>
+      <h1 id="page-title" style={`--longest:${longest}`}>{breakIndex > 0 ? <>{title.slice(0, breakIndex)}<wbr />{title.slice(breakIndex)}</> : title}</h1>
       {lead && <p class="lead">{lead}</p>}
       <div class="hero-actions"><slot name="actions" /></div>
     </div>
@@ -36,14 +39,14 @@ const breakIndex = titleBreakAfter ? title.indexOf(titleBreakAfter) + titleBreak
 
   .page-hero--compact { padding-block: clamp(2.75rem, 6vw, 4.5rem); }
   .page-hero--compact.page-hero--light { border-bottom: 1px solid var(--color-line); background: var(--color-background); }
-  .page-hero--compact h1 { max-width: 24ch; font-size: clamp(2.35rem, 6vw, 4.25rem); line-height: 1; }
+  .page-hero--compact h1 { --size: clamp(2.35rem, 6vw, 4.25rem); max-width: 24ch; line-height: 1; }
   .page-hero--compact .lead { font-size: 1.12rem; margin-top: 1rem; }
 
   .page-hero--brand {
     position: relative;
     color: var(--color-on-brand);
     background:
-      radial-gradient(circle at 90% 15%, color-mix(in srgb, var(--brand-aqua) 28%, transparent), transparent 28rem),
+      radial-gradient(circle at 90% 15%, color-mix(in srgb, var(--brand-accent) 14%, transparent), transparent 28rem),
       linear-gradient(140deg, var(--color-brand-dark), var(--color-brand) 62%, color-mix(in srgb, var(--brand-purple) 88%, var(--card)));
   }
 
@@ -57,13 +60,15 @@ const breakIndex = titleBreakAfter ? title.indexOf(titleBreakAfter) + titleBreak
   .page-hero-grid > * { min-width: 0; }
 
   h1 {
+    --size: var(--font-size-hero);
     max-width: 13ch;
     overflow-wrap: break-word;
     word-break: normal;
     hyphens: auto;
     margin: 0;
     color: inherit;
-    font-size: var(--font-size-hero);
+    /* A bold letter takes about .58 em. */
+    font-size: min(var(--size), calc((100vw - 2 * var(--page-gutter)) / (var(--longest) * .58)));
     font-weight: 950;
     letter-spacing: -0.052em;
     line-height: 0.95;

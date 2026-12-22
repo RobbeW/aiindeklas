@@ -36,7 +36,7 @@ const schema = {
     <article class="shell">
       <header>
         <div>
-          <a class="trail" href={withBase(aiPath(lang)) + "#emperors"}>{en ? "Classics" : "Klassieke talen"}</a>
+          <a class="trail touch-link" href={withBase(aiPath(lang)) + "#emperors"}>{en ? "Classics" : "Klassieke talen"}</a>
           <h1>{game.title}</h1>
           <p class="lead">{game.intro}</p>
           <div class="actions">
@@ -53,14 +53,14 @@ const schema = {
         <aside>
           <h2>{game.heading}</h2>
           <p>{game.example}</p>
-          {id !== "rota" && <a href={withBase("/onderwijs/latijnse-wordle")} hreflang="nl-BE">{en ? "Read about Wordle in class (Dutch)" : "Lees over Wordle in de klas"}</a>}
+          {id !== "rota" && <a class="touch-link" href={withBase("/onderwijs/latijnse-wordle")} hreflang="nl-BE">{en ? "Read about Wordle in class (Dutch)" : "Lees over Wordle in de klas"}</a>}
         </aside>
         <div>
           <h2>{en ? "How to play" : "Zo speel je"}</h2>
           <ol>
             {game.steps.map(([title,text],i) => <li><span aria-hidden="true">0{i+1}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}
           </ol>
-          <a class="source" href={repo}>{en ? "View the source on GitHub" : "Bekijk de broncode op GitHub"}</a>
+          <a class="source touch-link" href={repo}>{en ? "View the source on GitHub" : "Bekijk de broncode op GitHub"}</a>
         </div>
       </section>
     </article>
@@ -85,13 +85,14 @@ const schema = {
   .content-button--secondary { color: var(--color-brand); border-color: currentColor; }
   small,.source { color: var(--muted); font-size: .94rem; }
   .board { border-radius: var(--radius-card); background: var(--color-brand-soft); padding: clamp(1.1rem,2.5vw,2rem) clamp(.75rem,2vw,1.6rem); display: grid; place-items: center; }
-  #rules { align-items: start; grid-template-columns: minmax(0,.8fr) minmax(0,1.25fr); scroll-margin-top: 7rem; }
+  #rules { align-items: start; grid-template-columns: minmax(0,.8fr) minmax(0,1.25fr); scroll-margin-top: 1.5rem; }
   aside { padding: clamp(1.4rem,3vw,2.4rem); background: var(--color-brand-soft); border-radius: var(--radius-card); }
-  aside a { display: inline-block; margin-top: 1rem; }
+  aside a { margin-top: .6rem; }
   ol { margin: 0; padding: 0; list-style: none; }
   li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; padding: 1.4rem 0; }
   li span { color: var(--color-brand); font-size: 1.2rem; font-weight: 750; line-height: 1.2; }
   li+li,.classics { border-top: 1px solid var(--border); }
+  .classics a { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; }
   .classics { padding-block: 1.6rem; gap: 1.25rem; }
   @media(max-width: 52rem) { header,#rules { grid-template-columns: minmax(0,1fr); } }
   @media(max-width: 24rem) { .content-button { flex: 1 1 100%; } }

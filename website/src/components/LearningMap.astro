@@ -21,11 +21,11 @@ const middle = (group: string) => {
   <div class="board">
     <div class="map">
       <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true" fill="none">
-        {routes.map((paths, i) => paths.map(d => <path class={`line-${i}`} d={d} />))}
+        {routes.map((paths, i) => paths.map(d => <><path class={`line-${i}`} d={d} />{i === 1 && <path class="core" d={d} />}</>))}
       </svg>
       <span class="train" aria-hidden="true"></span>
       {lines.map((line, i) => <div class={`line line-${i}`}>
-        <h3><a href={withBase(line.path)} aria-current={i === active ? "page" : undefined}>{line.title}</a></h3>
+        <h3><a class="touch-link" href={withBase(line.path)} aria-current={i === active ? "page" : undefined}>{line.title}</a></h3>
         <p class="about">{line.intro}</p>
         <ol>
           {line.stops.map((stop, n) => <li class:list={[{ planned: !stop.href, transfer: stop.also.length, twin: stop.also.length && i === 2 }]} data-x={stop.at[0]} data-y={stop.at[1]}
@@ -118,7 +118,7 @@ const middle = (group: string) => {
 </script>
 
 <style>
-  .learning-map { --line-0: color-mix(in srgb, var(--brand-purple) 48%, var(--card)); --line-1: var(--brand-aqua); --line-2: var(--brand-white, var(--card)); scroll-margin-top: 6rem; margin-block: clamp(2rem, 4vw, 3.5rem); }
+  .learning-map { --line-0: color-mix(in srgb, var(--brand-purple) 60%, var(--card)); --line-1: color-mix(in srgb, var(--brand-purple) 28%, var(--card)); --line-2: var(--brand-accent); scroll-margin-top: .5rem; margin-block: clamp(2rem, 4vw, 3.5rem); }
   .line-0 { --line: var(--line-0); } .line-1 { --line: var(--line-1); } .line-2 { --line: var(--line-2); }
   h2 { margin: 0 0 1.25rem; font-size: clamp(1.6rem, 3vw, 2.35rem); letter-spacing: -.04em; line-height: 1.1; color: var(--color-brand-dark); }
   .learning-map:not(.ready) :is(.stop, .panel, svg, .train, .zone) { display: none; }
@@ -143,17 +143,18 @@ const middle = (group: string) => {
   dt { color: var(--muted); font-size: .9rem; }
   dd { margin: .15rem 0 0; font-weight: 650; line-height: 1.45; }
   article .content-button { margin-top: 1.2rem; min-height: 48px; border-radius: var(--radius-pill); }
-  li > article { margin-bottom: .8rem; scroll-margin-top: 9.5rem; }
+  li > article { margin-bottom: .8rem; scroll-margin-top: 4rem; }
   .ready li:not(.current) > article { display: none; }
 
   @media (max-width: 61.99rem) {
     .ready :is(svg, .train, .zone, .panel) { display: none; }
-    .ready li { position: relative; scroll-margin-top: 6rem; }
+    .ready li { position: relative; scroll-margin-top: .5rem; }
     /* The line runs behind the stops, from the first circle to the last. */
     .ready li::before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 6px; background: var(--line); }
+    .ready .line-1 li::before { background: linear-gradient(90deg, var(--line) 2px, var(--ink) 2px 4px, var(--line) 4px); }
     .ready li:first-child::before { top: 24px; }
     .ready li:last-child::before { bottom: auto; height: 24px; }
-    .ready li > article { margin-left: 2.3rem; animation: site-rise 260ms var(--ease-out); }
+    .ready li > article { margin-left: 2.3rem; animation: site-fade var(--motion-fast) var(--ease-out); }
   }
   @media (min-width: 62rem) {
     .ready .map { position: relative; container-type: inline-size; aspect-ratio: 1180 / 392; }
@@ -162,12 +163,14 @@ const middle = (group: string) => {
     .ready h3 { position: absolute; left: 4.6cqw; font-size: 1.7cqw; }
     .ready .line-0 h3 { top: 1.8cqw; } .ready .line-1 h3 { top: 12.6cqw; } .ready .line-2 h3 { top: 27cqw; }
     svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    /* The second line is a double track, so the lines differ in more than their tint. */
     path { stroke: var(--line); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; animation: site-fade 520ms var(--ease-out) both; }
-    .ready .stop { position: absolute; left: calc(var(--x) * 1cqw); top: calc(var(--y) * 1cqw); width: 44px; min-height: 44px; margin: -22px; justify-content: center; animation: stop-in 260ms calc(120ms + var(--n) * 60ms) var(--ease-out) both; }
+    path.core { stroke: var(--ink); stroke-width: 3; }
+    .ready .stop { position: absolute; left: calc(var(--x) * 1cqw); top: calc(var(--y) * 1cqw); width: 44px; min-height: 44px; margin: -22px; justify-content: center; animation: stop-in var(--motion-medium) calc(var(--n) * var(--motion-stagger)) var(--ease-out) both; }
     .ready .stop span { position: absolute; left: 50%; top: 100%; translate: -50% -2px; width: max-content; font-size: max(.8rem, 1.3cqw); line-height: 1.2; }
     .ready .stop.above span { top: auto; bottom: 100%; translate: -50% 0; }
     .ready .stop.right span { left: 100%; top: 50%; translate: 0 -50%; }
-    .ready .stop:hover span { text-decoration: underline; text-underline-offset: .2em; }
+    @media (hover: hover) and (pointer: fine) { .ready .stop:hover span { text-decoration: underline; text-underline-offset: .2em; } }
     .ready .transfer .stop i { width: 32px; height: 32px; border-color: var(--line-1); outline: 4px solid var(--line-2); }
     .ready .lit .stop i { background: var(--line); box-shadow: none; }
     .train { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border: 3px solid var(--line-0); border-radius: 50%; pointer-events: none; opacity: 0; }
@@ -176,18 +179,18 @@ const middle = (group: string) => {
     .zone { position: absolute; left: calc(var(--x) * 1cqw); top: calc(28.14cqw + 22px + max(1rem, 1.6cqw)); translate: -50% 0; line-height: 1.2; color: var(--color-on-dark-muted); font-size: max(.75rem, 1.1cqw); }
     .panel { margin-top: 1.2rem; padding: clamp(1.1rem, 1.9vw, 1.6rem) clamp(1.2rem, 2.2vw, 1.9rem); border-radius: var(--radius-card); background: var(--card); color: var(--ink); }
     .card { min-height: 15.75rem; }
-    .card article { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 4rem); align-content: start; padding: 0; scroll-margin-top: calc(12rem + 36vw); animation: site-rise 260ms var(--ease-out); }
+    .card article { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 4rem); align-content: start; padding: 0; scroll-margin-top: calc(6.5rem + 36vw); animation: site-fade var(--motion-fast) var(--ease-out); }
     .card article > * { grid-column: 1; justify-self: start; }
     .card article > dl { grid-column: 2; grid-row: 1 / span 6; align-content: start; margin: 0; padding-left: clamp(1.2rem, 2.5vw, 2rem); border-left: 1px solid var(--border); }
     .ride { display: flex; gap: .6rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
     .ride button { font-weight: 700; }
     .ride button:disabled { border-color: var(--border); color: var(--muted); cursor: default; }
   }
-  @keyframes stop-in { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+  @keyframes stop-in { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: no-preference) {
     .train { transition: transform 360ms var(--ease-standard); }
-    .ride button { transition: transform var(--motion-fast) var(--ease-standard); }
-    .ride button:enabled:hover { transform: translateY(-1px); }
+    .ride button { transition: var(--transition-press); }
   }
-  @media (prefers-reduced-motion: reduce) { .ready .stop, .card article, .ready li > article { animation-name: site-fade; } }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .ride button:enabled:hover { transform: translateY(-1px); } }
+  @media (prefers-reduced-motion: reduce) { .ready .stop { animation-name: site-fade; } }
 </style>

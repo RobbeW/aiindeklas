@@ -144,13 +144,12 @@ const wrong = t("Dat is het nog niet. Kijk naar de kleuren en probeer opnieuw.",
   .tile[data-state] .blank { animation: turn-away 130ms var(--turn) ease-in both; }
   .tile[data-state] .face { animation: turn-in 190ms calc(var(--turn) + 130ms) var(--ease-out) both; }
   .won .yours .tile { animation: hop 420ms calc(760ms + var(--i) * 70ms) var(--ease-standard); }
-  @keyframes letter-in { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+  @keyframes letter-in { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
   @keyframes turn-away { from { transform: perspective(500px) rotateX(0); } 99% { opacity: 1; } to { opacity: 0; transform: perspective(500px) rotateX(-90deg); } }
   @keyframes turn-in { from { opacity: 0; transform: perspective(500px) rotateX(90deg); } 1% { opacity: 1; } to { opacity: 1; transform: none; } }
   @keyframes hop { 40% { transform: translateY(-9px); } }
   @keyframes tile-fade { from { opacity: 0; } to { opacity: 1; } }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    button { transition: transform var(--motion-fast) var(--ease-standard); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     button:hover { transform: translateY(-1px); }
   }
   @media (prefers-reduced-motion: reduce) {

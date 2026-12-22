@@ -99,7 +99,7 @@ try {
   if (gateway.h1 !== "Onderwijs" || gateway.eyebrow !== "Onderwijs" || gateway.lead !== approvedIntro || gateway.meta !== approvedIntro || !gateway.compact) problems.push("gateway header or metadata failed");
   if (gateway.themes !== 5 || !gateway.themeBaseCorrect || gateway.cards !== 6 || !gateway.oneLinkPerCard || gateway.archiveHref !== `${base}onderwijs/archief` || gateway.heading !== "6 recente artikels") problems.push("gateway curation or links failed");
   if (!gateway.focusEvidence.visible || !gateway.overflow || !gatewayMobile.overflow || gatewayMobile.imageRatio !== "16 / 9") problems.push("gateway focus or responsive layout failed");
-  if (archive.h1 !== "Onderwijsarchief" || archive.cards !== 78 || !archive.oneLinkPerCard || archive.heading !== "78 alle artikels" || !archive.firstHref?.startsWith(`${base}onderwijs/`) || !archive.overflow) problems.push("complete archive failed");
+  if (archive.h1 !== "Onderwijsarchief" || archive.cards !== 78 || !archive.oneLinkPerCard || archive.heading !== "78 artikels" || !archive.firstHref?.startsWith(`${base}onderwijs/`) || !archive.overflow) problems.push("complete archive failed");
   if (article.h1 !== "Project Fijnstof" || article.eyebrow !== "Onderwijs" || !article.compact || article.leadCount !== 0 || !article.meta?.includes("HM330X-fijnstofsensor") || !article.og?.includes("HM330X-fijnstofsensor") || !article.overflow) problems.push("article editorial header or metadata failed");
   console.log(JSON.stringify({ base, gateway, gatewayMobile, archive, article, passed: !problems.length, problems }, null, 2));
   if (problems.length) process.exitCode = 1;

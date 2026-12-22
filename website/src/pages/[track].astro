@@ -47,12 +47,12 @@ const schema = {
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll("<", "\\u003c")} />
   <main id="main-content" tabindex="-1">
     <PageHero title={title} lead={selected ? description : lead} compact>
-      {selected && <a slot="actions" href={withBase(hubs[lang])}>{en ? "All pathways" : "Alle leerlijnen"}</a>}
+      {selected && <a slot="actions" class="touch-link" href={withBase(hubs[lang])}>{en ? "All pathways" : "Alle leerlijnen"}</a>}
     </PageHero>
     <div class="shell"><LearningMap lang={lang} active={active} /></div>
   </main>
 </SiteLayout>
 <style>
   a { color: var(--color-brand-dark); font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-  a:hover { color: var(--color-brand); }
+  @media (hover: hover) and (pointer: fine) { a:hover { color: var(--color-brand); } }
 </style>

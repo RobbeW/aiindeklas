@@ -1,7 +1,7 @@
 :root {
   --brand-purple: #5200FF;
   --brand-purple-dark: #3700B3;
-  --brand-aqua: #3DFFD0;
+  --brand-accent: #FFFFFF;
   --bg: #F8F7F3;
   --card: #FFFFFF;
   --ink: #160033;
@@ -10,7 +10,7 @@
 
   --color-brand: var(--brand-purple);
   --color-brand-dark: var(--brand-purple-dark);
-  --color-accent: var(--brand-aqua);
+  --color-accent: var(--brand-accent);
   --color-ink: var(--ink);
   --color-text: var(--ink);
   --color-muted: var(--muted);
@@ -51,8 +51,17 @@
   --motion-fast: 150ms;
   --motion-medium: 260ms;
   --motion-slow: 520ms;
+  --motion-exit: 150ms;
+  --motion-stagger: 40ms;
+  --motion-feedback-delay: 300ms;
+  --motion-feedback-min: 500ms;
+  --motion-press-scale: 0.97;
+  --motion-press-scale-icon: 0.95;
+  --motion-distance: 8px;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Hover lift and press of everything pressable. */
+  --transition-press: transform var(--motion-fast) var(--ease-standard), scale var(--motion-fast) var(--ease-out);
   /* shadcn-compatible semantic aliases mapped to the established brand palette */
   --background: var(--bg); --foreground: var(--ink); --primary: var(--brand-purple);
   --primary-foreground: var(--card); --secondary: var(--color-brand-soft);

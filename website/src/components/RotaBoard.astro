@@ -182,15 +182,17 @@ const text = {
   .method { margin: 0; max-width: 46ch; color: var(--muted); font-size: .88rem; line-height: 1.5; text-align: center; text-wrap: pretty; }
 
   :global(html:is(.site-launching, .site-launch-pending)) .rota-board * { animation-play-state: paused; }
-  @keyframes piece-in { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
-  @keyframes target-in { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+  @keyframes piece-in { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+  @keyframes target-in { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
   @keyframes line-in { from { opacity: 0; transform: rotate(var(--angle)) scaleY(0); } to { opacity: 1; transform: rotate(var(--angle)) scaleY(1); } }
   @keyframes rota-fade { from { opacity: 0; } to { opacity: 1; } }
   @media (prefers-reduced-motion: no-preference) {
     .ready .piece { transition: transform 360ms var(--ease-standard); }
-    .again { transition: transform var(--motion-fast) var(--ease-standard); }
-    .again:hover { transform: translateY(-1px); }
+    .again { transition: var(--transition-press); }
     [data-point]::before { transition: transform var(--motion-fast) var(--ease-standard); }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .again:hover { transform: translateY(-1px); }
     .playable:hover::before { transform: scale(1.25); }
   }
   @media (prefers-reduced-motion: reduce) {

@@ -59,6 +59,7 @@ export function setupSession(gate: HTMLElement) {
     if (form.getAttribute("aria-busy") === "true") return;
     form.setAttribute("aria-busy","true");
     message.hidden = true;
+    input.removeAttribute("aria-invalid");
     submit.disabled = true;
     // Deriving the key takes a moment on a phone.
     submit.textContent = en ? "Opening …" : "Even openen …";
@@ -92,6 +93,7 @@ export function setupSession(gate: HTMLElement) {
       forget();
       if (saved && payload) return;
       if (error instanceof DOMException && error.name === "OperationError") {
+        input.setAttribute("aria-invalid", "true");
         fail(en ? "That code is incorrect. Try again." : "Die toegangscode klopt niet. Probeer het nog eens.");
       } else {
         fail(en ? "Could not load the materials. Please try again." : "Het materiaal kon niet geladen worden. Probeer het opnieuw.");

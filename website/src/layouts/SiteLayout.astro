@@ -60,6 +60,9 @@ const showLaunch = !!launchGame || !!launchTopic || sourceHome || canonicalPath 
   modifiedAt={modifiedAt}
 >
   <slot name="head" slot="head" />
+  <!-- Inline, so the opt-in exists before the first paint. In the stylesheet Chrome could miss it: the page transition
+       was skipped and an uncaught "opt-in disabled" error logged. -->
+  <style is:inline slot="head">@view-transition{navigation:auto}</style>
   <!-- A classic script in <head>, so the listener exists before the first paint fires `pagereveal`
        (a deferred module script can miss it). While the native page transition plays, the page's own entry
        animation stands down; if the browser skips the transition, the entry animation runs instead and the

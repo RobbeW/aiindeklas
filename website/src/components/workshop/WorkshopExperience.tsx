@@ -185,43 +185,21 @@ export default function WorkshopExperience({ data, contactHref }: Props) {
   const [selected, setSelected] = React.useState<Offer | null>(null);
   const [detailOpen, setDetailOpen] = React.useState(false);
   const [detailTrigger, setDetailTrigger] = React.useState<HTMLButtonElement | null>(null);
-  const [motion, setMotion] = React.useState<{ phase: 'loading' | 'reveal'; label: string; shape: 'question' | 'results' } | null>(null);
   const [screenVersion, setScreenVersion] = React.useState(0);
   const screen = React.useRef<HTMLDivElement>(null);
-  const activeMotion = React.useRef(false);
-  const pendingMotion = React.useRef<(() => void) | undefined>(undefined);
-  const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const keyboardPick = React.useRef(false);
 
-  React.useEffect(() => () => { clearTimeout(timer.current); pendingMotion.current = undefined; activeMotion.current = false; }, []);
   React.useLayoutEffect(() => {
     if (!screenVersion) return;
     const title = screen.current?.querySelector<HTMLElement>('legend, [data-screen-title]');
     if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
   }, [screenVersion]);
 
-  const changeScreen = (action: () => void, label: string, shape: 'question' | 'results') => {
-    const begin = () => {
-      action();
-      setScreenVersion(version => version + 1);
-      if (document.hidden) return;
-      activeMotion.current = true;
-      setMotion({ phase: 'loading', label, shape });
-      timer.current = setTimeout(() => {
-        setMotion({ phase: 'reveal', label, shape });
-        timer.current = setTimeout(() => {
-          activeMotion.current = false;
-          const next = pendingMotion.current;
-          pendingMotion.current = undefined;
-          setMotion(null);
-          next?.();
-        }, 260);
-      }, 450);
-    };
-    if (activeMotion.current) pendingMotion.current = begin;
-    else begin();
+  // Every question and result is already in the page, so a change shows at once: no loader, nothing to wait for.
+  const changeScreen = (action: () => void) => {
+    action();
+    setScreenVersion((version) => version + 1);
   };
-  const showQuestion = (action: () => void) => changeScreen(action, 'De vraag laden…', 'question');
-  const showResults = (action: () => void, label = 'De aanbevelingen laden…') => changeScreen(action, label, 'results');
 
   const enabledQuestions = (state: Answers) => data.questions.filter((question) => !question.conditionalNeed || state.need === question.conditionalNeed);
   const effectiveAnswers = (state: Answers) => state.need === "vakspecifiek" ? state : Object.fromEntries(Object.entries(state).filter(([key]) => key !== "subject"));
@@ -244,18 +222,25 @@ export default function WorkshopExperience({ data, contactHref }: Props) {
   };
   const finish = (state: Answers) => {
     const offers = rankWorkshopOffers({ offers: data.offers, relatedFor: (offer: Offer) => offer.related }, effectiveAnswers(state), data.ranking) as Offer[];
-    showResults(() => setResults(offers));
+    changeScreen(() => setResults(offers));
   };
   const advance = (questionId: string, state: Answers) => {
     const enabled = enabledQuestions(state);
     const current = enabled.findIndex((question) => question.id === questionId);
-    if (current < enabled.length - 1) showQuestion(() => setActiveStep(current + 1));
+    if (current < enabled.length - 1) changeScreen(() => setActiveStep(current + 1));
     else finish(state);
   };
   const choose = (questionId: string, value: string) => {
     const nextAnswers = effectiveAnswers({ ...answers, [questionId]: value });
     setAnswers(nextAnswers);
-    advance(questionId, nextAnswers);
+    // Arrow keys and Space only select, so every option can be reached; Enter or "Volgende" continues.
+    if (!keyboardPick.current) advance(questionId, nextAnswers);
+  };
+  const onChoiceKey = (event: React.KeyboardEvent) => {
+    keyboardPick.current = event.key === " " || event.key.startsWith("Arrow");
+    if (event.key !== "Enter" || !(event.target instanceof HTMLInputElement)) return;
+    event.preventDefault();
+    choose(event.target.name, event.target.value);
   };
   const openDetail = (offer: Offer, trigger: HTMLButtonElement) => {
     setSelected(offer);
@@ -270,16 +255,12 @@ export default function WorkshopExperience({ data, contactHref }: Props) {
     <Card className="workshop-onboarding">
       <CardHeader>
         <CardTitle>Vind een passende keynote of workshop</CardTitle>
-        <CardDescription>Je antwoorden blijven bewaard wanneer je teruggaat.</CardDescription>
+        <CardDescription>Klik op een antwoord om verder te gaan. Je antwoorden blijven bewaard wanneer je teruggaat.</CardDescription>
       </CardHeader>
       <CardContent>
-        <div ref={screen} className="interactive-screen" data-motion={motion?.phase}>
-        <p role="status" className="visually-hidden">{motion?.phase === 'loading' ? motion.label : ''}</p>
-        {motion?.phase === 'loading' && <div className="interactive-loader" data-shape={motion.shape} aria-hidden="true">
-          <p className="interactive-loader__status"><span className="interactive-loader__dots"><i /><i /><i /></span>{motion.label}</p>
-          <span className="interactive-loader__placeholder" /><span className="interactive-loader__placeholder" /><span className="interactive-loader__placeholder" />
-        </div>}
-        <div className="interactive-screen__content" aria-busy={motion?.phase === 'loading' || undefined}>
+        {/* The second click of a double-click would land on the next screen: ignore it. */}
+        <div ref={screen} className="interactive-screen" onClickCapture={(event) => { if (event.detail > 1) { event.preventDefault(); event.stopPropagation(); } }}>
+        <div key={screenVersion} className="interactive-screen__content" data-changed={screenVersion > 0 || undefined}>
         {results === null ? <Questionnaire
           questions={questionModels}
           activeStep={activeStep}
@@ -290,7 +271,7 @@ export default function WorkshopExperience({ data, contactHref }: Props) {
           const options = data.questions.find((item) => item.id === question.id)?.options ?? [];
           return <>
             <QuestionnaireProgress step={step} total={total} />
-            <div className="questionnaire-choices">{options.map((option) => <QuestionnaireChoice
+            <div className="questionnaire-choices" onKeyDown={onChoiceKey} onPointerDown={() => { keyboardPick.current = false; }}>{options.map((option) => <QuestionnaireChoice
               key={option.id}
               name={question.id}
               value={option.id}
@@ -300,7 +281,7 @@ export default function WorkshopExperience({ data, contactHref }: Props) {
               onSelect={(value) => choose(question.id, value)}
             />)}</div>
             <QuestionnaireActions>
-              {step > 1 ? <QuestionnairePrevious onClick={() => showQuestion(previous)} /> : null}
+              {step > 1 ? <QuestionnairePrevious onClick={() => changeScreen(previous)} /> : null}
               {answer ? <QuestionnaireNext onClick={() => advance(question.id, effectiveAnswers(answers))} /> : null}
             </QuestionnaireActions>
           </>;
@@ -317,8 +298,8 @@ export default function WorkshopExperience({ data, contactHref }: Props) {
             <a className={buttonVariants()} href={contactLink(null, answers)}>Bespreek je vraag</a>
           </div>}
           <div className="workshop-actions">
-            <Button variant="ghost" onClick={() => showQuestion(() => { setResults(null); setActiveStep(Math.max(0, enabledQuestions(answers).length - 1)); })}>Pas keuzes aan</Button>
-            <Button variant="outline" onClick={() => showResults(() => setCatalogueMode(true), 'Het volledige aanbod laden…')}>Bekijk het volledige aanbod</Button>
+            <Button variant="ghost" onClick={() => changeScreen(() => { setResults(null); setActiveStep(Math.max(0, enabledQuestions(answers).length - 1)); })}>Pas keuzes aan</Button>
+            <Button variant="outline" onClick={() => changeScreen(() => setCatalogueMode(true))}>Bekijk het volledige aanbod</Button>
           </div>
         </section> : <section data-catalogue-mode>
           <h3 tabIndex={-1} data-screen-title>Volledig aanbod</h3>
@@ -329,7 +310,7 @@ export default function WorkshopExperience({ data, contactHref }: Props) {
             labels={data}
             onOpen={(trigger) => openDetail(offer, trigger)}
           />)}</div>
-          <Button variant="ghost" onClick={() => showResults(() => setCatalogueMode(false))}>Terug naar mijn aanbevelingen</Button>
+          <Button variant="ghost" onClick={() => changeScreen(() => setCatalogueMode(false))}>Terug naar mijn aanbevelingen</Button>
         </section>}
         </div>
         </div>

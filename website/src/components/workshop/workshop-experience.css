@@ -18,6 +18,8 @@
 .workshop-empty { display: grid; justify-items: start; gap: .75rem; margin-block: 1rem; }
 .workshop-empty p { margin: 0; }
 .workshop-detail { display: grid; gap: 1rem; }
+/* Receives focus when the dialog opens but is no control; its buttons keep the shared ring. */
+.workshop-detail:focus-visible { outline: none; }
 .workshop-detail > .workshop-media { border-radius: var(--radius-card); }
 .workshop-detail__prose :first-child { margin-top: 0; }
 .workshop-detail__prose :last-child { margin-bottom: 0; }

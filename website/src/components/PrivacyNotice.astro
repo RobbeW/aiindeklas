@@ -25,9 +25,17 @@ const english = lang === "en";
     if (!notice) return;
     const dismiss = notice.querySelector("[data-privacy-dismiss]");
     let opener = null;
+    // The notice covers the bottom of the page: keep that room free, so focus never lands behind it.
+    const reserve = () => {
+      const height = notice.hidden ? 0 : notice.offsetHeight;
+      document.documentElement.style.scrollPaddingBottom = height ? height + 12 + "px" : "";
+      document.body.style.paddingBottom = height ? height + "px" : "";
+    };
+    new ResizeObserver(reserve).observe(notice);
     const setHidden = (hidden) => {
       notice.hidden = hidden;
       notice.inert = hidden;
+      reserve();
       document.querySelectorAll("[data-privacy-open]").forEach((control) => control.setAttribute("aria-expanded", String(!hidden)));
       if (!hidden && opener) dismiss?.focus({ preventScroll: true });
       if (hidden && opener) { opener.focus({ preventScroll: true }); opener = null; }
@@ -74,11 +82,11 @@ const english = lang === "en";
     cursor: pointer;
   }
   .privacy-notice__dismiss:focus-visible { outline: 3px solid var(--color-focus-dark); outline-offset: 3px; }
-  .privacy-notice { opacity: 1; transform: none; transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), display 180ms allow-discrete; }
+  .privacy-notice { opacity: 1; transform: none; transition: opacity var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out), display var(--motion-fast) allow-discrete; }
   .privacy-notice[hidden] { opacity: 0; transform: translateY(8px); pointer-events: none; }
   @starting-style { .privacy-notice:not([hidden]) { opacity: 0; transform: translateY(8px); } }
   @media (prefers-reduced-motion: reduce) {
-    .privacy-notice, .privacy-notice[hidden] { transform: none; transition: opacity 180ms var(--ease-out), display 180ms allow-discrete !important; }
+    .privacy-notice, .privacy-notice[hidden] { transform: none; transition: opacity var(--motion-fast) var(--ease-out), display var(--motion-fast) allow-discrete !important; }
     @starting-style { .privacy-notice:not([hidden]) { transform: none; } }
   }
   .privacy-notice__inner {
@@ -90,6 +98,11 @@ const english = lang === "en";
     padding-block: 1rem;
   }
   .privacy-notice__inner > div { max-width: 65rem; }
+  @media (max-width: 52rem), (max-height: 32rem) {
+    .privacy-notice__inner { gap: .6rem 1.25rem; padding-block: .75rem; }
+    .privacy-notice p { font-size: .9rem; line-height: 1.4; }
+    .privacy-notice h2 { font-size: 1rem; margin-bottom: .15rem; }
+  }
   h2 { margin: 0 0 0.35rem; color: var(--color-ink); font-size: 1.1rem; }
   p { margin: 0; color: var(--color-muted); }
 </style>
