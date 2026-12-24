@@ -3,7 +3,7 @@
 import { catalogue, type Language, type Resource } from "./tracks.ts";
 
 type Text = readonly [nl: string, en: string];
-type Stop = { needs?: Text; skills?: Text; at: readonly [x: number, y: number]; label?: "above" | "right" };
+type Stop = { needs?: Text; skills?: Text; at: readonly [x: number, y: number]; label?: "above" };
 
 const browser: Text = ["Enkel een browser", "Just a browser"];
 const colab: Text = ["Een browser en Google Colab", "A browser and Google Colab"];
@@ -12,11 +12,12 @@ const webcam: Text = ["Google Colab en een webcam", "Google Colab and a webcam"]
 /** Coordinates in the 1180 × 392 drawing below. */
 export const stops: Record<string, Stop> = {
   Blockly: { at: [70, 92], needs: browser, skills: ["Sequentie, selectie en herhaling", "Sequence, selection and repetition"] },
-  arduino: { at: [270, 92] },
-  jsindeklas: { at: [470, 92], needs: browser, skills: ["Code schrijven, uitvoeren en bijsturen", "Writing, running and correcting code"] },
-  delphi: { at: [690, 92], needs: ["Enkel een browser, zonder account", "Just a browser, no account"], skills: ["Variabelen, voorwaarden en lussen in Python", "Variables, conditions and loops in Python"] },
-  dodona: { at: [910, 92], needs: ["Een browser en Dodona", "A browser and Dodona"], skills: ["Python oefenen met opvolging door de leerkracht", "Practising Python while the teacher follows progress"] },
-  htmlindeklas: { at: [690, 34], label: "right", needs: ["Enkel een browser, zonder account", "Just a browser, no account"], skills: ["Webpagina’s structureren met tekst, lijsten en media", "Structuring web pages with text, lists and media"] },
+  arduino: { at: [240, 92] },
+  jsindeklas: { at: [410, 92], needs: browser, skills: ["Code schrijven, uitvoeren en bijsturen", "Writing, running and correcting code"] },
+  htmlindeklas: { at: [580, 92], needs: ["Enkel een browser, zonder account", "Just a browser, no account"], skills: ["Webpagina’s structureren met tekst, lijsten en media", "Structuring web pages with text, lists and media"] },
+  gamesindeklas: { at: [750, 92] },
+  delphi: { at: [920, 92], needs: ["Enkel een browser, zonder account", "Just a browser, no account"], skills: ["Variabelen, voorwaarden en lussen in Python", "Variables, conditions and loops in Python"] },
+  dodona: { at: [1090, 92], needs: ["Een browser en Dodona", "A browser and Dodona"], skills: ["Python oefenen met opvolging door de leerkracht", "Practising Python while the teacher follows progress"] },
   smartplants: { at: [70, 212], needs: ["Arduino Uno, bodemvochtsensor en een plant", "Arduino Uno, a soil moisture sensor and a plant"], skills: ["Een sensor kalibreren en meetdata verzamelen", "Calibrating a sensor and collecting data"] },
   robothand: { at: [230, 212], needs: ["Arduino, flexsensoren en vijf servomotoren", "Arduino, flex sensors and five servo motors"], skills: ["Sensorwaarden omzetten in beweging", "Turning sensor values into movement"] },
   projectwind: { at: [390, 212], needs: ["Een micro:bit en een zelfgebouwde windmolen. Er is ook een demomodus zonder hardware.", "A micro:bit and a home-made turbine. There’s also a demo mode without hardware."], skills: ["Elektrische grootheden meten en proeven vergelijken", "Measuring electrical quantities and comparing tests"] },
@@ -32,7 +33,7 @@ export const stops: Record<string, Stop> = {
 };
 export const size = [1180, 392] as const;
 export const routes = [
-  ["M70 92H910", "M470 92L524 34H690"],
+  ["M70 92H1090"],
   ["M70 212H770"],
   ["M265 332H474L560 212L646 332H1108"]
 ];

@@ -10,8 +10,9 @@ for (const lang of ["nl", "en"]) {
   const ids = track => track.items.map(item => item.id);
   test(lang + " pathways preserve sequence and distinguish the two learning paradigms", () => {
     assert.equal(tracks.length, 3);
-    assert.deepEqual(ids(coding), ["Blockly", "arduino", "jsindeklas", "delphi", "dodona", "htmlindeklas"]);
+    assert.deepEqual(ids(coding), ["Blockly", "arduino", "jsindeklas", "htmlindeklas", "gamesindeklas", "delphi", "dodona"]);
     assert.equal(coding.items[1].href, "");
+    assert.equal(coding.items[4].href, "");
     assert.deepEqual(ids(steam), ["smartplants", "robothand", "projectwind", "slimme_vuilnisbak", "projectfijnstof"]);
     assert.deepEqual(ids(ai), ["projectsocialmedia", "games", "slimme_vuilnisbak", "sentiment", "voice", "emperors", "tacitus", "aeneas"]);
     assert.match(ai.items[1].detail, /reinforcement learning/i);

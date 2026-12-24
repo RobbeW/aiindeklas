@@ -28,6 +28,20 @@
             "href": "https://robbew.github.io/jsindeklas/"
           },
           {
+            "id": "htmlindeklas",
+            "title": "HTML",
+            "detail": "Bouw je eerste webpagina en zie ze verschijnen terwijl je typt.",
+            "group": "",
+            "href": "https://robbew.github.io/htmlindeklas/"
+          },
+          {
+            "id": "gamesindeklas",
+            "title": "Games in de Klas",
+            "group": "",
+            "href": "",
+            "detail": "In ontwikkeling · Nog even laden! Straks bouw je hier je eigen game én de website die erbij hoort."
+          },
+          {
             "id": "delphi",
             "title": "Project Delphi",
             "detail": "Python leer je door het te doen. Hier wachten meer dan 200 oefeningen die je meteen laten weten of je code klopt.",
@@ -40,13 +54,6 @@
             "group": "",
             "href": "https://dodona.be/nl/courses/2641/",
             "detail": "Klaar voor het echte werk? Op Dodona los je Python-oefeningen op, terwijl je leerkracht over je schouder meekijkt."
-          },
-          {
-            "id": "htmlindeklas",
-            "title": "HTML",
-            "detail": "Zijtraject · Bouw je eerste webpagina en zie ze verschijnen terwijl je typt.",
-            "group": "",
-            "href": "https://robbew.github.io/htmlindeklas/"
           }
         ]
       },
@@ -189,6 +196,20 @@
             "href": "https://robbew.github.io/jsindeklas/en.html"
           },
           {
+            "id": "htmlindeklas",
+            "title": "HTML",
+            "detail": "Build your first web page and watch it appear as you type.",
+            "group": "",
+            "href": "https://robbew.github.io/htmlindeklas/en.html"
+          },
+          {
+            "id": "gamesindeklas",
+            "title": "Games in de Klas",
+            "group": "",
+            "href": "",
+            "detail": "In development · Still loading! Soon you’ll be building your own game here, and the website to go with it."
+          },
+          {
             "id": "delphi",
             "title": "Project Delphi",
             "detail": "You learn Python by doing it. More than 200 exercises are waiting here, and each one tells you straight away whether your code works.",
@@ -201,13 +222,6 @@
             "group": "",
             "href": "https://dodona.be/nl/courses/2641/",
             "detail": "Ready for the real thing? Solve Python exercises on Dodona while your teacher looks over your shoulder."
-          },
-          {
-            "id": "htmlindeklas",
-            "title": "HTML",
-            "detail": "Optional path · Build your first web page and watch it appear as you type.",
-            "group": "",
-            "href": "https://robbew.github.io/htmlindeklas/en.html"
           }
         ]
       },

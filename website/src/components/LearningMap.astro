@@ -169,7 +169,6 @@ const middle = (group: string) => {
     .ready .stop { position: absolute; left: calc(var(--x) * 1cqw); top: calc(var(--y) * 1cqw); width: 44px; min-height: 44px; margin: -22px; justify-content: center; animation: stop-in var(--motion-medium) calc(var(--n) * var(--motion-stagger)) var(--ease-out) both; }
     .ready .stop span { position: absolute; left: 50%; top: 100%; translate: -50% -2px; width: max-content; font-size: max(.8rem, 1.3cqw); line-height: 1.2; }
     .ready .stop.above span { top: auto; bottom: 100%; translate: -50% 0; }
-    .ready .stop.right span { left: 100%; top: 50%; translate: 0 -50%; }
     @media (hover: hover) and (pointer: fine) { .ready .stop:hover span { text-decoration: underline; text-underline-offset: .2em; } }
     .ready .transfer .stop i { width: 32px; height: 32px; border-color: var(--line-1); outline: 4px solid var(--line-2); }
     .ready .lit .stop i { background: var(--line); box-shadow: none; }
