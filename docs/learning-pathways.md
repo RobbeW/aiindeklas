@@ -20,6 +20,7 @@ Run these commands from the aiindeklas repository using Node 24. With Node 22.13
 
 - `node scripts/sync-family.mjs` checks the game metadata and tree data.
 - `node scripts/sync-family.mjs --siblings` also checks the Dutch and English landing pages of the nine adjacent repositories. It exits with status 1 when changes are pending.
+- Add `--social=<path to landing.html>` to update the tree of the Sociale media site. Its pages are built in the separate Project Social Media folder; rebuild its upload folder afterwards. The site is in Dutch only.
 - Append `--write` to apply the corresponding updates. Inspect the diffs in each checkout. The smartplants pages live in the projectsmartplants subdirectory.
 - Run `node --test tests/unit/tracks.test.mjs tests/unit/p27-indexing.test.mjs tests/unit/shell.test.mjs` from website. Build the site and game before assembling the Pages artifact.
 

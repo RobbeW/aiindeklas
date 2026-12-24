@@ -11,7 +11,7 @@ export const aiSlugs = {
 } as const;
 // Existing /projects fragment links keep working after the catalogue migration.
 const anchors: Record<string, string> = { Blockly: "blockly", jsindeklas: "javascript-in-de-klas",
-  htmlindeklas: "html-in-de-klas", slimme_vuilnisbak: "slimme-vuilnisbak", games: "zelflerende-games" };
+  htmlindeklas: "html-in-de-klas", slimme_vuilnisbak: "slimme-vuilnisbak", projectsocialmedia: "sociale-media", games: "zelflerende-games" };
 export const resourceAnchor = (id: string) => anchors[id] ?? id;
 
 export type AiTopic = keyof typeof aiSlugs;
@@ -73,6 +73,9 @@ export function catalogue(lang: Language) {
       intro: t("Onderzoek hoe AI leert, taal verwerkt en historische teksten en portretten tot leven brengt.",
         "Explore how AI learns, processes language and brings historical texts and portraits to life."),
       items: [
+        // The site is in Dutch only, so both languages open the same page.
+        { id: "projectsocialmedia", title: t("Sociale media", "Social Media (NL)"), group: "Machine learning", href: "https://robbew.github.io/projectsocialmedia/",
+          detail: t("Waarom krijg jij net die post te zien? Scrol door een feed, bekijk je dataspoor en reken het zelf na.", "Why did you get to see that particular post? Scroll through a feed, look at your data trail and do the maths yourself.") },
         platform("games", t("Zelflerende Games", "Self-learning Games"), t("Kan jij een computer Flappy Bird leren spelen? Doe het eerst zelf voor. Daarna oefent hij verder met beloningen en straffen. Dat heet reinforcement learning.", "Can you teach a computer to play Flappy Bird? Show it how it’s done first. Then it practises on its own with rewards and penalties. That’s called reinforcement learning."), "Machine learning"),
         { ...bin, group: "Machine learning" },
         project("sentiment", t("Sentimentanalyse", "Sentiment analysis"), language),

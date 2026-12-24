@@ -22,7 +22,8 @@ export const stops: Record<string, Stop> = {
   projectwind: { at: [390, 212], needs: ["Een micro:bit en een zelfgebouwde windmolen. Er is ook een demomodus zonder hardware.", "A micro:bit and a home-made turbine. There’s also a demo mode without hardware."], skills: ["Elektrische grootheden meten en proeven vergelijken", "Measuring electrical quantities and comparing tests"] },
   slimme_vuilnisbak: { at: [560, 212], label: "above", needs: ["Een camera en een Arduino of micro:bit", "A camera and an Arduino or micro:bit"], skills: ["Data labelen en een model testen", "Labelling data and testing a model"] },
   projectfijnstof: { at: [770, 212], needs: ["Arduino en een fijnstofsensor", "Arduino and a particulate matter sensor"], skills: ["Meetreeksen vergelijken en onderzoek presenteren", "Comparing measurements and presenting research"] },
-  games: { at: [330, 332], needs: browser, skills: ["Beloningen instellen en het effect testen", "Setting rewards and testing their effect"] },
+  projectsocialmedia: { at: [265, 332], needs: ["Enkel een browser voor de demo. Met een hele klas heb je een schoolserver nodig.", "Just a browser for the demo. For a whole class you need a school server."], skills: ["Profielen vergelijken en een aanbeveling berekenen", "Comparing profiles and calculating a recommendation"] },
+  games: { at: [400, 332], needs: browser, skills: ["Beloningen instellen en het effect testen", "Setting rewards and testing their effect"] },
   sentiment: { at: [655, 332], needs: colab, skills: ["Woorden scoren en een woordenlijst aanpassen", "Scoring words and editing a word list"] },
   voice: { at: [797, 332], needs: ["Google Colab en een microfoon", "Google Colab and a microphone"], skills: ["Een stemkloon maken en kritisch beluisteren", "Making a voice clone and listening critically"] },
   emperors: { at: [928, 332], needs: webcam, skills: ["Een keizerlijk citaat onderzoeken en in het Latijn uitspreken", "Researching an emperor’s quote and speaking it in Latin"] },
@@ -33,7 +34,7 @@ export const size = [1180, 392] as const;
 export const routes = [
   ["M70 92H910", "M470 92L524 34H690"],
   ["M70 212H770"],
-  ["M330 332H474L560 212L646 332H1108"]
+  ["M265 332H474L560 212L646 332H1108"]
 ];
 
 export type MapStop = Resource & Omit<Stop, "needs" | "skills"> & { needs?: string; skills?: string; also: string[] };

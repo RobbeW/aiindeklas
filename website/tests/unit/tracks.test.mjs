@@ -13,10 +13,10 @@ for (const lang of ["nl", "en"]) {
     assert.deepEqual(ids(coding), ["Blockly", "arduino", "jsindeklas", "delphi", "dodona", "htmlindeklas"]);
     assert.equal(coding.items[1].href, "");
     assert.deepEqual(ids(steam), ["smartplants", "robothand", "projectwind", "slimme_vuilnisbak", "projectfijnstof"]);
-    assert.deepEqual(ids(ai), ["games", "slimme_vuilnisbak", "sentiment", "voice", "emperors", "tacitus", "aeneas"]);
-    assert.match(ai.items[0].detail, /reinforcement learning/i);
-    assert.match(ai.items[1].detail, /supervised learning/i);
-    assert.equal(ai.items[1].href, steam.items[3].href);
+    assert.deepEqual(ids(ai), ["projectsocialmedia", "games", "slimme_vuilnisbak", "sentiment", "voice", "emperors", "tacitus", "aeneas"]);
+    assert.match(ai.items[1].detail, /reinforcement learning/i);
+    assert.match(ai.items[2].detail, /supervised learning/i);
+    assert.equal(ai.items[2].href, steam.items[3].href);
   });
   test(lang + " pathways expose localized routes and indexable articles", () => {
     const paths = new Set(productionSitemapPaths());
@@ -26,7 +26,7 @@ for (const lang of ["nl", "en"]) {
     }
     for (const { href, title, pending } of tracks.flatMap(track => track.items)) {
       if (href.startsWith("/")) assert.equal(paths.has(href), !pending, href);
-      if (lang === "en" && href.startsWith("https://robbew.github.io/")) assert.ok(href.endsWith("/en.html"), href);
+      if (lang === "en" && href.startsWith("https://robbew.github.io/") && !title.endsWith("(NL)")) assert.ok(href.endsWith("/en.html"), href);
       if (lang === "en" && (href.startsWith("/onderwijs/") || href.includes("dodona.be/nl/"))) assert.match(title, /\(NL\)/);
     }
   });

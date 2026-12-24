@@ -96,6 +96,13 @@
         "path": "https://robbew.github.io/aiindeklas/ai-geletterdheid",
         "items": [
           {
+            "id": "projectsocialmedia",
+            "title": "Sociale media",
+            "group": "Machine learning",
+            "href": "https://robbew.github.io/projectsocialmedia/",
+            "detail": "Waarom krijg jij net die post te zien? Scrol door een feed, bekijk je dataspoor en reken het zelf na."
+          },
+          {
             "id": "games",
             "title": "Zelflerende Games",
             "detail": "Kan jij een computer Flappy Bird leren spelen? Doe het eerst zelf voor. Daarna oefent hij verder met beloningen en straffen. Dat heet reinforcement learning.",
@@ -249,6 +256,13 @@
         "title": "AI literacy",
         "path": "https://robbew.github.io/aiindeklas/ai-literacy",
         "items": [
+          {
+            "id": "projectsocialmedia",
+            "title": "Social Media (NL)",
+            "group": "Machine learning",
+            "href": "https://robbew.github.io/projectsocialmedia/",
+            "detail": "Why did you get to see that particular post? Scroll through a feed, look at your data trail and do the maths yourself."
+          },
           {
             "id": "games",
             "title": "Self-learning Games",
